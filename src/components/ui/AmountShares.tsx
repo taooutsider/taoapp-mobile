@@ -19,7 +19,8 @@ import { useModeLayout } from '@/src/hooks/useModeLayout';
 import { memoStyles } from '@/src/theme/styles-cache';
 
 const AMOUNT_SHARES = [25, 50, 75, 100] as const;
-export type AmountShare = (typeof AMOUNT_SHARES)[number];
+export const SWAP_AMOUNT_SHARES = [10, 25, 50, 100] as const;
+export type AmountShare = number;
 
 export function AmountShares({
     ready,
@@ -27,6 +28,7 @@ export function AmountShares({
     verb,
     height,
     testIDPrefix,
+    shares = AMOUNT_SHARES,
 }: {
     /** The balance a share is taken of is live: until then the chips wait. */
     ready: boolean;
@@ -36,12 +38,14 @@ export function AmountShares({
     /** The row's height: the slot it shares with the slider. */
     height?: number;
     testIDPrefix: string;
+    /** Override the default 25/50/75/MAX row. The trade ticket uses 10/25/50/MAX. */
+    shares?: readonly number[];
 }) {
     const { colors } = useTheme();
     const s = styles(colors, useModeLayout());
     return (
         <View style={[s.shares, height !== undefined && { height }]}>
-            {AMOUNT_SHARES.map(percent => (
+            {shares.map(percent => (
                 <TouchableOpacity
                     key={percent}
                     style={[s.share, !ready && s.shareWaiting]}

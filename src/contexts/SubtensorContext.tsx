@@ -162,6 +162,16 @@ export interface SubtensorContextValue {
     simSwapAlphaForTao: (netuid: number, alphaRao: bigint) => Promise<bigint>;
     simSwapTaoForAlpha: (netuid: number, taoRao: bigint) => Promise<bigint>;
     simSwapTaoFeeRao: (netuid: number, taoRao: bigint) => Promise<bigint>;
+    simSwapAlphaForTaoResult: (
+        netuid: number,
+        alphaRao: bigint
+    ) => Promise<import('@/src/lib/swap/sim-swap-result').SimSwapResult>;
+    simSwapTaoForAlphaResult: (
+        netuid: number,
+        taoRao: bigint
+    ) => Promise<import('@/src/lib/swap/sim-swap-result').SimSwapResult>;
+    currentAlphaPrice: (netuid: number) => Promise<bigint>;
+    getPoolReserves: () => Promise<Record<string, { taoInRao: bigint; alphaInRao: bigint }>>;
     /** Build the stake call as a structured method object */
     buildStakeMethod: (params: StakeParams) => TransactionMethod;
     /** Build the unstake call as a structured method object */
@@ -810,6 +820,31 @@ export function SubtensorProvider({ children }: { children: React.ReactNode }) {
         },
         [subtensorWS]
     );
+    const simSwapAlphaForTaoResult = useCallback(
+        async (netuid: number, alphaRao: bigint) => {
+            await subtensorWS.ensureConnected();
+            return subtensorWS.simSwapAlphaForTaoResult(netuid, alphaRao);
+        },
+        [subtensorWS]
+    );
+    const simSwapTaoForAlphaResult = useCallback(
+        async (netuid: number, taoRao: bigint) => {
+            await subtensorWS.ensureConnected();
+            return subtensorWS.simSwapTaoForAlphaResult(netuid, taoRao);
+        },
+        [subtensorWS]
+    );
+    const currentAlphaPrice = useCallback(
+        async (netuid: number) => {
+            await subtensorWS.ensureConnected();
+            return subtensorWS.currentAlphaPrice(netuid);
+        },
+        [subtensorWS]
+    );
+    const getPoolReserves = useCallback(async () => {
+        await subtensorWS.ensureConnected();
+        return subtensorWS.getPoolReserves();
+    }, [subtensorWS]);
 
     // Synchronous methods (no connection needed)
     const buildStakeMethod = useCallback(
@@ -1080,6 +1115,10 @@ export function SubtensorProvider({ children }: { children: React.ReactNode }) {
         simSwapAlphaForTao,
         simSwapTaoForAlpha,
         simSwapTaoFeeRao,
+        simSwapAlphaForTaoResult,
+        simSwapTaoForAlphaResult,
+        currentAlphaPrice,
+        getPoolReserves,
         buildStakeMethod,
         buildUnstakeMethod,
         buildSwapStakeLimitMethod,

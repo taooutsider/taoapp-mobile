@@ -329,7 +329,13 @@ let mockFootClearance = 12;
 jest.mock('@/src/components/savant/savant-dock-state', () => ({
     useSavantFootClearance: () => mockFootClearance,
 }));
-jest.mock('@/src/components/ui/AmountShares', () => ({ AmountShares: 'AmountShares' }));
+jest.mock('@/src/components/ui/AmountShares', () => ({
+    AmountShares: 'AmountShares',
+    SWAP_AMOUNT_SHARES: [10, 25, 50, 100],
+}));
+jest.mock('@/src/components/swap/SwapSlippageChips', () => ({
+    SwapSlippageChips: 'SwapSlippageChips',
+}));
 jest.mock('@/src/components/ui/AmountSlot', () => ({
     AmountFaultPill: 'AmountFaultPill',
     resolveAmountSlot: (args: any) =>

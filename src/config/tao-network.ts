@@ -176,6 +176,11 @@ export const TAO_NETWORK_PROFILES: Readonly<Record<KnownTaoNetworkId, TaoNetwork
                 url: 'wss://test.finney.opentensor.ai:443',
                 roles: ['live', 'historical'],
             },
+            {
+                id: 'opentensor-testnet-chain',
+                url: 'wss://test.chain.opentensor.ai:443',
+                roles: ['live', 'historical'],
+            },
         ],
         apiBaseUrl: null,
         mcpServerUrl: null,

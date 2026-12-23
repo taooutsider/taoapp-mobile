@@ -44,7 +44,10 @@ describe('TAO network profiles', () => {
                 '0x8f9cf856bf558a14440e75569c9e58594757048d7b3a84b5d25f6bd978263105',
             caip2: 'polkadot:8f9cf856bf558a14440e75569c9e5859',
             ss58Prefix: 42,
-            rpcEndpoints: [expect.objectContaining({ url: 'wss://test.finney.opentensor.ai:443' })],
+            rpcEndpoints: [
+                expect.objectContaining({ url: 'wss://test.finney.opentensor.ai:443' }),
+                expect.objectContaining({ url: 'wss://test.chain.opentensor.ai:443' }),
+            ],
         });
     });
 
@@ -161,6 +164,7 @@ describe('selected Subtensor client bootstrap', () => {
         expect(getActiveSubtensorClientState()).toEqual({ networkId: 'testnet', generation: 1 });
         expect((client as unknown as { endpoints: readonly string[] }).endpoints).toEqual([
             'wss://test.finney.opentensor.ai:443',
+            'wss://test.chain.opentensor.ai:443',
         ]);
     });
 

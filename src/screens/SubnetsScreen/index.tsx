@@ -84,6 +84,11 @@ import {
 } from './preferences';
 import { searchSubnets } from '@/src/lib/subnet-search';
 import {
+    applySubnetScannerTab,
+    SUBNET_SCANNER_TABS,
+    type SubnetScannerTab,
+} from '@/src/lib/subnet-scanner';
+import {
     useModeTabBarStyle,
     useSavantFootPadding,
 } from '@/src/components/savant/savant-dock-state';
@@ -427,6 +432,7 @@ function BackendSubnetsScreen({
     // per keystroke instead of two, and never a frame showing the old filter.
     // A star tap changes the watchlist; only the watchlist filter cares about that.
     const watchlistFilter = showWatchlistOnly ? watchlist : null;
+    const [scannerTab, setScannerTab] = useState<SubnetScannerTab>('all');
     const subnetData = useMemo(() => {
         let filtered = allSubnetData;
         if (watchlistFilter) {
@@ -435,8 +441,8 @@ function BackendSubnetsScreen({
                     ? filtered.filter(item => watchlistFilter.includes(item.netuid))
                     : [];
         }
-        return searchSubnets(filtered, searchQuery);
-    }, [allSubnetData, watchlistFilter, searchQuery]);
+        return applySubnetScannerTab(searchSubnets(filtered, searchQuery), scannerTab, watchlist);
+    }, [allSubnetData, watchlistFilter, searchQuery, scannerTab, watchlist]);
     const { sortedData, sortConfig, handleSort, getSortIndicator, resetSort } = useTableSort({
         data: subnetData,
     });
@@ -826,6 +832,7 @@ function BackendSubnetsScreen({
                                 }
                                 StickyHeaderComponent={StickyGroundHeader}
                                 scrollEventThrottle={scrollEventThrottleMs}
+                                removeClippedSubviews
                                 style={[
                                     styles(colors, layout).container,
                                     styles(colors, layout).scrollBleed,
@@ -865,6 +872,36 @@ function BackendSubnetsScreen({
                                                 taoUsdPrice={taoUsdPrice}
                                                 onOpen={handleSubnetPress}
                                             />
+                                            <View
+                                                style={{
+                                                    flexDirection: 'row',
+                                                    flexWrap: 'wrap',
+                                                    gap: spacing.sm,
+                                                    paddingBottom: spacing.sm,
+                                                }}
+                                            >
+                                                {SUBNET_SCANNER_TABS.map(tab => (
+                                                    <TouchableOpacity
+                                                        key={tab.key}
+                                                        onPress={() => setScannerTab(tab.key)}
+                                                        accessibilityRole="button"
+                                                        accessibilityState={{
+                                                            selected: scannerTab === tab.key,
+                                                        }}
+                                                        testID={`subnet-scanner-${tab.key}`}
+                                                    >
+                                                        <Text
+                                                            style={
+                                                                scannerTab === tab.key
+                                                                    ? textStyles(colors).rowTitle
+                                                                    : textStyles(colors).caption
+                                                            }
+                                                        >
+                                                            {tab.label}
+                                                        </Text>
+                                                    </TouchableOpacity>
+                                                ))}
+                                            </View>
                                             {inlineScreenerRefreshError ? (
                                                 <InlineRefreshError
                                                     message={inlineScreenerRefreshError}

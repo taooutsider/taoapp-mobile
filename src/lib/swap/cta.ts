@@ -59,6 +59,7 @@ export type SwapCtaReason =
     | 'route_loading'
     /** Signed through a route that refuses this swap; the label is its own reason. */
     | 'route_unavailable'
+    | 'high_impact'
     | 'ready';
 
 export interface SwapCtaState {
@@ -206,6 +207,8 @@ export interface SwapCtaInput {
         | { readonly status: 'loading' }
         | { readonly status: 'refused'; readonly label: string; readonly amountAtFault: boolean }
         | { readonly status: 'ready'; readonly words: SlideWords };
+    /** Price impact > 5% or estimated loss > US$ 100, and the trader has not confirmed. */
+    highImpactUnconfirmed?: boolean;
 }
 
 /** A Ledger and the direct shield: its wrapper cannot be signed on the device. */
@@ -251,6 +254,7 @@ const LABELS: Record<SwapCtaReason, string> = {
     direct_needs_in_app: 'Needs a relay',
     route_loading: 'Finding the route…',
     route_unavailable: 'Route unavailable',
+    high_impact: 'Confirm high impact',
     ready: SWAP_READY_LABEL,
 };
 
@@ -294,6 +298,7 @@ export const SWAP_CTA_CAUSE: Record<Exclude<SwapCtaReason, 'ready'>, SliderCause
     direct_needs_in_app: 'blocker',
     route_loading: 'wait',
     route_unavailable: 'blocker',
+    high_impact: 'todo',
 };
 
 /** What a reason's word cannot say alone: one line, the why behind its (?). */
@@ -455,6 +460,7 @@ export function getSwapCtaState(input: SwapCtaInput): SwapCtaState {
     // that cannot pay — or whose balance is not known — is caught here, not halfway through.
     if (input.relayGate !== 'none') return state(input.relayGate, true);
     if (input.directNeedsInApp) return state('direct_needs_in_app', true);
+    if (input.highImpactUnconfirmed) return state('high_impact', true);
 
     if (route?.status === 'ready') return { ...state('ready', false), label: route.words.slide };
     return state('ready', false);
