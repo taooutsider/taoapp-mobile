@@ -67,7 +67,7 @@ export function WalletResetSheet({
                     <LoadingState
                         mode="overlay"
                         status="failed"
-                        failedLabel="Wallet data is deleted. Close and reopen TAOApp to finish the reset, or restart it now."
+                        failedLabel="Wallet data is deleted. Close and reopen Tao Outsider to finish the reset, or restart it now."
                         retryLabel="Restart now"
                         onRetry={onRetryRestart}
                     />

@@ -148,7 +148,7 @@ it('share preserves session/address, opens the system sheet and does not open th
     expect(e.stopPropagation).toHaveBeenCalledTimes(1);
     expect(mockShare).toHaveBeenCalledWith({ session_id: 'fixture', address: 'test-only-address' });
     expect(mockSystemShare).toHaveBeenCalledWith({
-        url: 'https://tao.app/savant/share/fixture-link',
+        url: 'https://taooutsider.com/savant/share/fixture-link',
     });
     expect(mockSelect).not.toHaveBeenCalled();
     expect(mockDelete).not.toHaveBeenCalled();

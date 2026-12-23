@@ -1,5 +1,5 @@
 /**
- * Where the subnet list comes from: the TAO.app screener on Finney, the chain's own trade
+ * Where the subnet list comes from: the Tao Outsider screener on Finney, the chain's own trade
  * list everywhere else. The pages built on it (`SubnetsScreen`, `SwapScreen`) pick their
  * mode by `servesBackend`; a retry goes back to whichever source is the page's.
  */

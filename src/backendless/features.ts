@@ -18,13 +18,13 @@ import { ACCESS_NOT_PROVEN, NO_ACCESS_HERE, unavailableOnNetwork } from '@/src/b
 import type { SwapOperation } from '@/src/lib/swap/types';
 
 export const NETWORK_FEATURES = {
-    /** The TAO.app subnet screener: the subnet list, subnet detail and its backend tabs. */
+    /** The Tao Outsider subnet screener: the subnet list, subnet detail and its backend tabs. */
     subnetAnalytics: 'backendAnalytics',
     /** Trades, transfers and balance history of an account. */
     walletHistory: 'backendAnalytics',
-    /** Price alerts, kept by the TAO.app backend. */
+    /** Price alerts, kept by the Tao Outsider backend. */
     alerts: 'api',
-    /** Names for dispatch errors, fetched from the TAO.app backend. */
+    /** Names for dispatch errors, fetched from the Tao Outsider backend. */
     dispatchErrorNames: 'api',
     savant: 'mcp',
     push: 'push',
@@ -88,7 +88,7 @@ export function swapOperationOffered(
 }
 
 /**
- * Whether the TAO.app backend serves this network's data (Finney only): the one switch
+ * Whether the Tao Outsider backend serves this network's data (Finney only): the one switch
  * between backend figures and the chain's own, for the subnet list and the validators.
  */
 export function servesBackend(
@@ -114,7 +114,7 @@ export function endpointBlocksSend(
 }
 
 /**
- * Whether the network runs a TAO.app relay. Encryption is the chain's and stays (see
+ * Whether the network runs a Tao Outsider relay. Encryption is the chain's and stays (see
  * `mevShield`); the relay is a service we deploy, so it is described by the profile.
  */
 export function hasTaoAppRelay(profile: Pick<TaoNetworkProfile, 'relay'>): boolean {

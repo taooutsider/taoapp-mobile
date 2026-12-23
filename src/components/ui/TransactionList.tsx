@@ -35,7 +35,7 @@ export function TransactionList({
             emptyIcon="swap"
             emptyText="No trades yet."
             footerLabel="Showing recent transactions."
-            footerUrl={`https://tao.app/subnets/${netuid}?active_tab=transactions`}
+            footerUrl={`https://taooutsider.com/subnets/${netuid}?active_tab=transactions`}
         >
             {items.map((item, index) => (
                 <React.Fragment key={`${item.event_id}-${index}`}>

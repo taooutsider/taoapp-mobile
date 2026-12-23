@@ -1,5 +1,5 @@
 /**
- * Backups between this app and the TAOApp extension, both ways, on files each side really wrote.
+ * Backups between this app and the Tao Outsider extension, both ways, on files each side really wrote.
  * extension-backup.json is the extension's own export, written by its
  * `backup-mobile-roundtrip.test.ts` and copied here as data. With WRITE_FIXTURES=1 the first test
  * writes this app's file to mobile-backup.json, which is copied to the extension's fixtures and

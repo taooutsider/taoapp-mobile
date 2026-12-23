@@ -23,6 +23,7 @@ import { flagMark } from '@/src/components/ui/FlagMark';
 import { DEFAULT_PAGE_OPTIONS } from '@/src/lib/default-page';
 import { TAB_BAR_ICONS } from '@/src/navigation/tab-icons';
 import { FIAT_CURRENCIES, fiatFlag } from '@/src/lib/fiat-currencies';
+import { ENV } from '@/src/config/env';
 import {
     useAdvancedControlsSwitch,
     useAdvancedEffect,
@@ -60,8 +61,10 @@ function MevShieldSettings() {
 
 const onIOS = (context: SettingsContext) => context.platformOS === 'ios';
 const withShield = (context: SettingsContext) => offers(context.capabilities, 'mevShield');
-const withSavant = (context: SettingsContext) => offers(context.capabilities, 'savant');
-const withSites = (context: SettingsContext) => offers(context.capabilities, 'dappConnect');
+const withSavant = (context: SettingsContext) =>
+    ENV.ENABLE_SAVANT && offers(context.capabilities, 'savant');
+const withSites = (context: SettingsContext) =>
+    ENV.ENABLE_WALLETCONNECT && offers(context.capabilities, 'dappConnect');
 
 export const SETTINGS_ROOT: SettingsPage = {
     title: 'Settings',
@@ -221,7 +224,7 @@ const ADVANCED_EFFECTS: ReadonlyArray<{
         id: 'same-subnet',
         label: 'Moves within a subnet',
         advanced: 'Any validator',
-        simple: 'Onto TAOApp',
+        simple: 'Onto Tao Outsider',
     },
     {
         id: 'mev',
@@ -311,9 +314,9 @@ export const SETTINGS_PAGES: Record<SettingsPageId, SettingsPage> = {
                             name: 'WalletSetup',
                             params: { initialRoute: 'TransferFromExtension' },
                         },
-                        description: 'Scan QR codes from the TAOApp browser extension',
+                        description: 'Scan QR codes from the Tao Outsider browser extension',
                         accessibilityHint:
-                            'Add accounts by scanning QR codes from the TAOApp browser extension',
+                            'Add accounts by scanning QR codes from the Tao Outsider browser extension',
                     },
                     {
                         kind: 'route',
@@ -322,7 +325,7 @@ export const SETTINGS_PAGES: Record<SettingsPageId, SettingsPage> = {
                         icon: 'restore',
                         route: { name: 'WalletSetup', params: { initialRoute: 'RestoreBackup' } },
                         description: 'Restore from a backup file',
-                        accessibilityHint: 'Bring accounts back from a TAOApp backup file',
+                        accessibilityHint: 'Bring accounts back from a Tao Outsider backup file',
                     },
                     {
                         // A door to a list, not itself the irreversible act: each removal
@@ -390,7 +393,8 @@ export const SETTINGS_PAGES: Record<SettingsPageId, SettingsPage> = {
                         useSwitch: useAppLockSwitch,
                         // Turning it on opens a screen, not a system prompt — the
                         // row's switch role alone would promise a plain toggle.
-                        accessibilityHint: 'Set a wallet PIN that TAOApp asks for before it opens',
+                        accessibilityHint:
+                            'Set a wallet PIN that Tao Outsider asks for before it opens',
                     },
                     {
                         kind: 'switch',

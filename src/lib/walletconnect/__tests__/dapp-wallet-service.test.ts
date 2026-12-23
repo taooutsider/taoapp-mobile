@@ -641,7 +641,7 @@ describe('dapp wallet service', () => {
         }) => ({
             kind: 'proposal' as const,
             id: 40,
-            peer: { url: 'https://tao.app' },
+            peer: { url: 'https://taooutsider.com' },
             verify: { ...verify, isScam: false },
             pairingTopic: null,
             requiredNamespaces: {},
@@ -655,16 +655,16 @@ describe('dapp wallet service', () => {
                 return { topic: 't', acknowledged: async () => undefined };
             });
             await service.approveDappProposal(
-                proposal({ validation: 'VALID', origin: 'https://tao.app' }),
+                proposal({ validation: 'VALID', origin: 'https://taooutsider.com' }),
                 [{ address: ALICE, name: 'Main' }]
             );
             await flush();
             expect(storedVerify()).toEqual({
-                t: { validation: 'VALID', origin: 'https://tao.app', isScam: false },
+                t: { validation: 'VALID', origin: 'https://taooutsider.com', isScam: false },
             });
             expect(service.getDappWalletState().sessions[0].verify).toEqual({
                 validation: 'VALID',
-                origin: 'https://tao.app',
+                origin: 'https://taooutsider.com',
                 isScam: false,
             });
         });
@@ -711,8 +711,8 @@ describe('dapp wallet service', () => {
                 mockStorage.set(
                     VERIFY_KEY,
                     JSON.stringify({
-                        a: { validation: 'VALID', origin: 'https://tao.app' },
-                        b: { validation: 'VALID', origin: 'https://tao.app' },
+                        a: { validation: 'VALID', origin: 'https://taooutsider.com' },
+                        b: { validation: 'VALID', origin: 'https://taooutsider.com' },
                     })
                 );
             });
@@ -746,7 +746,9 @@ describe('dapp wallet service', () => {
                 mockStorage.set(CONNECTED_FLAG_KEY, '1');
                 mockStorage.set(
                     VERIFY_KEY,
-                    JSON.stringify({ site: { validation: 'VALID', origin: 'https://tao.app' } })
+                    JSON.stringify({
+                        site: { validation: 'VALID', origin: 'https://taooutsider.com' },
+                    })
                 );
             });
             expect(service.getDappWalletState().sessions).toHaveLength(1);

@@ -35,9 +35,9 @@ describe('markdown link routing', () => {
         navigate => {
             jest.mocked(openLink).mockClear();
             const press = createSavantMarkdownOnLinkPress(colors, navigate);
-            expect(press('https://tao.app/subnets/1')).toBe(false);
+            expect(press('https://taooutsider.com/subnets/1')).toBe(false);
             expect(openLink).toHaveBeenCalledTimes(1);
-            expect(openLink).toHaveBeenLastCalledWith('https://tao.app/subnets/1', colors);
+            expect(openLink).toHaveBeenLastCalledWith('https://taooutsider.com/subnets/1', colors);
             expect(press(undefined)).toBe(false);
             expect(openLink).toHaveBeenCalledTimes(1);
         }
@@ -45,7 +45,9 @@ describe('markdown link routing', () => {
     it('keeps subnet links internal', () => {
         jest.mocked(openLink).mockClear();
         const navigate = jest.fn();
-        expect(createSavantMarkdownOnLinkPress(colors, navigate)('taoapp://subnet/88')).toBe(false);
+        expect(createSavantMarkdownOnLinkPress(colors, navigate)('tao-outsider://subnet/88')).toBe(
+            false
+        );
         expect(navigate).toHaveBeenCalledWith(88);
         expect(openLink).not.toHaveBeenCalled();
     });

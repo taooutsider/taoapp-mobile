@@ -1,6 +1,6 @@
-# Connecting your site to TAOApp Mobile
+# Connecting your site to Tao Outsider Mobile
 
-TAOApp Mobile is a self-custodial Bittensor wallet. A website connects to it over
+Tao Outsider Mobile is a self-custodial Bittensor wallet. A website connects to it over
 **WalletConnect v2**, namespace **`polkadot`**, and asks it to sign messages and transactions.
 The key never leaves the phone. Every request is shown to the user, decoded from the chain's
 own metadata, and needs their confirmation: a swipe, then the biometrics or PIN their App Lock
@@ -12,15 +12,15 @@ This page is everything a site needs: networks, methods, payloads, answers and e
 
 - A WalletConnect project id from [dashboard.walletconnect.com](https://dashboard.walletconnect.com),
   with your site's origin in its allowlist.
-- Register and verify your domain for **Verify** in the same dashboard. TAOApp shows a site's
+- Register and verify your domain for **Verify** in the same dashboard. Tao Outsider shows a site's
   address only as WalletConnect Verify confirms it. An unverified site is shown as
-  "Address not confirmed", and TAOApp does not sign a sign-in message for it.
+  "Address not confirmed", and Tao Outsider does not sign a sign-in message for it.
 - `@walletconnect/sign-client` 2.x, or anything built on it.
 
 ## Networks
 
-The session is for one Bittensor network. TAOApp approves only the one it is on. A request for a
-network TAOApp is not on — sent while it is there, or still waiting when the user switches — is
+The session is for one Bittensor network. Tao Outsider approves only the one it is on. A request for a
+network Tao Outsider is not on — sent while it is there, or still waiting when the user switches — is
 refused with `5100` (`UNSUPPORTED_CHAINS`). One whose sheet is open when the user switches, or that
 is being signed, is answered by that sheet: rejected by the user, or refused (`4000`) as for a
 different network.
@@ -36,12 +36,12 @@ Testnet asks for Testnet.
 
 Accounts come as CAIP-10: `polkadot:<chain id>:<ss58 address>`, SS58 prefix 42.
 
-**A custom node.** TAOApp may be on a node of the user's own. Its chain id is built the same way,
-from the genesis TAOApp verified on that node, so a site asks for it like any other chain. A
+**A custom node.** Tao Outsider may be on a node of the user's own. Its chain id is built the same way,
+from the genesis Tao Outsider verified on that node, so a site asks for it like any other chain. A
 node carrying Finney's or Testnet's genesis is that network's chain: its chain id is the
-network's. TAOApp serves sites on such a node only once it has proven the node is on that
+network's. Tao Outsider serves sites on such a node only once it has proven the node is on that
 network's own chain — its block at the same height is the network's, and it is at most 100
-blocks behind. A node not proven connects no site: TAOApp leaves a proposal unanswered while it
+blocks behind. A node not proven connects no site: Tao Outsider leaves a proposal unanswered while it
 is on that node, so the proposal expires, and refuses with `5100` (`UNSUPPORTED_CHAINS`) a request on a
 session approved before — whether it arrives there or was still waiting when the user moved to
 that node. A proven node serves the sessions of its network's chain as the network does. A node
@@ -78,36 +78,36 @@ const { uri, approval } = await client.connect({
     },
 });
 
-const deepLink = `https://wallet.tao.app/wc?uri=${encodeURIComponent(uri)}`;
+const deepLink = `https://app.taooutsider.com/wc?uri=${encodeURIComponent(uri)}`;
 
-// Desktop: render `deepLink` as a QR code. The phone's own camera opens TAOApp with it, and
-//          TAOApp's scanner (More → Connect to site) takes it too, as it takes a bare `uri`.
-// Phone:   open the app with `${deepLink}&from=browser`: after approving, TAOApp tells the
+// Desktop: render `deepLink` as a QR code. The phone's own camera opens Tao Outsider with it, and
+//          Tao Outsider's scanner (More → Connect to site) takes it too, as it takes a bare `uri`.
+// Phone:   open the app with `${deepLink}&from=browser`: after approving, Tao Outsider tells the
 //          user to go back to their browser. Never put `from=browser` in the QR code.
 
 const session = await approval();
 const accounts = session.namespaces.polkadot.accounts.map(account => account.split(':')[2]);
 ```
 
-`https://wallet.tao.app/wc?…` is a Universal Link (iOS) and an App Link (Android): with
-TAOApp installed, the phone opens it without asking; without it, the browser opens
-wallet.tao.app, which says how to get the app. `taoapp://wc?uri=…` works the same way inside
-the app, but the browser asks before opening it and has nothing to show when TAOApp is
+`https://app.taooutsider.com/wc?…` is a Universal Link (iOS) and an App Link (Android): with
+Tao Outsider installed, the phone opens it without asking; without it, the browser opens
+app.taooutsider.com, which says how to get the app. `tao-outsider://wc?uri=…` works the same way inside
+the app, but the browser asks before opening it and has nothing to show when Tao Outsider is
 missing.
 
-TAOApp refuses a proposal that **requires** anything else: another namespace or another chain
+Tao Outsider refuses a proposal that **requires** anything else: another namespace or another chain
 (`5100`), methods other than the two above (`5101`), or events other than the three above
 (`5102`). It also refuses one that does not list the chain it is on (`5100`). List extras as
 optional, not required. The user sees why, and the refusal is sent when they close it.
 
 On a phone, the user returns to the browser by themselves after approving (iOS shows "◀ Safari"
 in the corner): an app cannot switch back on its own, and WalletConnect's Link Mode exists for
-EVM chains only. With `from=browser` in the link, TAOApp says so after each approval for that
+EVM chains only. With `from=browser` in the link, Tao Outsider says so after each approval for that
 site.
 
 ### Account names
 
-WalletConnect's `polkadot` namespace carries addresses only. TAOApp adds the names the user
+WalletConnect's `polkadot` namespace carries addresses only. Tao Outsider adds the names the user
 gave the accounts in its own session property:
 
 ```ts
@@ -116,7 +116,7 @@ const names: Record<string, string> = JSON.parse(
 ); // { "5Dcd…": "Main", … }
 ```
 
-When the user renames an account, TAOApp sends the session event
+When the user renames an account, Tao Outsider sends the session event
 `taoapp_accountNamesChanged` with the same JSON for the session's accounts:
 
 ```ts
@@ -174,7 +174,7 @@ const signer = {
 await tx.signAsync(address, { signer, era: 64, withSignedTransaction: true });
 ```
 
-### What TAOApp signs
+### What Tao Outsider signs
 
 A payload that fails any of these is never offered for signing. The user sees why, and the
 refusal reaches you as error `4000` (see [Errors](#errors)) when they close it; a request they
@@ -182,8 +182,8 @@ leave open ends at its WalletConnect expiry.
 
 | Field                               | Rule                                                                                                                                                                                                                                                                                                                                                                                             |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `address`                           | One of the session's accounts, and the same in `params.address` and in the payload. An account without its key in TAOApp signs through another account: see [Routed accounts](#routed-accounts).                                                                                                                                                                                                 |
-| `genesisHash`                       | The network the session is for, and the one TAOApp is on.                                                                                                                                                                                                                                                                                                                                        |
+| `address`                           | One of the session's accounts, and the same in `params.address` and in the payload. An account without its key in Tao Outsider signs through another account: see [Routed accounts](#routed-accounts).                                                                                                                                                                                                 |
+| `genesisHash`                       | The network the session is for, and the one Tao Outsider is on.                                                                                                                                                                                                                                                                                                                                        |
 | `specVersion`, `transactionVersion` | The runtime running now. Build the payload right before asking.                                                                                                                                                                                                                                                                                                                                  |
 | `era`                               | Mortal. Immortal transactions are never signed.                                                                                                                                                                                                                                                                                                                                                  |
 | `blockHash`, `blockNumber`          | A canonical block where the era says the transaction was born.                                                                                                                                                                                                                                                                                                                                   |
@@ -214,10 +214,10 @@ era, so there the countdown is to your request's own WalletConnect expiry (`expi
 
 **What the user sees.** The call is decoded from the chain's metadata, with the calls inside
 batches and proxies listed under their wrapper, TAO and alpha amounts in units, each account by
-its name in TAOApp or else its short address, and hashes and bytes shortened; a tap copies the
+its name in Tao Outsider or else its short address, and hashes and bytes shortened; a tap copies the
 whole value.
 
-- **A call TAOApp cannot read is refused** (`4000`). The call is read against the chain's own
+- **A call Tao Outsider cannot read is refused** (`4000`). The call is read against the chain's own
   metadata, so a valid call always reads; one that does not is garbage, or nested more than 32
   levels deep to hide what it does.
 - **Calls that can cost the account are marked in red**, wherever they are nested. They can
@@ -236,8 +236,8 @@ whole value.
 
 ## Routed accounts
 
-An account can be in TAOApp without its key: a cold wallet, a pure proxy or a multisig, reached
-through a proxy or a multisig whose key **is** on the phone. TAOApp signs for it **through that
+An account can be in Tao Outsider without its key: a cold wallet, a pure proxy or a multisig, reached
+through a proxy or a multisig whose key **is** on the phone. Tao Outsider signs for it **through that
 route**: the key on the phone signs a transaction that carries yours — `Proxy.proxy(real, …,
 your call)`, nested, or `Multisig.as_multi_threshold_1(…, your call)`, possibly inside a one-item
 `Utility.batch` — with its own nonce, a fresh mortal era (your payload's period, 16 to 64
@@ -247,11 +247,11 @@ tip for the account are not used.
 Such an answer has **another signer and another call** than your payload. Every site sees these
 accounts like any other; what decides each request is the **standard** polkadot.js option
 `withSignedTransaction: true` in your signing call (polkadot.js api ≥ 10.10 carries it in the
-payload and accepts the `signedTransaction` that comes back). There is nothing TAOApp-specific
+payload and accepts the `signedTransaction` that comes back). There is nothing Tao Outsider-specific
 to declare:
 
-- A request **with** the option: TAOApp signs through the route and answers
-  `{ signature, signedTransaction }` — or `4002 Started in TAOApp` for a route that waits.
+- A request **with** the option: Tao Outsider signs through the route and answers
+  `{ signature, signedTransaction }` — or `4002 Started in Tao Outsider` for a route that waits.
 - A request **without** it: the account cannot answer with your payload's signer and bytes, so
   the request is refused in words that say exactly that (see the error table). Your fee and
   balance pre-checks do not apply to these accounts — the fee is paid by the key on the phone,
@@ -283,9 +283,9 @@ const capture = {
         return result;
     },
 };
-// A route that waits rejects with code 4002 (started in TAOApp): not an error, nothing to send.
+// A route that waits rejects with code 4002 (started in Tao Outsider): not an error, nothing to send.
 await tx.signAsync(address, { signer: capture, withSignedTransaction: true, era: 32 });
-const sent = bytes ? api.tx(bytes) : tx; // the bytes TAOApp signed, or your own
+const sent = bytes ? api.tx(bytes) : tx; // the bytes Tao Outsider signed, or your own
 const unsub = await sent.send(({ status, events, dispatchError }) => {
     // `sent.hash` is the transaction's hash; `events` are its own.
 });
@@ -303,14 +303,14 @@ does. Safe mode filters `Proxy` and `Utility` calls (the fee is still charged).
 **What the bytes reveal.** The signer (the key on the phone) and, for a multisig, its
 co-signatories. Once sent they are public on chain anyway.
 
-**They stay valid until their era ends,** whatever happens to the session. TAOApp holds the
+**They stay valid until their era ends,** whatever happens to the session. Tao Outsider holds the
 signing key for that long, so if you do not send them, the account waits until they expire.
 
 ### A route that waits
 
 Through a multisig of two or more, or a proxy with a delay, nothing can be signed and returned
-while you wait. TAOApp offers to start it on the phone — open the operation or announce the
-call — and answers code **`4002`** with the message "Started in TAOApp. Follow it in Pending."
+while you wait. Tao Outsider offers to start it on the phone — open the operation or announce the
+call — and answers code **`4002`** with the message "Started in Tao Outsider. Follow it in Pending."
 and, in `data`, the hash of the transaction it sent and the blocks it may land in
 ([`4002`](#4002--started-in-taoapp)). It is sent once the phone has handed the transaction to
 the network, without waiting for it to land. It is not a signature and not your call's success:
@@ -340,7 +340,7 @@ request: { method: 'polkadot_signTransaction',
            params: { address, transactionPayload, shield: true } }
 ```
 
-TAOApp then refuses at once, before anything is signed: "This account signs through another
+Tao Outsider then refuses at once, before anything is signed: "This account signs through another
 account, so MEV Shield cannot protect it. Turn off MEV Shield and try again." A
 `MevShield.submit_encrypted` for a routed account gets the same answer.
 
@@ -349,12 +349,12 @@ account, so MEV Shield cannot protect it. Turn off MEV Shield and try again." A
 A call that could cost a routed account its control — `Proxy.remove_proxies`, `Proxy.kill_pure`,
 or `Proxy.remove_proxy` of an `Any` proxy, anywhere in your call — is refused for every routed
 account, a multisig included (another signatory would run it unchecked): "Removing this account’s proxies,
-or the account itself, is done in TAOApp, where it is checked first."
+or the account itself, is done in Tao Outsider, where it is checked first."
 
 ### Not for routed accounts
 
 `polkadot_signMessage` and sign-in: refused ("This account signs through another account, which
-cannot sign a message or a sign-in for it."). Log in with an account whose key is in TAOApp.
+cannot sign a message or a sign-in for it."). Log in with an account whose key is in Tao Outsider.
 
 ## Sign a message — `polkadot_signMessage`
 
@@ -369,7 +369,7 @@ const { signature } = await client.request({
 });
 ```
 
-- TAOApp reads `message` (as Nova and SubWallet do) or `data` (as the specification does).
+- Tao Outsider reads `message` (as Nova and SubWallet do) or `data` (as the specification does).
   Sending both is the safe choice. When both are given, `message` is the one signed and
   `data` is ignored, so send the same value in each.
 - The value may be hex (`0x…`) or plain text.
@@ -378,7 +378,7 @@ const { signature } = await client.request({
   signature cannot be used as a transaction signature.
 - `signatureVerify(message, signature, address)` from `@polkadot/util-crypto` accepts it as is.
 
-TAOApp refuses these with code `4000` when the user closes the screen that says why, and signs
+Tao Outsider refuses these with code `4000` when the user closes the screen that says why, and signs
 nothing:
 
 - a message already wrapped twice (`<Bytes><Bytes>…</Bytes></Bytes>`) or carrying the
@@ -408,7 +408,7 @@ Issued At: 2026-10-07T18:00:00.000Z
 Expiration Time: 2026-10-07T18:05:00.000Z
 ```
 
-TAOApp recognises the format and shows which site the sign-in is for and until when, then the
+Tao Outsider recognises the format and shows which site the sign-in is for and until when, then the
 whole message. It **signs a sign-in only for a site Verify confirmed, and only when the
 message's domain is that site's**, and only for the account on its address line — a sign-in
 from an unconfirmed site, for another domain or for another account is refused with code
@@ -428,7 +428,7 @@ On your server:
 A request has one answer: its result, or one JSON-RPC error `{ code, message, data? }`. With
 WalletConnect's `SignClient`, `client.request` rejects with that object as it is, `data`
 included. Codes `5000`–`6000` are WalletConnect's own (`getSdkError`); `4000`–`4002` are
-TAOApp's, outside JSON-RPC's reserved range so the message reaches you unchanged.
+Tao Outsider's, outside JSON-RPC's reserved range so the message reaches you unchanged.
 
 Each code falls in one of three classes. Read the class first, then the code.
 
@@ -436,20 +436,20 @@ Each code falls in one of three classes. Read the class first, then the code.
 | ----------------- | ------------------------------------- | ------------------------------------ | --------------------------------------------------------- |
 | Refused           | `5000`, `5100`–`5102`, `4000`, `4001` | Yes                                  | Show why; the user may try again once the reason is gone. |
 | Session ended     | `6000`                                | —                                    | Drop the session; connect again to go on.                 |
-| Started in TAOApp | `4002`                                | **No: the phone sent a transaction** | Never send or ask again; follow it on chain by its hash.  |
+| Started in Tao Outsider | `4002`                                | **No: the phone sent a transaction** | Never send or ask again; follow it on chain by its hash.  |
 
 | Code   | Class             | Answers                                                         | When                                                                                                                                                                                   | Message                                                                                                                        |
 | ------ | ----------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `5000` | Refused           | a proposal or a request                                         | The user rejected the connection or the request.                                                                                                                                       | `User rejected.`                                                                                                               |
-| `5100` | Refused           | a proposal or a request                                         | The proposal requires another namespace or another chain, or does not list the chain TAOApp is on; the request is for a network TAOApp is not on, or for a node that connects no site. | `Unsupported chains.` for a proposal; for a request, `TAOApp is on a different network. Switch networks in the app and retry.` |
-| `5101` | Refused           | a proposal                                                      | The proposal requires a method TAOApp does not have.                                                                                                                                   | `Unsupported methods.`                                                                                                         |
-| `5102` | Refused           | a proposal                                                      | The proposal requires an event TAOApp does not send.                                                                                                                                   | `Unsupported events.`                                                                                                          |
+| `5100` | Refused           | a proposal or a request                                         | The proposal requires another namespace or another chain, or does not list the chain Tao Outsider is on; the request is for a network Tao Outsider is not on, or for a node that connects no site. | `Unsupported chains.` for a proposal; for a request, `Tao Outsider is on a different network. Switch networks in the app and retry.` |
+| `5101` | Refused           | a proposal                                                      | The proposal requires a method Tao Outsider does not have.                                                                                                                                   | `Unsupported methods.`                                                                                                         |
+| `5102` | Refused           | a proposal                                                      | The proposal requires an event Tao Outsider does not send.                                                                                                                                   | `Unsupported events.`                                                                                                          |
 | `6000` | Session ended     | `session_delete`'s reason                                       | The user ended the session, removed its last account or deleted the wallet data, or the custom network it was for changed genesis. Not an answer to a request.                         | `User disconnected.`                                                                                                           |
 | `4000` | Refused           | a request                                                       | Refused for what it is: wrong network, expired era, unconnected account, unsupported field, a routed account's refusal.                                                                | The reason, in words for the user.                                                                                             |
-| `4001` | Refused           | a request                                                       | The method is not supported, or the session is not one where TAOApp is the wallet.                                                                                                     | `<method> is not supported` / `This session does not sign`                                                                     |
-| `4002` | Started in TAOApp | a `polkadot_signTransaction` with `withSignedTransaction: true` | Not signed for you: TAOApp sent the first step of a [route that waits](#a-route-that-waits) itself.                                                                                    | `Started in TAOApp. Follow it in Pending.`                                                                                     |
+| `4001` | Refused           | a request                                                       | The method is not supported, or the session is not one where Tao Outsider is the wallet.                                                                                                     | `<method> is not supported` / `This session does not sign`                                                                     |
+| `4002` | Started in Tao Outsider | a `polkadot_signTransaction` with `withSignedTransaction: true` | Not signed for you: Tao Outsider sent the first step of a [route that waits](#a-route-that-waits) itself.                                                                                    | `Started in Tao Outsider. Follow it in Pending.`                                                                                     |
 
-TAOApp itself sends no other code; the WalletConnect SDK may still reject a request on its own.
+Tao Outsider itself sends no other code; the WalletConnect SDK may still reject a request on its own.
 Treat any code missing from this table as refused.
 
 ### `4000` — refused
@@ -457,20 +457,20 @@ Treat any code missing from this table as refused.
 Show the message to the user: it says what to change. A routed account's refusal says only
 what the site can act on (a missing `withSignedTransaction`, MEV Shield, a price limit, a call
 that cannot wait, the account's control, a runtime change, a busy account); anything else reads
-"Declined in TAOApp.". Messages you may match, word for word:
+"Declined in Tao Outsider.". Messages you may match, word for word:
 
 - runtime change: "The chain runtime changed. Ask the site for a fresh transaction.";
-- busy account: "TAOApp is still waiting on an earlier transaction for this account. Try again in
+- busy account: "Tao Outsider is still waiting on an earlier transaction for this account. Try again in
   a few minutes.";
 - era too short: "Too late to sign: the transaction would expire. Ask the site again.".
 
-### `4002` — started in TAOApp
+### `4002` — started in Tao Outsider
 
 The phone did not sign your payload: it signed and sent a transaction of its own, the first step
 of a route that waits (it opens or approves a multisig operation, or announces the call for a
 delayed proxy). The answer is sent once that transaction has left the phone, before it lands.
 Your call has **not** run yet: it runs once the other signatories approve or the delay passes,
-and the user follows that in TAOApp's Pending.
+and the user follows that in Tao Outsider's Pending.
 
 `data`:
 
@@ -481,7 +481,7 @@ and the user follows that in TAOApp's Pending.
 | `firstValidBlock` | number | The first block it can be included in.                                        |
 | `lastValidBlock`  | number | The last block it can be included in (inclusive); after it, it never will be. |
 
-An older TAOApp sends `reason` alone: you cannot follow it, so say where it went (the message)
+An older Tao Outsider sends `reason` alone: you cannot follow it, so say where it went (the message)
 and stop.
 
 What to do:
@@ -493,11 +493,11 @@ What to do:
    ([What to do with the answer](#what-to-do-with-the-answer)):
     - `System.ExtrinsicFailed`, or a failed inner result (`Proxy.ProxyExecuted`,
       `Multisig.MultisigExecuted`, `Utility.BatchInterrupted`, `Utility.ItemFailed`): the start
-      failed. Show the reason; nothing waits in TAOApp.
+      failed. Show the reason; nothing waits in Tao Outsider.
     - `System.ExtrinsicSuccess` with no failure inside: the first step went in
       (`Multisig.NewMultisig`, `Multisig.MultisigApproval`, `Proxy.Announced`). Tell the user it
-      was started and is followed in TAOApp's Pending.
-    - Not found: say so, and that TAOApp follows it in Pending. How long you look is yours;
+      was started and is followed in Tao Outsider's Pending.
+    - Not found: say so, and that Tao Outsider follows it in Pending. How long you look is yours;
       `lastValidBlock` is the last block it can still be included in.
 
 ```ts
@@ -515,22 +515,22 @@ try {
 
 ## Sessions
 
-- A session lasts as long as WalletConnect keeps it: 7 days from approval. TAOApp does not
-  extend it; connect again when it ends. The user can end it sooner in TAOApp
+- A session lasts as long as WalletConnect keeps it: 7 days from approval. Tao Outsider does not
+  extend it; connect again when it ends. The user can end it sooner in Tao Outsider
   (More → Connect to site → Connected sites); you receive `session_delete`.
 - When the user removes an account from the device, or takes it back from the site in
-  Connected sites, TAOApp drops it from the session and emits `accountsChanged` with the
+  Connected sites, Tao Outsider drops it from the session and emits `accountsChanged` with the
   accounts left; one given to the site there is added the same way. A session with none left is
   ended.
 - Deleting all wallet data on the device ends every session first, before any key is deleted
   (2026-11-06); you receive `session_delete`. The ending is bounded in time: if
   WalletConnect does not answer, the deletion goes on.
 - Requests sent while the app is closed wait in WalletConnect's relay until their expiry and
-  appear when the user opens TAOApp. Tell the user to open the app.
+  appear when the user opens Tao Outsider. Tell the user to open the app.
 
 ## Not supported
 
-- A network TAOApp is not on: a session is approved only for the chain the app is on now.
+- A network Tao Outsider is not on: a session is approved only for the chain the app is on now.
 - The EVM namespace (`eip155`): EVM accounts, EVM signatures, bridges. A Substrate
   transaction carrying an `EVM` call is signed, marked in red.
 - Metadata-hash (`CheckMetadataHash` mode 1) payloads from sites. For a Ledger account the
@@ -539,8 +539,8 @@ try {
   code `4000`: "A Ledger signs with its own metadata proof, so the signed transaction differs
   from the site’s bytes: the site must ask to get it back (withSignedTransaction).".
 - Keeping the dev accounts (Alice, Bob, Charlie, Dave, Eve) from sites. This differs from the
-  TAO.app extension, which never offers one to a site. Developer mode shows them on any chain
-  verified not to be Finney's, and where sites can connect TAOApp offers the shown ones like
+  Tao Outsider extension, which never offers one to a site. Developer mode shows them on any chain
+  verified not to be Finney's, and where sites can connect Tao Outsider offers the shown ones like
   any other account. A session holds one while it is shown, and while a new chain is still
   being checked (nothing is signed with it until the check ends). Hidden, it leaves the session
   as a removed account does, and a request naming it is refused with code `4000`, as for an
@@ -551,4 +551,4 @@ try {
 ## Try it
 
 `tools/wc-test-dapp` in this repository is a one-page site that does all of the above against
-the app, and sends the requests TAOApp must refuse. Its README says how to run it.
+the app, and sends the requests Tao Outsider must refuse. Its README says how to run it.

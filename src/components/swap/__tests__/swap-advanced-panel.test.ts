@@ -1,6 +1,6 @@
 /**
  * What is behind the swap's gear, drawn with its hooks stood in: the relay row wears the badge
- * of the account behind a relay of the user's own, and the TAOApp relay wears none.
+ * of the account behind a relay of the user's own, and the Tao Outsider relay wears none.
  */
 import { ReactHookHarness } from '@/src/lib/__tests__/react-hook-harness';
 
@@ -99,8 +99,8 @@ describe('the relay row behind the gear', () => {
         expect(row.badge.props).toEqual({ wallet, proxyMark: 'mark of 5Mine' });
     });
 
-    it('wears no badge for the TAOApp relay, nor for a relay with no account behind it', () => {
-        const taoApp = draw({ label: 'TAOApp relay', address: '', isTaoApp: true });
+    it('wears no badge for the Tao Outsider relay, nor for a relay with no account behind it', () => {
+        const taoApp = draw({ label: 'Tao Outsider relay', address: '', isTaoApp: true });
         expect(taoApp.badge).toBeUndefined();
         expect(taoApp.avatar.type).toBe('TaoAppRelayAvatar');
         expect(draw({ label: 'Gone', address: '5Gone', isTaoApp: false }).badge).toBeUndefined();

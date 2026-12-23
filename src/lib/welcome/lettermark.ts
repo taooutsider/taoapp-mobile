@@ -1,5 +1,5 @@
 /**
- * The TAO.app lettermark as geometry: the two outlines of the beveled "T", and the same
+ * The Tao Outsider lettermark as geometry: the two outlines of the beveled "T", and the same
  * glyph filled with evenly spread points — the shape the welcome network and the launch
  * reveal gather into.
  *

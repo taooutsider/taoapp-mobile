@@ -411,7 +411,7 @@ describe('what the controller sizes a trade from', () => {
 });
 
 describe('a hand-picked validator', () => {
-    it('is kept for this trade only: nothing is stored, and the next form starts without it', async () => {
+    it('is remembered as the trader’s last explicit choice for the next form', async () => {
         const storage = jest.requireMock('@/src/lib/storage') as {
             getData: jest.Mock;
             storeData: jest.Mock;
@@ -439,13 +439,13 @@ describe('a hand-picked validator', () => {
         mockHarness.render();
         await mockHarness.flush();
         expect((state() as unknown as { destHotkey: string }).destHotkey).toBe(VALIDATOR_B);
-        expect([...kept.values()]).not.toContain(VALIDATOR_B);
+        expect([...kept.values()]).toContain(VALIDATOR_B);
 
-        // The next visit mounts the form afresh, on whatever the device kept.
+        // The next visit mounts the form afresh, on the trader's last explicit choice.
         mockHarness.unmount();
         mockHarness = new ReactHookHarness();
         render();
         await mockHarness.flush();
-        expect((state() as unknown as { destHotkey: string }).destHotkey).toBe('');
+        expect((state() as unknown as { destHotkey: string }).destHotkey).toBe(VALIDATOR_B);
     }
 });

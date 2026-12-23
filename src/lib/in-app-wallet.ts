@@ -15,8 +15,8 @@
  * - iOS: Keychain Services (hardware-backed encryption)
  * - Android: Android Keystore + EncryptedSharedPreferences
  *
- * Simulators/Emulators (Development):
- * - Falls back to AsyncStorage (SecureStore doesn't work on simulators)
+ * If the Keychain / Keystore is unavailable the write fails closed. Seeds are
+ * never written to AsyncStorage.
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';

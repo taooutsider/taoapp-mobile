@@ -35,8 +35,8 @@ describe('the legal line under Welcome’s buttons', () => {
         const aboutUrls = ABOUT_LINKS.map(link => link.url);
         expect(aboutUrls).toContain(LEGAL_LINKS.terms);
         expect(aboutUrls).toContain(LEGAL_LINKS.privacy);
-        expect(LEGAL_LINKS.terms).toBe('https://wallet.tao.app/tos');
-        expect(LEGAL_LINKS.privacy).toBe('https://wallet.tao.app/privacy');
+        expect(LEGAL_LINKS.terms).toBe('https://app.taooutsider.com/terms');
+        expect(LEGAL_LINKS.privacy).toBe('https://app.taooutsider.com/privacy');
     });
 
     it('places both links in its sentence, wherever a translation puts them', () => {

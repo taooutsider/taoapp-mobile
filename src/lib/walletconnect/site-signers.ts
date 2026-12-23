@@ -58,14 +58,14 @@ export function siteMessageRefusal(wallet: StoredWallet | undefined): string | n
  * What a site is told when a routed account declines its transaction: no name of a key or an
  * account on this phone, nor how it reaches the one asked. The reason stays in the app.
  */
-export const SITE_DECLINED = 'Declined in TAOApp.';
+export const SITE_DECLINED = 'Declined in Tao Outsider.';
 
 /** A site that did not ask for the transaction back (no `withSignedTransaction`): §7.3. */
 export const OLD_SITE_REFUSAL =
     'This account signs through another account, and this site did not ask to get the signed transaction back (withSignedTransaction).';
 
-/** A route that waits answers the site with this once TAOApp has started it. */
-export const STARTED_IN_APP = 'Started in TAOApp. Follow it in Pending.';
+/** A route that waits answers the site with this once Tao Outsider has started it. */
+export const STARTED_IN_APP = 'Started in Tao Outsider. Follow it in Pending.';
 
 /** MEV Shield never goes inside a route: a site's shielded flow, refused at once. */
 export const SHIELD_ROUTED_REFUSAL =
@@ -73,7 +73,7 @@ export const SHIELD_ROUTED_REFUSAL =
 
 /** A site asked to remove an account's control through a route: the app does it (§10.4). */
 export const SITE_CONTROL_REFUSAL =
-    'Removing this account’s proxies, or the account itself, is done in TAOApp, where it is checked first.';
+    'Removing this account’s proxies, or the account itself, is done in Tao Outsider, where it is checked first.';
 
 /** A Ledger account asked by a site that did not ask for the transaction back. */
 export const LEDGER_SITE_WST_REFUSAL =
@@ -81,7 +81,7 @@ export const LEDGER_SITE_WST_REFUSAL =
 
 /** The route is held by an earlier signature still settling: the site is told only that. */
 export const SITE_BUSY =
-    'TAOApp is still waiting on an earlier transaction for this account. Try again in a few minutes.';
+    'Tao Outsider is still waiting on an earlier transaction for this account. Try again in a few minutes.';
 
 /**
  * What an account row says of how it signs for a site, under its name: only why a row cannot be
@@ -99,7 +99,7 @@ export type SiteRouteAnswer =
     | { readonly kind: 'reading' }
     /** Signed here and handed back whole, for the site to send. */
     | { readonly kind: 'sign' }
-    /** Waits for approvals or a delay: TAOApp starts it, and tells the site. */
+    /** Waits for approvals or a delay: Tao Outsider starts it, and tells the site. */
     | { readonly kind: 'start-in-app' }
     | {
           readonly kind: 'refuse';

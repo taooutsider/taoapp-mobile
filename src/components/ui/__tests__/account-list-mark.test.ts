@@ -2,7 +2,7 @@
  * The round mark a non-account row wears in an identicon's place is one component: its
  * footprint, its corner, its fills and its glyph sizes are drawn there and nowhere else. Where
  * it is worn (the Accounts sheet's Portfolio, the swap's all-positions row, Portfolio's dust
- * group, the TAOApp relay) is drawn in those screens' own harnesses.
+ * group, the Tao Outsider relay) is drawn in those screens' own harnesses.
  */
 import fs from 'fs';
 import path from 'path';

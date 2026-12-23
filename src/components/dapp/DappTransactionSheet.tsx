@@ -11,7 +11,7 @@
  * the request names, while the session grants it. A route that signs at once, through a
  * key in this app, hands the site the whole wrapped transaction to send (`signedTransaction`);
  * a site that cannot take one is refused in words. A route that waits for approvals or a
- * delay cannot answer in time: TAOApp starts it, and tells the site so — only a call that
+ * delay cannot answer in time: Tao Outsider starts it, and tells the site so — only a call that
  * may run late. The answer to each request is the route's own, by what the request can
  * take back;
  * a shielded flow never goes through a route; nothing is signed, booked or started once
@@ -624,7 +624,7 @@ export function DappTransactionSheet({ item }: { item: DappRequestItem }) {
     );
     const siteRecord = useMemo(() => {
         if (!routed) return null;
-        // "add stake for Treasury, asked by app.tao.app": the call for the account, and who asked.
+        // "add stake for Treasury, asked by app.taooutsider.com": the call for the account, and who asked.
         const asker = site.confirmed ? site.host : 'a site';
         const what = routed.structure
             ? summaryTitle(summarizeCall(routed.structure, routed.target.address))
@@ -849,7 +849,7 @@ export function DappTransactionSheet({ item }: { item: DappRequestItem }) {
     ]);
 
     /**
-     * A route that waits cannot answer in time: TAOApp starts it — opens the operation or
+     * A route that waits cannot answer in time: Tao Outsider starts it — opens the operation or
      * announces the call — and tells the site once it has left.
      */
     const startInApp = useCallback(async () => {

@@ -727,7 +727,7 @@ export function AlertsModal({
             </Text>
             <Text style={styles(colors, layout).permissionText}>
                 {permissionBlocked
-                    ? 'Turn them on for TAOApp in system settings to receive alerts'
+                    ? 'Turn them on for Tao Outsider in system settings to receive alerts'
                     : 'Allow notifications to receive price and/or volume alerts'}
             </Text>
             <TouchableOpacity

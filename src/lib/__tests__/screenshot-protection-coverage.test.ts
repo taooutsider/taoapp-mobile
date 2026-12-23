@@ -55,6 +55,6 @@ describe('screenshot protection coverage', () => {
             'components/TransferCodeField.tsx',
         ]);
         expect(helpText).toContain('Your PIN, wherever you type it');
-        expect(helpText).toContain('the code from the TAOApp extension');
+        expect(helpText).toContain('the code from the Tao Outsider extension');
     });
 });

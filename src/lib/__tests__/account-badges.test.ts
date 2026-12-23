@@ -45,7 +45,11 @@ function openingTags(source: string, name: string): string[] {
  */
 const UNBADGED: readonly (readonly [string, string, string])[] = [
     ['components/AccountSheet.tsx', 'label="Portfolio"', 'the sum of every account, not one'],
-    ['components/RelayAccountList.tsx', 'label="TAOApp relay"', 'TAO.app’s relay, not an account'],
+    [
+        'components/RelayAccountList.tsx',
+        'label="Tao Outsider relay"',
+        'Tao Outsider’s relay, not an account',
+    ],
     [
         'components/SettingsDevAccounts.tsx',
         'address={devAccountAddress(',

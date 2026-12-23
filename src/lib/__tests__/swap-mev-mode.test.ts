@@ -213,7 +213,7 @@ describe('the mode a level makes of the preference', () => {
         expect(preferred('pro', 'usable')).toBe('personal');
     });
 
-    it('sends Simple through the TAOApp relay when the chosen account is gone', () => {
+    it('sends Simple through the Tao Outsider relay when the chosen account is gone', () => {
         expect(preferred('lite', 'removed')).toBe('external');
     });
 
@@ -258,7 +258,7 @@ describe('a personal relay paying for this trade', () => {
         expect(apply('pro', known(5n, 5n))).toEqual({ mode: 'personal', gate: 'none' });
     });
 
-    it('sends a Simple trade through the TAOApp relay when the relay is short', () => {
+    it('sends a Simple trade through the Tao Outsider relay when the relay is short', () => {
         expect(apply('lite', known(4n, 5n))).toEqual({ mode: 'external', gate: 'none' });
     });
 
@@ -266,7 +266,7 @@ describe('a personal relay paying for this trade', () => {
         expect(apply('pro', known(4n, 5n))).toEqual({ mode: 'personal', gate: 'relay_unfunded' });
     });
 
-    it('stops Simple too when there is no TAOApp relay to fall back on', () => {
+    it('stops Simple too when there is no Tao Outsider relay to fall back on', () => {
         expect(apply('lite', known(4n, 5n), { support: { ...support, external: false } })).toEqual({
             mode: 'personal',
             gate: 'relay_unfunded',

@@ -180,7 +180,7 @@ export function QrTransferScanner({ onComplete, onCancel, subject = 'backup' }: 
                 <Text style={s.line}>
                     {permission === 'unavailable'
                         ? 'The camera is not available on this device.'
-                        : 'TAOApp needs the camera to read the QR codes.'}
+                        : 'Tao Outsider needs the camera to read the QR codes.'}
                 </Text>
                 {permission === 'denied' && (
                     <AppButton

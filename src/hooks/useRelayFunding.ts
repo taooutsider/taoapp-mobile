@@ -4,7 +4,7 @@
  * Read on its own, apart from how the trade ends up being sent: the answer is what decides
  * the transport (`applyRelayFunding`), so it cannot be taken from a fee estimate priced for
  * whichever transport it picked — a relay found short would send the trade through the
- * TAOApp relay, whose estimate carries no wrapper, and the relay would look fine again.
+ * Tao Outsider relay, whose estimate carries no wrapper, and the relay would look fine again.
  *
  * The wrapper's price depends on the shape of the batch it carries, so a change of shape is
  * a fresh price and a fresh look at the balance. So is an explicit re-check.

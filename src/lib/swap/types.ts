@@ -115,7 +115,7 @@ export interface SwapSnapshot {
     /** The shape of trade the fee was priced for (`useSwapFee`'s key). */
     readonly feeKey: string;
     /**
-     * Who sends it, fixed with the rest of the review: the TAOApp relay on its terms of the
+     * Who sends it, fixed with the rest of the review: the Tao Outsider relay on its terms of the
      * moment (in `external`), or the user's own relay account (in `personal`). Signing uses
      * these, never the live settings — a relay swapped or repriced after the review is a
      * different trade, and gets a review of its own.

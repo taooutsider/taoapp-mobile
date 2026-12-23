@@ -53,11 +53,11 @@ describe('identity decoding', () => {
         const value = new Uint8Array([
             ...vec('TAO App'),
             ...vec('https://github.com/tao'),
-            ...vec('mail@tao.app'),
-            ...vec('https://tao.app'),
+            ...vec('mail@taooutsider.com'),
+            ...vec('https://taooutsider.com'),
             ...vec('discord.gg/tao'),
             ...vec('A subnet.'),
-            ...vec('https://tao.app/logo.png'),
+            ...vec('https://taooutsider.com/logo.png'),
             additional.length << 2,
             ...additional,
         ]);
@@ -65,11 +65,11 @@ describe('identity decoding', () => {
         expect(decoded).toEqual({
             subnetName: 'TAO App',
             githubRepo: 'https://github.com/tao',
-            subnetContact: 'mail@tao.app',
-            subnetUrl: 'https://tao.app',
+            subnetContact: 'mail@taooutsider.com',
+            subnetUrl: 'https://taooutsider.com',
             discord: 'discord.gg/tao',
             description: 'A subnet.',
-            logoUrl: 'https://tao.app/logo.png',
+            logoUrl: 'https://taooutsider.com/logo.png',
             additionalHex: '0xdeadbeef',
         });
     });

@@ -86,7 +86,7 @@ export interface TaoNetworkProfile {
     readonly caip2: string;
     readonly ss58Prefix: 42;
     readonly rpcEndpoints: readonly TaoNetworkRpcEndpoint[];
-    /** URLs are deliberately absent for networks that cannot use TAO.app services. */
+    /** URLs are deliberately absent for networks that cannot use Tao Outsider services. */
     readonly apiBaseUrl: string | null;
     readonly mcpServerUrl: string | null;
     /** Null on networks where we run no relay; those get the direct on-chain shield only. */
@@ -144,21 +144,10 @@ export const TAO_NETWORK_PROFILES: Readonly<Record<KnownTaoNetworkId, TaoNetwork
         caip2: 'polkadot:2f0555cc76fc2840a25a6ea3b9637146',
         ss58Prefix: 42,
         rpcEndpoints: [
-            { id: 'latent-light', url: 'wss://lite.sub.latent.to:443', roles: ['live'] },
             {
                 id: 'opentensor-light',
                 url: 'wss://entrypoint-finney.opentensor.ai:443',
                 roles: ['live'],
-            },
-            {
-                id: 'latent-paritydb-archive',
-                url: 'wss://archive-paritydb.sub.latent.to',
-                roles: ['live', 'historical'],
-            },
-            {
-                id: 'latent-archive',
-                url: 'wss://archive.sub.latent.to:443',
-                roles: ['live', 'historical'],
             },
             {
                 id: 'opentensor-archive',
@@ -168,11 +157,8 @@ export const TAO_NETWORK_PROFILES: Readonly<Record<KnownTaoNetworkId, TaoNetwork
         ],
         apiBaseUrl: ENV.API_BASE_URL,
         mcpServerUrl: ENV.MCP_SERVER_URL,
-        relay: {
-            url: `${ENV.API_BASE_URL}/api/relay/submit`,
-            feeAddress: '5CGFafirkRFzQRRtRqEXXgmGH91wVbsKRfdGxuqAAQb8kLUi',
-            feeRao: 210_000n,
-        },
+        // No proprietary relay is shipped. Direct on-chain shield remains available.
+        relay: null,
         capabilities: FINNEY_CAPABILITIES,
         customSession: null,
     },

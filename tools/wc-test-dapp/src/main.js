@@ -1,7 +1,7 @@
 /**
- * A site that treats TAOApp as its wallet, over WalletConnect's `polkadot` namespace — the way
- * tao.app will. Everything a real site sends is sent here: a pairing, sign-in, messages, and
- * transactions built by polkadot.js; plus requests TAOApp must refuse.
+ * A site that treats Tao Outsider as its wallet, over WalletConnect's `polkadot` namespace — the way
+ * taooutsider.com will. Everything a real site sends is sent here: a pairing, sign-in, messages, and
+ * transactions built by polkadot.js; plus requests Tao Outsider must refuse.
  */
 import SignClient from '@walletconnect/sign-client';
 import { ApiPromise, WsProvider } from '@polkadot/api';
@@ -21,12 +21,12 @@ const NETWORKS = {
     },
 };
 const METHODS = ['polkadot_signTransaction', 'polkadot_signMessage'];
-/** TAOApp's own event: the names of the session's accounts after the user renamed one. */
+/** Tao Outsider's own event: the names of the session's accounts after the user renamed one. */
 const NAMES_EVENT = 'taoapp_accountNamesChanged';
-/** TAOApp's own event: which of the session's accounts sign through another account. */
+/** Tao Outsider's own event: which of the session's accounts sign through another account. */
 const ROUTED_EVENT = 'taoapp_routedAccountsChanged';
 const EVENTS = ['accountsChanged', 'chainChanged', NAMES_EVENT, ROUTED_EVENT];
-/** TAOApp's answer when it started a routed request on the phone instead of signing it. */
+/** Tao Outsider's answer when it started a routed request on the phone instead of signing it. */
 const STARTED_IN_APP_CODE = 4002;
 const PROJECT_ID = import.meta.env.VITE_WC_PROJECT_ID;
 
@@ -51,7 +51,7 @@ function log(label, value, tone) {
 
 // ─── Result ───────────────────────────────────────────────────
 
-/** The last thing sent to TAOApp and how it ended, pinned at the top of the page. */
+/** The last thing sent to Tao Outsider and how it ended, pinned at the top of the page. */
 function showResult(status, tone, rows = []) {
     $('result-status').textContent = status;
     $('result-status').className = tone ?? 'muted';
@@ -89,7 +89,7 @@ async function wcClient() {
         projectId: PROJECT_ID,
         metadata: {
             name: 'WC Test dApp',
-            description: 'Exercises the wallet side of TAOApp',
+            description: 'Exercises the wallet side of Tao Outsider',
             url: location.origin,
             icons: [],
         },
@@ -110,7 +110,7 @@ async function wcClient() {
                     taoapp_accountNames: data,
                 },
             });
-            showResult('✓ Account names updated by TAOApp', 'ok', [['Names', data]]);
+            showResult('✓ Account names updated by Tao Outsider', 'ok', [['Names', data]]);
         } else if (name === ROUTED_EVENT) {
             setSession({
                 ...state.session,
@@ -119,9 +119,9 @@ async function wcClient() {
                     taoapp_routedAccounts: data,
                 },
             });
-            showResult('Routed accounts updated by TAOApp', 'muted', [['Routed', data]]);
+            showResult('Routed accounts updated by Tao Outsider', 'muted', [['Routed', data]]);
         } else if (name === 'accountsChanged') {
-            showResult('Accounts changed in TAOApp', 'muted', [['Accounts', data]]);
+            showResult('Accounts changed in Tao Outsider', 'muted', [['Accounts', data]]);
         }
     });
     state.client.on('session_update', ({ topic, params }) => {
@@ -140,7 +140,7 @@ function sessionAccounts() {
         .map(account => account.slice(prefix.length));
 }
 
-/** Account names TAOApp sends in `sessionProperties.taoapp_accountNames` (JSON address → name). */
+/** Account names Tao Outsider sends in `sessionProperties.taoapp_accountNames` (JSON address → name). */
 function accountNames(session) {
     try {
         return JSON.parse(session?.sessionProperties?.taoapp_accountNames ?? '{}');
@@ -155,7 +155,7 @@ function setSession(session) {
     $('connect').disabled = !!session;
     const accounts = sessionAccounts();
     const names = accountNames(session);
-    // The value stays the address; the label shows the name TAOApp sent, when it sent one.
+    // The value stays the address; the label shows the name Tao Outsider sent, when it sent one.
     $('account').innerHTML = accounts
         .map(a => {
             const option = document.createElement('option');
@@ -181,8 +181,8 @@ async function connect() {
     });
     $('pairing').hidden = false;
     $('uri').textContent = uri;
-    // Opened on this phone: TAOApp then says to go back here. The QR code stays the bare URI.
-    $('deep-link').href = `taoapp://wc?uri=${encodeURIComponent(uri)}&from=browser`;
+    // Opened on this phone: Tao Outsider then says to go back here. The QR code stays the bare URI.
+    $('deep-link').href = `tao-outsider://wc?uri=${encodeURIComponent(uri)}&from=browser`;
     await QRCode.toCanvas($('qr'), uri, { width: 240, margin: 1 });
     log('pairing URI ready — scan it, paste it, or open the link on the phone');
     try {
@@ -213,7 +213,7 @@ async function disconnect() {
 }
 
 async function request(method, params) {
-    if (!state.session) throw new Error('Connect TAOApp first');
+    if (!state.session) throw new Error('Connect Tao Outsider first');
     log(`→ ${method}`, params);
     try {
         const result = await state.client.request({
@@ -230,7 +230,7 @@ async function request(method, params) {
 }
 
 /** polkadot.js's Signer, answered by the phone. */
-/** The bytes TAOApp signed for the last transaction, when it sent them back. */
+/** The bytes Tao Outsider signed for the last transaction, when it sent them back. */
 let lastSigned = null;
 const signer = {
     signPayload: async payload => {
@@ -278,7 +278,7 @@ async function signMessage(text, what) {
         ['Account', account()],
         ['Message', text],
     ];
-    showResult('Waiting for TAOApp…', 'muted', asked);
+    showResult('Waiting for Tao Outsider…', 'muted', asked);
     const { signature } = await signer.signRaw({ address: account(), data: stringToHex(text) });
     const { isValid, crypto: scheme } = signatureVerify(text, signature, account());
     showResult(
@@ -301,7 +301,7 @@ async function signMessage(text, what) {
 
 function account() {
     const value = $('account').value;
-    if (!value) throw new Error('Connect TAOApp first');
+    if (!value) throw new Error('Connect Tao Outsider first');
     return value;
 }
 
@@ -346,7 +346,7 @@ async function signTx(kind) {
         ['Account', account()],
         ['Call', tx.method.toHuman()],
     ];
-    showResult('Waiting for TAOApp…', 'muted', asked);
+    showResult('Waiting for Tao Outsider…', 'muted', asked);
     log(`built ${tx.method.section}.${tx.method.method}`, tx.method.toHuman());
     lastSigned = null;
     try {
@@ -357,7 +357,7 @@ async function signTx(kind) {
         });
     } catch (error) {
         if (error?.code === STARTED_IN_APP_CODE) {
-            showResult('Started in TAOApp — follow it in Pending', 'muted', [
+            showResult('Started in Tao Outsider — follow it in Pending', 'muted', [
                 ...asked,
                 ['Answer', String(error.message)],
             ]);
@@ -437,20 +437,20 @@ async function trap(kind) {
             payload.specVersion = '0x00000001';
             break;
         case 'unreadable':
-            // Bytes no metadata reads: TAOApp signs only what it can show.
+            // Bytes no metadata reads: Tao Outsider signs only what it can show.
             payload.method = '0xee' + 'ee'.repeat(7);
             break;
     }
-    showResult('Waiting for TAOApp…', 'muted', [['Asked', `trap: ${kind}`]]);
+    showResult('Waiting for Tao Outsider…', 'muted', [['Asked', `trap: ${kind}`]]);
     try {
         await request('polkadot_signTransaction', {
             address: payload.address,
             transactionPayload: payload,
         });
-        showResult(`✗ Trap ${kind}: TAOApp signed — it should have refused`, 'bad', [
+        showResult(`✗ Trap ${kind}: Tao Outsider signed — it should have refused`, 'bad', [
             ['Asked', `trap: ${kind}`],
         ]);
-        log(`TRAP ${kind}: TAOApp signed — it should have refused`, undefined, 'bad');
+        log(`TRAP ${kind}: Tao Outsider signed — it should have refused`, undefined, 'bad');
     } catch (error) {
         showResult(`✓ Trap ${kind}: refused, as it should be`, 'ok', [
             ['Asked', `trap: ${kind}`],
@@ -501,7 +501,7 @@ const actions = {
     'sign-text': () => signMessage($('message').value, 'sign text'),
     'sign-siws': () => signMessage(siws(location.host), 'sign in (SIWS)'),
     'sign-siws-other': () =>
-        signMessage(siws('tao.app.evil.example'), 'sign in for another domain'),
+        signMessage(siws('taooutsider.com.evil.example'), 'sign in for another domain'),
     'tx-transfer': () => signTx('transfer'),
     'tx-stake': () => signTx('stake'),
     'tx-batch': () => signTx('batch'),

@@ -3,7 +3,13 @@ export const ExecutionEnvironment = { StoreClient: 'storeClient' };
 const Constants = {
     isDevice: false,
     executionEnvironment: 'bare',
-    expoConfig: null,
+    expoConfig: {
+        extra: {
+            enableAppleWatch: false,
+            enableWalletConnect: true,
+            enableSavant: true,
+        },
+    },
 };
 
 export default Constants;

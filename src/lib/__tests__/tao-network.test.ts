@@ -167,10 +167,7 @@ describe('selected Subtensor client bootstrap', () => {
     it('keeps the existing Finney endpoint baseline in the default client constructor', () => {
         const client = new SubtensorWSClient();
         expect((client as unknown as { endpoints: readonly string[] }).endpoints).toEqual([
-            'wss://lite.sub.latent.to:443',
             'wss://entrypoint-finney.opentensor.ai:443',
-            'wss://archive-paritydb.sub.latent.to',
-            'wss://archive.sub.latent.to:443',
             'wss://archive.chain.opentensor.ai:443',
         ]);
     });

@@ -160,7 +160,12 @@ describe('network execution boundaries', () => {
             json: async () => ({ success: true, submission_id: 's', block_hash: '0x1' }),
         });
         global.fetch = fetchSpy as any;
-        const relay = TAO_NETWORK_PROFILES.finney.relay!;
+        expect(TAO_NETWORK_PROFILES.finney.relay).toBeNull();
+        const relay = {
+            url: 'https://relay.example/submit',
+            feeRao: 1n,
+            feeAddress: '5RelayFees',
+        };
 
         await submitViaRelay({ author: 'a', ciphertext: '0x' }, relay);
 

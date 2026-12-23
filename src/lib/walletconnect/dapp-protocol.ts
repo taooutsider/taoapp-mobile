@@ -40,7 +40,7 @@ export const SUPPORTED_EVENTS: readonly string[] = [
 /**
  * The names of the accounts a site was given, as `sessionProperties[ACCOUNT_NAMES_PROPERTY]`:
  * JSON of `{ [ss58 address]: name }`. WalletConnect's `polkadot` namespace carries addresses
- * only; this is our own property, read by tao.app and ignored by anyone else. Set when the
+ * only; this is our own property, read by taooutsider.com and ignored by anyone else. Set when the
  * session is approved — WalletConnect has no way to change it afterwards.
  */
 export const ACCOUNT_NAMES_PROPERTY = 'taoapp_accountNames';
@@ -74,7 +74,7 @@ export interface DappRpcError {
 export const REQUEST_REFUSED = 4000;
 export const METHOD_NOT_FOUND = 4001;
 /**
- * Not signed here, started in TAOApp instead: a route that waits for approvals or a delay.
+ * Not signed here, started in Tao Outsider instead: a route that waits for approvals or a delay.
  * The site stops following it; the person follows it in Pending. Information, not an
  * error — any site may receive it, and its message says where the work went.
  */
@@ -114,18 +114,18 @@ const OWN_LINK_PARAMS = ['from'] as const;
 
 /**
  * A site's link to this app, and the query it carries: the app's own scheme
- * (`taoapp://wc?…`), or the https link on wallet.tao.app that iOS and Android hand to the
- * app as a Universal Link / App Link (`https://wallet.tao.app/wc?…`).
+ * (`tao-outsider://wc?…`), or the https link on app.taooutsider.com that iOS and Android hand to the
+ * app as a Universal Link / App Link (`https://app.taooutsider.com/wc?…`).
  */
-const SITE_LINK = /^(?:taoapp:\/\/wc|https:\/\/wallet\.tao\.app\/wc)\/?\?(.*)$/i;
+const SITE_LINK = /^(?:tao-outsider:\/\/wc|https:\/\/app\.taooutsider\.com\/wc)\/?\?(.*)$/i;
 
 function siteLinkQuery(url: string): string | null {
     return SITE_LINK.exec(url.trim())?.[1] ?? null;
 }
 
 /**
- * The pairing URI a link carries: `taoapp://wc?uri=<encoded wc: URI>` or
- * `https://wallet.tao.app/wc?uri=<encoded wc: URI>`, as a site opens it from a phone's
+ * The pairing URI a link carries: `tao-outsider://wc?uri=<encoded wc: URI>` or
+ * `https://app.taooutsider.com/wc?uri=<encoded wc: URI>`, as a site opens it from a phone's
  * browser. Anything else — the bare scheme a wallet returns the user with, the dev-client
  * link — is not ours and reads as null.
  */
@@ -185,8 +185,8 @@ export function dappLinkAction(url: string | null, available: boolean): DappLink
 
 /**
  * What a scanned code or a pasted link pairs with: a bare WalletConnect URI, or a site's
- * link to this app (`taoapp://wc?uri=…` or `https://wallet.tao.app/wc?uri=…`) — the form a
- * site shows so a phone's own camera opens TAOApp.
+ * link to this app (`tao-outsider://wc?uri=…` or `https://app.taooutsider.com/wc?uri=…`) — the form a
+ * site shows so a phone's own camera opens Tao Outsider.
  */
 export function parsePairingText(text: string): string | null {
     return parseWalletConnectUri(text) ?? parseDappDeepLink(text);
@@ -276,7 +276,7 @@ export function siteIdentity(
 
 /**
  * How far a site is vouched for (2026-10-27): `ours` — Verify confirmed it and it is one of
- * TAOApp's own (`isTaoAppHost`); `domain` — Verify confirmed its address, but the site is not
+ * Tao Outsider's own (`isTaoAppHost`); `domain` — Verify confirmed its address, but the site is not
  * ours: real, not vouched for; `none` — not confirmed, caught out by Verify, or reported as a
  * scam. Read from the confirmed origin, never from what the site says of itself, so no site can
  * name itself into `ours`.
@@ -331,7 +331,7 @@ export function siteFace(
         icon: trust === 'ours' ? (peer.icons?.find(url => /^https:\/\//.test(url)) ?? null) : null,
         spoken:
             trust === 'ours'
-                ? `${nameFirst ? `${name}, ${host}` : host}, TAOApp verified`
+                ? `${nameFirst ? `${name}, ${host}` : host}, Tao Outsider verified`
                 : trust === 'domain'
                   ? `${host}, domain verified${calls}`
                   : `${host}${calls}`,
@@ -373,9 +373,14 @@ export function signInVerdict(domain: string, site: SiteIdentity): SignInVerdict
     return { ok: true };
 }
 
-/** tao.app and its subdomains — the one site this app is made with. */
+/** taooutsider.com and its subdomains — the one site this app is made with. */
 export function isTaoAppHost(host: string): boolean {
-    return host === 'tao.app' || host === 'www.tao.app' || host.endsWith('.tao.app');
+    return (
+        host === 'taooutsider.com' ||
+        host === 'www.taooutsider.com' ||
+        host === 'app.taooutsider.com' ||
+        host.endsWith('.taooutsider.com')
+    );
 }
 
 // ─── Proposals ────────────────────────────────────────────────

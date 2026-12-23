@@ -29,7 +29,7 @@ describe('DeveloperMenuSessionController', () => {
 describe('developer network failure recovery copy', () => {
     it('does not offer an unavailable same-network retry after promotion', () => {
         expect(getDeveloperNetworkFailureMessage('Finney warming failed.')).toBe(
-            'Finney warming failed. Keep TAOApp open and unlocked. If the target is not active, try again. If it is already active, switch to another network before trying again.'
+            'Finney warming failed. Keep Tao Outsider open and unlocked. If the target is not active, try again. If it is already active, switch to another network before trying again.'
         );
     });
 });

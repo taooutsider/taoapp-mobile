@@ -43,7 +43,7 @@ it.each([false, true])(
                     message: {
                         id: '1',
                         role: 'assistant',
-                        content: '[Site](https://tao.app)',
+                        content: '[Site](https://taooutsider.com)',
                         isStreaming,
                         isComplete: !isStreaming,
                     } as any,
@@ -51,9 +51,9 @@ it.each([false, true])(
                 })
             );
             expect(mockHandlers).toHaveLength(1);
-            expect(mockHandlers[0]('https://tao.app')).toBe(false);
+            expect(mockHandlers[0]('https://taooutsider.com')).toBe(false);
             expect(openLink).toHaveBeenCalledTimes(1);
-            expect(openLink).toHaveBeenLastCalledWith('https://tao.app', colors);
+            expect(openLink).toHaveBeenLastCalledWith('https://taooutsider.com', colors);
         }
     }
 );

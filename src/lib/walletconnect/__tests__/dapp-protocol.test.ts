@@ -88,59 +88,59 @@ describe('links', () => {
         expect(parseWalletConnectUri(URI.replace(/symKey=\w+/, 'symKey=zz'))).toBeNull();
     });
 
-    it('reads the pairing URI out of a taoapp://wc link', () => {
-        expect(parseDappDeepLink(`taoapp://wc?uri=${encodeURIComponent(URI)}`)).toBe(URI);
-        expect(parseDappDeepLink(`taoapp://wc/?uri=${encodeURIComponent(URI)}`)).toBe(URI);
+    it('reads the pairing URI out of a tao-outsider://wc link', () => {
+        expect(parseDappDeepLink(`tao-outsider://wc?uri=${encodeURIComponent(URI)}`)).toBe(URI);
+        expect(parseDappDeepLink(`tao-outsider://wc/?uri=${encodeURIComponent(URI)}`)).toBe(URI);
     });
 
     it('leaves every other link of the scheme alone', () => {
-        expect(parseDappDeepLink('taoapp://')).toBeNull();
+        expect(parseDappDeepLink('tao-outsider://')).toBeNull();
         expect(
-            parseDappDeepLink('taoapp://expo-development-client/?url=http%3A%2F%2Flocalhost')
+            parseDappDeepLink('tao-outsider://expo-development-client/?url=http%3A%2F%2Flocalhost')
         ).toBeNull();
-        expect(parseDappDeepLink('taoapp://wc?uri=not-a-wc-uri')).toBeNull();
-        expect(parseDappDeepLink('taoapp://wc?uri=%E0%A4%A')).toBeNull();
+        expect(parseDappDeepLink('tao-outsider://wc?uri=not-a-wc-uri')).toBeNull();
+        expect(parseDappDeepLink('tao-outsider://wc?uri=%E0%A4%A')).toBeNull();
     });
 
-    it("pairs from either a WalletConnect URI or a site's taoapp://wc link", () => {
+    it("pairs from either a WalletConnect URI or a site's tao-outsider://wc link", () => {
         expect(parsePairingText(URI)).toBe(URI);
-        expect(parsePairingText(` taoapp://wc?uri=${encodeURIComponent(URI)} `)).toBe(URI);
+        expect(parsePairingText(` tao-outsider://wc?uri=${encodeURIComponent(URI)} `)).toBe(URI);
         expect(parsePairingText(ALICE)).toBeNull();
-        expect(parsePairingText('taoapp://')).toBeNull();
-        expect(parsePairingText('taoapp://wc?uri=not-a-wc-uri')).toBeNull();
+        expect(parsePairingText('tao-outsider://')).toBeNull();
+        expect(parsePairingText('tao-outsider://wc?uri=not-a-wc-uri')).toBeNull();
     });
 });
 
 describe('parseDappDeepLink', () => {
     it('reads the URI whether the link arrives encoded or already decoded', () => {
-        const encoded = `taoapp://wc?uri=${encodeURIComponent(URI)}&from=browser`;
-        const decoded = `taoapp://wc?uri=${URI}&from=browser`;
+        const encoded = `tao-outsider://wc?uri=${encodeURIComponent(URI)}&from=browser`;
+        const decoded = `tao-outsider://wc?uri=${URI}&from=browser`;
         expect(parseDappDeepLink(encoded)).toBe(URI);
         expect(parseDappDeepLink(decoded)).toBe(URI);
-        expect(parseDappDeepLink(`taoapp://wc?uri=${URI}`)).toBe(URI);
+        expect(parseDappDeepLink(`tao-outsider://wc?uri=${URI}`)).toBe(URI);
         expect(linkFromBrowser(decoded)).toBe(true);
-        expect(parseDappDeepLink('taoapp://wc?from=browser')).toBeNull();
+        expect(parseDappDeepLink('tao-outsider://wc?from=browser')).toBeNull();
     });
 
-    it('reads the same link on wallet.tao.app, the one the phone opens TAOApp for', () => {
-        const link = `https://wallet.tao.app/wc?uri=${encodeURIComponent(URI)}&from=browser`;
+    it('reads the same link on app.taooutsider.com, the one the phone opens Tao Outsider for', () => {
+        const link = `https://app.taooutsider.com/wc?uri=${encodeURIComponent(URI)}&from=browser`;
         expect(parseDappDeepLink(link)).toBe(URI);
-        expect(parseDappDeepLink(`https://wallet.tao.app/wc?uri=${URI}`)).toBe(URI);
+        expect(parseDappDeepLink(`https://app.taooutsider.com/wc?uri=${URI}`)).toBe(URI);
         expect(linkFromBrowser(link)).toBe(true);
         expect(dappLinkAction(link, true)).toEqual({ kind: 'pair', uri: URI, fromBrowser: true });
-        expect(parsePairingText(`https://wallet.tao.app/wc/?uri=${encodeURIComponent(URI)}`)).toBe(
-            URI
-        );
+        expect(
+            parsePairingText(`https://app.taooutsider.com/wc/?uri=${encodeURIComponent(URI)}`)
+        ).toBe(URI);
     });
 
     it('takes no other site, scheme or path for one', () => {
         const query = `?uri=${encodeURIComponent(URI)}`;
         for (const url of [
-            `http://wallet.tao.app/wc${query}`,
+            `http://app.taooutsider.com/wc${query}`,
             `https://evil.example/wc${query}`,
-            `https://wallet.tao.app.evil.example/wc${query}`,
-            `https://wallet.tao.app/other${query}`,
-            `https://tao.app/wc${query}`,
+            `https://app.taooutsider.com.evil.example/wc${query}`,
+            `https://app.taooutsider.com/other${query}`,
+            `https://taooutsider.com/wc${query}`,
         ]) {
             expect(parseDappDeepLink(url)).toBeNull();
         }
@@ -148,7 +148,7 @@ describe('parseDappDeepLink', () => {
 });
 
 describe('dappLinkAction', () => {
-    const link = `taoapp://wc?uri=${encodeURIComponent(URI)}`;
+    const link = `tao-outsider://wc?uri=${encodeURIComponent(URI)}`;
 
     it('pairs a site link where sites can connect', () => {
         expect(dappLinkAction(link, true)).toEqual({ kind: 'pair', uri: URI, fromBrowser: false });
@@ -169,58 +169,72 @@ describe('dappLinkAction', () => {
     });
 
     it('leaves every other link alone', () => {
-        expect(dappLinkAction('taoapp://', false)).toEqual({ kind: 'ignore' });
-        expect(dappLinkAction('taoapp://', true)).toEqual({ kind: 'ignore' });
+        expect(dappLinkAction('tao-outsider://', false)).toEqual({ kind: 'ignore' });
+        expect(dappLinkAction('tao-outsider://', true)).toEqual({ kind: 'ignore' });
         expect(dappLinkAction(null, false)).toEqual({ kind: 'ignore' });
     });
 });
 
 describe('sites', () => {
-    it('names a site by its host and knows tao.app', () => {
-        expect(siteHost('https://www.tao.app/stake?x=1')).toBe('www.tao.app');
+    it('names a site by its host and knows taooutsider.com', () => {
+        expect(siteHost('https://www.taooutsider.com/stake?x=1')).toBe('www.taooutsider.com');
         expect(siteHost('http://localhost:5173')).toBe('localhost:5173');
         expect(siteHost(undefined)).toBe('Unknown site');
-        expect(isTaoAppHost('tao.app')).toBe(true);
-        expect(isTaoAppHost('beta.tao.app')).toBe(true);
-        expect(isTaoAppHost('tao.app.evil.com')).toBe(false);
-        expect(isTaoAppHost('nottao.app')).toBe(false);
+        expect(isTaoAppHost('taooutsider.com')).toBe(true);
+        expect(isTaoAppHost('beta.taooutsider.com')).toBe(true);
+        expect(isTaoAppHost('taooutsider.com.evil.com')).toBe(false);
+        expect(isTaoAppHost('nottaooutsider.com')).toBe(false);
     });
 
     it('names only a confirmed site in a system prompt', () => {
-        expect(promptSiteName({ host: 'tao.app', confirmed: true })).toBe('tao.app');
-        expect(promptSiteName({ host: 'tao.app', confirmed: false })).toBe('an unconfirmed site');
+        expect(promptSiteName({ host: 'taooutsider.com', confirmed: true })).toBe(
+            'taooutsider.com'
+        );
+        expect(promptSiteName({ host: 'taooutsider.com', confirmed: false })).toBe(
+            'an unconfirmed site'
+        );
     });
 
     it('names a site by the origin Verify confirmed, never by what it claims', () => {
         expect(
-            siteIdentity('https://tao.app', { validation: 'VALID', origin: 'https://evil.example' })
+            siteIdentity('https://taooutsider.com', {
+                validation: 'VALID',
+                origin: 'https://evil.example',
+            })
         ).toEqual({ host: 'evil.example', confirmed: true });
         expect(
-            siteIdentity('https://tao.app', { validation: 'UNKNOWN', origin: 'https://tao.app' })
-        ).toEqual({ host: 'tao.app', confirmed: false });
-        expect(siteIdentity('https://tao.app', { validation: 'UNKNOWN', origin: null })).toEqual({
-            host: 'tao.app',
+            siteIdentity('https://taooutsider.com', {
+                validation: 'UNKNOWN',
+                origin: 'https://taooutsider.com',
+            })
+        ).toEqual({ host: 'taooutsider.com', confirmed: false });
+        expect(
+            siteIdentity('https://taooutsider.com', { validation: 'UNKNOWN', origin: null })
+        ).toEqual({
+            host: 'taooutsider.com',
             confirmed: false,
         });
     });
 
     it('names a site Verify caught lying by where it really is, unconfirmed', () => {
         expect(
-            siteIdentity('https://tao.app', {
+            siteIdentity('https://taooutsider.com', {
                 validation: 'INVALID',
                 origin: 'https://evil.example',
             })
         ).toEqual({ host: 'evil.example', confirmed: false });
         // Nothing attested: only the claim is left to show, and it is not confirmed.
-        expect(siteIdentity('https://tao.app', { validation: 'INVALID', origin: null })).toEqual({
-            host: 'tao.app',
+        expect(
+            siteIdentity('https://taooutsider.com', { validation: 'INVALID', origin: null })
+        ).toEqual({
+            host: 'taooutsider.com',
             confirmed: false,
         });
     });
 
     it('never confirms a site reported as a scam', () => {
         expect(
-            siteIdentity('https://tao.app', {
+            siteIdentity('https://taooutsider.com', {
                 validation: 'VALID',
                 origin: 'https://evil.example',
                 isScam: true,
@@ -231,33 +245,48 @@ describe('sites', () => {
     it('vouches only for a confirmed site of ours; a confirmed other is real, not vouched for', () => {
         const trust = (claim: string, verify: Parameters<typeof siteIdentity>[1]) =>
             siteTrust(siteIdentity(claim, verify));
-        expect(trust('https://tao.app', { validation: 'VALID', origin: 'https://tao.app' })).toBe(
-            'ours'
-        );
         expect(
-            trust('https://forge.tao.app', { validation: 'VALID', origin: 'https://forge.tao.app' })
+            trust('https://taooutsider.com', {
+                validation: 'VALID',
+                origin: 'https://taooutsider.com',
+            })
         ).toBe('ours');
-        // A site that calls itself tao.app is where Verify says it is: someone else's.
         expect(
-            trust('https://tao.app', { validation: 'VALID', origin: 'https://evil.example' })
+            trust('https://forge.taooutsider.com', {
+                validation: 'VALID',
+                origin: 'https://forge.taooutsider.com',
+            })
+        ).toBe('ours');
+        // A site that calls itself taooutsider.com is where Verify says it is: someone else's.
+        expect(
+            trust('https://taooutsider.com', {
+                validation: 'VALID',
+                origin: 'https://evil.example',
+            })
         ).toBe('domain');
         expect(
-            trust('https://tao.app.evil.com', {
+            trust('https://taooutsider.com.evil.com', {
                 validation: 'VALID',
-                origin: 'https://tao.app.evil.com',
+                origin: 'https://taooutsider.com.evil.com',
             })
         ).toBe('domain');
         // Not confirmed, caught out, or a scam: nothing to vouch for, even at our address.
-        expect(trust('https://tao.app', { validation: 'UNKNOWN', origin: 'https://tao.app' })).toBe(
-            'none'
-        );
-        expect(trust('https://tao.app', { validation: 'INVALID', origin: 'https://tao.app' })).toBe(
-            'none'
-        );
         expect(
-            trust('https://tao.app', {
+            trust('https://taooutsider.com', {
+                validation: 'UNKNOWN',
+                origin: 'https://taooutsider.com',
+            })
+        ).toBe('none');
+        expect(
+            trust('https://taooutsider.com', {
+                validation: 'INVALID',
+                origin: 'https://taooutsider.com',
+            })
+        ).toBe('none');
+        expect(
+            trust('https://taooutsider.com', {
                 validation: 'VALID',
-                origin: 'https://tao.app',
+                origin: 'https://taooutsider.com',
                 isScam: true,
             })
         ).toBe('none');
@@ -265,22 +294,26 @@ describe('sites', () => {
 
     it('names a site of ours by its name first, any other by the address it is checked by', () => {
         const ours = siteFace(
-            { url: 'https://forge.tao.app', name: 'Forge', icons: ['https://forge.tao.app/i.png'] },
-            { validation: 'VALID', origin: 'https://forge.tao.app' }
+            {
+                url: 'https://forge.taooutsider.com',
+                name: 'Forge',
+                icons: ['https://forge.taooutsider.com/i.png'],
+            },
+            { validation: 'VALID', origin: 'https://forge.taooutsider.com' }
         );
         expect(ours).toMatchObject({
             trust: 'ours',
             lead: 'Forge',
-            under: 'forge.tao.app',
-            icon: 'https://forge.tao.app/i.png',
-            spoken: 'Forge, forge.tao.app, TAOApp verified',
+            under: 'forge.taooutsider.com',
+            icon: 'https://forge.taooutsider.com/i.png',
+            spoken: 'Forge, forge.taooutsider.com, Tao Outsider verified',
         });
-        // A confirmed other calling itself TAOApp: the address leads, the name is quiet under
+        // A confirmed other calling itself Tao Outsider: the address leads, the name is quiet under
         // it, its icon is never fetched, and "verified" is heard with the address.
         const other = siteFace(
             {
                 url: 'https://uniswap-x.com',
-                name: 'TAOApp',
+                name: 'Tao Outsider',
                 icons: ['https://uniswap-x.com/t.png'],
             },
             { validation: 'VALID', origin: 'https://uniswap-x.com' }
@@ -288,35 +321,43 @@ describe('sites', () => {
         expect(other).toMatchObject({
             trust: 'domain',
             lead: 'uniswap-x.com',
-            under: 'TAOApp',
+            under: 'Tao Outsider',
             icon: null,
-            spoken: 'uniswap-x.com, domain verified. Calls itself TAOApp',
+            spoken: 'uniswap-x.com, domain verified. Calls itself Tao Outsider',
         });
         // Not confirmed, even at our address: no icon, no "verified".
         const unconfirmed = siteFace(
-            { url: 'https://tao.app', name: 'TAO.app', icons: ['https://tao.app/i.png'] },
+            {
+                url: 'https://taooutsider.com',
+                name: 'taooutsider.com',
+                icons: ['https://taooutsider.com/i.png'],
+            },
             { validation: 'UNKNOWN', origin: null }
         );
         expect(unconfirmed).toMatchObject({
             trust: 'none',
-            lead: 'tao.app',
-            // "TAO.app" only repeats the address.
+            lead: 'taooutsider.com',
+            // "taooutsider.com" only repeats the address.
             under: null,
             icon: null,
-            spoken: 'tao.app',
+            spoken: 'taooutsider.com',
         });
         // A name that only repeats the address is not said twice; an icon that is not https is
         // never taken.
         expect(
             siteFace(
-                { url: 'https://tao.app', name: ' tao.app ', icons: ['http://tao.app/i.png'] },
-                { validation: 'VALID', origin: 'https://tao.app' }
+                {
+                    url: 'https://taooutsider.com',
+                    name: ' taooutsider.com ',
+                    icons: ['http://taooutsider.com/i.png'],
+                },
+                { validation: 'VALID', origin: 'https://taooutsider.com' }
             )
         ).toMatchObject({
-            lead: 'tao.app',
+            lead: 'taooutsider.com',
             under: null,
             icon: null,
-            spoken: 'tao.app, TAOApp verified',
+            spoken: 'taooutsider.com, Tao Outsider verified',
         });
     });
 
@@ -334,16 +375,16 @@ describe('normalizePeerMetadata', () => {
     it('keeps well-formed metadata, trimmed', () => {
         expect(
             normalizePeerMetadata({
-                name: '  TAO.app ',
+                name: '  Tao Outsider ',
                 description: 'Stake',
-                url: 'https://tao.app',
-                icons: ['https://tao.app/icon.png'],
+                url: 'https://taooutsider.com',
+                icons: ['https://taooutsider.com/icon.png'],
             })
         ).toEqual({
-            name: 'TAO.app',
+            name: 'Tao Outsider',
             description: 'Stake',
-            url: 'https://tao.app',
-            icons: ['https://tao.app/icon.png'],
+            url: 'https://taooutsider.com',
+            icons: ['https://taooutsider.com/icon.png'],
         });
     });
 
@@ -462,7 +503,7 @@ describe('parseSignTransactionParams', () => {
         );
     });
 
-    it('says "started in TAOApp" with its own code and a reason a site reads by machine', () => {
+    it('says "started in Tao Outsider" with its own code and a reason a site reads by machine', () => {
         expect(STARTED_IN_APP_CODE).toBe(4002);
         expect(STARTED_IN_APP_DATA).toEqual({ reason: 'started-in-app' });
     });
@@ -546,23 +587,25 @@ describe('parseSignMessageParams', () => {
 });
 
 describe('signInVerdict', () => {
-    const confirmed = { host: 'tao.app', confirmed: true };
+    const confirmed = { host: 'taooutsider.com', confirmed: true };
 
     it('signs a sign-in for the confirmed site it comes from', () => {
-        expect(signInVerdict('tao.app', confirmed)).toEqual({ ok: true });
-        expect(signInVerdict('TAO.app', confirmed)).toEqual({ ok: true });
+        expect(signInVerdict('taooutsider.com', confirmed)).toEqual({ ok: true });
+        expect(signInVerdict('TAOOUTSIDER.COM', confirmed)).toEqual({ ok: true });
     });
 
     it('refuses a sign-in for another site', () => {
         expect(signInVerdict('evil.example', confirmed)).toEqual({
             ok: false,
             reason: 'other-site',
-            message: 'Sign-in is for evil.example, not tao.app',
+            message: 'Sign-in is for evil.example, not taooutsider.com',
         });
     });
 
     it('refuses a sign-in from a site whose address could not be confirmed', () => {
-        expect(signInVerdict('tao.app', { host: 'tao.app', confirmed: false })).toEqual({
+        expect(
+            signInVerdict('taooutsider.com', { host: 'taooutsider.com', confirmed: false })
+        ).toEqual({
             ok: false,
             reason: 'unconfirmed',
             message: "This site's address could not be confirmed, so its sign-in is not signed.",
@@ -570,7 +613,9 @@ describe('signInVerdict', () => {
     });
 
     it('names the other site first when both are wrong', () => {
-        expect(signInVerdict('tao.app', { host: 'evil.example', confirmed: false })).toMatchObject({
+        expect(
+            signInVerdict('taooutsider.com', { host: 'evil.example', confirmed: false })
+        ).toMatchObject({
             ok: false,
             reason: 'other-site',
         });
@@ -585,7 +630,7 @@ describe('a sign-in passed off inside a wrap or a new line', () => {
             '',
             'Sign in',
             '',
-            'URI: https://tao.app',
+            'URI: https://taooutsider.com',
             'Nonce: abc123',
         ].join(newline);
     const evil = { host: 'evil.example', confirmed: true };
@@ -596,12 +641,12 @@ describe('a sign-in passed off inside a wrap or a new line', () => {
 
     it('reads a <Bytes>-wrapped sign-in as the sign-in it is, and refuses another site', () => {
         expect(
-            verdictOf({ address: ALICE, message: `<Bytes>${siwsFor('tao.app')}</Bytes>` })
+            verdictOf({ address: ALICE, message: `<Bytes>${siwsFor('taooutsider.com')}</Bytes>` })
         ).toMatchObject({ ok: false, reason: 'other-site' });
         expect(
             verdictOf({
                 address: ALICE,
-                message: u8aToHex(stringToU8a(`<Bytes>${siwsFor('tao.app')}</Bytes>`)),
+                message: u8aToHex(stringToU8a(`<Bytes>${siwsFor('taooutsider.com')}</Bytes>`)),
             })
         ).toMatchObject({ ok: false, reason: 'other-site' });
     });
@@ -619,7 +664,7 @@ describe('a sign-in passed off inside a wrap or a new line', () => {
     });
 
     it('refuses a message wrapped twice, or in an Ethereum prefix', () => {
-        const text = siwsFor('tao.app');
+        const text = siwsFor('taooutsider.com');
         expect(() =>
             parseSignMessageParams({
                 address: ALICE,
@@ -636,10 +681,10 @@ describe('a sign-in passed off inside a wrap or a new line', () => {
 
     it('reads CRLF, a byte-order mark and leading blank lines the way a verifier would', () => {
         for (const message of [
-            siwsFor('tao.app', '\r\n'),
-            siwsFor('tao.app', '\r'),
-            `\uFEFF${siwsFor('tao.app')}`,
-            `\n\n  ${siwsFor('tao.app')}`,
+            siwsFor('taooutsider.com', '\r\n'),
+            siwsFor('taooutsider.com', '\r'),
+            `\uFEFF${siwsFor('taooutsider.com')}`,
+            `\n\n  ${siwsFor('taooutsider.com')}`,
         ]) {
             expect(verdictOf({ address: ALICE, message })).toMatchObject({
                 ok: false,
@@ -654,14 +699,17 @@ describe('a sign-in passed off inside a wrap or a new line', () => {
             message: 'This sign-in message could not be read, so it is not signed.',
         };
         // Not at the start, in other capitals, or carrying bytes that are not text.
-        expect(verdictOf({ address: ALICE, message: `hello\n${siwsFor('tao.app')}` })).toEqual(
-            unreadable
-        );
         expect(
-            verdictOf({ address: ALICE, message: siwsFor('tao.app').replace('wants', 'Wants') })
+            verdictOf({ address: ALICE, message: `hello\n${siwsFor('taooutsider.com')}` })
         ).toEqual(unreadable);
         expect(
-            verdictOf({ address: ALICE, message: `${siwsFor('tao.app')}\nNote: \u0001` })
+            verdictOf({
+                address: ALICE,
+                message: siwsFor('taooutsider.com').replace('wants', 'Wants'),
+            })
+        ).toEqual(unreadable);
+        expect(
+            verdictOf({ address: ALICE, message: `${siwsFor('taooutsider.com')}\nNote: \u0001` })
         ).toEqual(unreadable);
     });
 
@@ -680,7 +728,7 @@ describe('a sign-in passed off inside a wrap or a new line', () => {
             'wants you to sign in w\uFEFFith',
             'wants you to sign in \u202Ewith',
         ]) {
-            const message = siwsFor('tao.app').replace('wants you to sign in with', phrase);
+            const message = siwsFor('taooutsider.com').replace('wants you to sign in with', phrase);
             expect(verdictOf({ address: ALICE, message })).toEqual(unreadable);
         }
     });
@@ -688,7 +736,7 @@ describe('a sign-in passed off inside a wrap or a new line', () => {
     it('leaves a phrase spelt with look-alike letters a plain message', () => {
         // Cyrillic а/о (U+0430, U+043E) in place of the Latin letters: no verifier that reads the phrase
         // literally takes this for a sign-in, so it is only words.
-        const message = siwsFor('tao.app').replace('wants you', 'w\u0430nts y\u043Eu');
+        const message = siwsFor('taooutsider.com').replace('wants you', 'w\u0430nts y\u043Eu');
         expect(readSignIn(parseSignMessageParams({ address: ALICE, message }))).toEqual({
             kind: 'message',
         });
@@ -696,12 +744,14 @@ describe('a sign-in passed off inside a wrap or a new line', () => {
 
     it('refuses a sign-in for another account than the one asked to sign it', () => {
         expect(
-            readSignIn(parseSignMessageParams({ address: BOB, message: siwsFor('tao.app') }))
+            readSignIn(
+                parseSignMessageParams({ address: BOB, message: siwsFor('taooutsider.com') })
+            )
         ).toEqual({
             kind: 'other-account',
             message: 'This sign-in is for another account, so it is not signed.',
         });
-        const unaddressed = siwsFor('tao.app').replace(ALICE, 'not-an-address');
+        const unaddressed = siwsFor('taooutsider.com').replace(ALICE, 'not-an-address');
         expect(
             readSignIn(parseSignMessageParams({ address: ALICE, message: unaddressed }))
         ).toMatchObject({ kind: 'other-account' });
@@ -713,7 +763,7 @@ describe('a sign-in passed off inside a wrap or a new line', () => {
             readSignIn(
                 parseSignMessageParams({
                     address: ALICE,
-                    message: siwsFor('tao.app').replace(ALICE, polkadotFormat),
+                    message: siwsFor('taooutsider.com').replace(ALICE, polkadotFormat),
                 })
             )
         ).toMatchObject({ kind: 'sign-in', siws: { address: polkadotFormat } });
@@ -743,7 +793,7 @@ describe('withoutFormatCharacters', () => {
     });
 
     it('keeps ordinary text, spaces and line breaks as they are', () => {
-        const text = 'Sign in to TAO.app\n  Привет, 世界 — ok\u00A0τ';
+        const text = 'Sign in to Tao Outsider\n  Привет, 世界 — ok\u00A0τ';
         expect(withoutFormatCharacters(text)).toBe(text);
         expect(withoutFormatCharacters('a\u200Bb\u{E0041}c')).toBe('abc');
     });
@@ -751,12 +801,12 @@ describe('withoutFormatCharacters', () => {
 
 describe('parseSiwsMessage', () => {
     const message = [
-        'tao.app wants you to sign in with your Substrate account:',
+        'taooutsider.com wants you to sign in with your Substrate account:',
         ALICE,
         '',
-        'Sign in to TAO.app',
+        'Sign in to Tao Outsider',
         '',
-        'URI: https://tao.app',
+        'URI: https://taooutsider.com',
         'Version: 1.0.0',
         `Chain ID: ${FINNEY}`,
         'Nonce: abc123',
@@ -766,10 +816,10 @@ describe('parseSiwsMessage', () => {
 
     it('reads the domain, statement and window of a sign-in', () => {
         expect(parseSiwsMessage(message)).toEqual({
-            domain: 'tao.app',
+            domain: 'taooutsider.com',
             address: ALICE,
-            statement: 'Sign in to TAO.app',
-            uri: 'https://tao.app',
+            statement: 'Sign in to Tao Outsider',
+            uri: 'https://taooutsider.com',
             chainId: FINNEY,
             nonce: 'abc123',
             issuedAt: '2026-10-07T10:00:00.000Z',

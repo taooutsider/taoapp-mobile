@@ -619,13 +619,13 @@ describe('what a route says about itself', () => {
                 hops: [{ kind: 'multisig', multisig: P, signatory: M }],
                 stages: [{ kind: 'open-multisig' }],
             } as never)
-        ).toBe('This route waits for approvals: TAOApp can start it.');
+        ).toBe('This route waits for approvals: Tao Outsider can start it.');
         expect(
             siteRouteWaitsSentence({
                 hops: [{ ...proxyHop, delay: 7_200 }],
                 stages: [{ kind: 'announce' }],
             } as never)
-        ).toBe('This route waits 1 day: TAOApp can start it.');
+        ).toBe('This route waits 1 day: Tao Outsider can start it.');
         // A multisig announcing as a delegate: approvals, then the delay.
         expect(
             siteRouteWaitsSentence({
@@ -638,7 +638,7 @@ describe('what a route says about itself', () => {
                     { kind: 'execute-announced' },
                 ],
             } as never)
-        ).toBe('This route waits for approvals, then 1 day: TAOApp can start it.');
+        ).toBe('This route waits for approvals, then 1 day: Tao Outsider can start it.');
     });
 
     it('says a blocked route in its own list’s words, anything else as routes do', () => {

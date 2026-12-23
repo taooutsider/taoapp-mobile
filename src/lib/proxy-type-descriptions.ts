@@ -1,5 +1,5 @@
 /**
- * One line on what each proxy type lets its proxy do — the words the TAO.app extension shows
+ * One line on what each proxy type lets its proxy do — the words the Tao Outsider extension shows
  * (`PROXY_TYPE_DESCRIPTIONS`, wallet-tao-app src/domain/proxy.ts), and its types since.
  *
  * Which types exist is the runtime's word (`get_proxy_types`); these are only their captions. The

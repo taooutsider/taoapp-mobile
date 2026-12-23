@@ -199,7 +199,7 @@ export type LedgerErrorCode =
     | 'device-error';
 
 const messages: Record<LedgerErrorCode, string> = {
-    unavailable: 'Ledger Bluetooth requires a native TAOApp build.',
+    unavailable: 'Ledger Bluetooth requires a native Tao Outsider build.',
     'permission-denied': 'Allow Bluetooth access in Settings, then retry.',
     'bluetooth-off': 'Turn on Bluetooth, then retry.',
     rejected: 'The request was declined on Ledger.',
@@ -212,7 +212,7 @@ const messages: Record<LedgerErrorCode, string> = {
     'cleanup-pending':
         'Ledger is still closing the previous connection. Wait a moment, then retry.',
     'cleanup-failed':
-        'Ledger connection cleanup failed. Close and reopen TAOApp before reconnecting.',
+        'Ledger connection cleanup failed. Close and reopen Tao Outsider before reconnecting.',
     unsupported: 'This Ledger operation is not supported yet.',
     'device-error': `Ledger request failed. Unlock the device, open ${LEDGER_APP_NAME} and retry.`,
 };

@@ -2,7 +2,7 @@ import { Linking } from 'react-native';
 import { requireOptionalNativeModule } from 'expo-modules-core';
 import type { ColorPalette } from '@/src/theme';
 
-const IN_APP_HOSTS = new Set(['tao.app', 'www.tao.app', 'wallet.tao.app']);
+const IN_APP_HOSTS = new Set(['taooutsider.com', 'www.taooutsider.com', 'app.taooutsider.com']);
 
 /** Route our HTTPS pages in-app; leave final errors to the caller's existing UI. */
 export async function openLink(url: string, colors: ColorPalette): Promise<void> {

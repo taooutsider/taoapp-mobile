@@ -1,5 +1,5 @@
 /**
- * The TAO.app adaptive lettermark: the beveled "T" glyph alone, no tile behind it.
+ * The Tao Outsider adaptive lettermark: the beveled "T" glyph alone, no tile behind it.
  * The contour matches assets/brand/taoapp-lettermark-adaptive.svg (vendored source
  * of truth) — adapt the rendering here if the stack changes, never the contour.
  *

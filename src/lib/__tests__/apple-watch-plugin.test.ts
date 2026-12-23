@@ -715,21 +715,36 @@ describe('Apple Watch config plugin', () => {
     it('declares the complete nested watch target hierarchy for pre-mod EAS discovery', () => {
         const config = appConfig({ config: {} });
 
-        expect(config.extra.eas.build.experimental.ios.appExtensions).toEqual([
+        expect(config.extra.eas.build.experimental.ios.appExtensions).toEqual([]);
+    });
+
+    it('declares watch extensions only when ENABLE_APPLE_WATCH is opted in', () => {
+        const previous = process.env.ENABLE_APPLE_WATCH;
+        process.env.ENABLE_APPLE_WATCH = 'true';
+        jest.resetModules();
+        const optedIn = require('../../../app.config')({ config: {} });
+        if (previous === undefined) delete process.env.ENABLE_APPLE_WATCH;
+        else process.env.ENABLE_APPLE_WATCH = previous;
+
+        expect(optedIn.extra.eas.build.experimental.ios.appExtensions).toEqual([
             {
                 targetName: constants.WATCH_APP_TARGET_NAME,
-                bundleIdentifier: constants.WATCH_APP_BUNDLE_IDENTIFIER,
-                parentBundleIdentifier: constants.IOS_BUNDLE_IDENTIFIER,
+                bundleIdentifier: 'com.taooutsider.app.dev.watchkitapp',
+                parentBundleIdentifier: 'com.taooutsider.app.dev',
                 entitlements: {
-                    'com.apple.security.application-groups': [constants.WATCH_APP_GROUP],
+                    'com.apple.security.application-groups': [
+                        'group.com.taooutsider.app.dev.watchkitapp',
+                    ],
                 },
             },
             {
                 targetName: constants.WATCH_WIDGET_TARGET_NAME,
-                bundleIdentifier: constants.WATCH_WIDGET_BUNDLE_IDENTIFIER,
-                parentBundleIdentifier: constants.WATCH_APP_BUNDLE_IDENTIFIER,
+                bundleIdentifier: 'com.taooutsider.app.dev.watchkitapp.widgets',
+                parentBundleIdentifier: 'com.taooutsider.app.dev.watchkitapp',
                 entitlements: {
-                    'com.apple.security.application-groups': [constants.WATCH_APP_GROUP],
+                    'com.apple.security.application-groups': [
+                        'group.com.taooutsider.app.dev.watchkitapp',
+                    ],
                 },
             },
         ]);

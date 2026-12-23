@@ -1,6 +1,6 @@
 # Contributor and agent guide
 
-This document defines code conventions for TAOApp Mobile. For setup and checks, see
+This document defines code conventions for Tao Outsider Mobile. For setup and checks, see
 [docs/development.md](docs/development.md); for contributions, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Core Principle
@@ -387,10 +387,10 @@ routed accounts), and update it with the implementation.
 
 - Every answer a site can get is in that document's Errors section. A new code, a new `data`
   field, a changed message or a changed meaning adds or corrects its row and its "what to do"
-  there in the same commit, with a test of the error object TAOApp answers with (code, message
+  there in the same commit, with a test of the error object Tao Outsider answers with (code, message
   and `data`).
 - A JSON-RPC error means one of three things only: refused (nothing signed or sent), session
-  ended, or started in TAOApp (`4002`, with the hash and blocks of what the phone sent). An
+  ended, or started in Tao Outsider (`4002`, with the hash and blocks of what the phone sent). An
   outcome that fits none of them needs a documented contract and corresponding tests before
   being exposed to sites.
 
@@ -452,7 +452,7 @@ An ss58 address is 48 characters and wraps onto a second line almost anywhere it
 
 ## What differs off Finney — `src/backendless`
 
-Finney is the one network the TAO.app backend serves. Everything the app does differently on
+Finney is the one network the Tao Outsider backend serves. Everything the app does differently on
 Testnet or a custom node is decided in `src/backendless`, and nowhere else.
 
 - Before writing any logic for a network that is not Finney, read `src/backendless` first:
@@ -473,7 +473,7 @@ Testnet or a custom node is decided in `src/backendless`, and nowhere else.
 - Is this Finney's chain: `isFinneyGenesis` in `src/config/tao-network.ts` — the one genesis
   comparison in the app; `knownNetworkOfGenesis` beside it names Finney or Testnet by genesis. The
   swap's recommended validator (`recommendedValidatorFor`) follows the chain, so a node of one's
-  own on Finney's chain recommends TAO.app like Finney. A node of one's own works as Finney or
+  own on Finney's chain recommends Tao Outsider like Finney. A node of one's own works as Finney or
   Testnet only once it is proven on that chain at connect (`src/backendless/own-node.ts`); any other
   is kept in memory until you leave.
 - `src/backendless/__tests__/boundary.test.ts` reads all of `src` and fails on a capability

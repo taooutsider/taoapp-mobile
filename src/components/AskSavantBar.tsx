@@ -231,7 +231,7 @@ export function AskSavantBar({
                     openSavant(typed);
                     return;
                 }
-                // TAOApp is known without the directory.
+                // Tao Outsider is known without the directory.
                 const ours =
                     'hotkey' in command
                         ? knownValidator([], new Set(), command.hotkey)

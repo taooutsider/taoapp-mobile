@@ -4,7 +4,7 @@
  * (direct) or by a relay that wraps it and pays the wrapper (relay).
  *
  * The same algorithm as the app (`src/lib/mev-shield.ts`), the browser extension and
- * tao.app: ML-KEM-768 encapsulation to `MevShield.NextKey`, the shared secret as the
+ * taooutsider.com: ML-KEM-768 encapsulation to `MevShield.NextKey`, the shared secret as the
  * XChaCha20-Poly1305 key, and the layout
  *   twox128(pk) ‖ u16 LE len(kem_ct) ‖ kem_ct ‖ nonce(24) ‖ aead(plaintext)
  * where the plaintext is the whole signed inner extrinsic.
@@ -105,7 +105,7 @@ export async function findInner(api, innerHash, fromNumber) {
  */
 export async function shieldDirect({ api, address, signer, call, progress, trace = () => {} }) {
     const nonce = (await api.rpc.system.accountNextIndex(address)).toNumber();
-    progress('Sign the inner transaction in TAOApp (1 of 2)…');
+    progress('Sign the inner transaction in Tao Outsider (1 of 2)…');
     const inner = await call.signAsync(address, {
         signer,
         nonce: nonce + 1,
@@ -118,7 +118,7 @@ export async function shieldDirect({ api, address, signer, call, progress, trace
         const { pk, target } = await readNextKey(api);
         const ciphertext = await encryptForShield(pk, inner.toU8a());
         const wrapper = api.tx.mevShield.submitEncrypted(u8aToHex(ciphertext));
-        progress(`Sign the encrypted wrapper in TAOApp (2 of 2, try ${attempt})…`, [
+        progress(`Sign the encrypted wrapper in Tao Outsider (2 of 2, try ${attempt})…`, [
             ['Inner tx', innerHash],
             ['Key opens in block', String(target)],
         ]);
@@ -189,7 +189,7 @@ export async function shieldViaRelay({ api, address, signer, call, relayBase, pr
               ])
             : call;
     const nonce = (await api.rpc.system.accountNextIndex(address)).toNumber();
-    progress('Sign the transaction in TAOApp…', [
+    progress('Sign the transaction in Tao Outsider…', [
         ['Relay', relayBase],
         ['Relay fee', `${config.fee} rao to ${config.fee_recipient ?? '—'}`],
     ]);

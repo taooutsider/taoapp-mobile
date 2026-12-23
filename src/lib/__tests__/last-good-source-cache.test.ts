@@ -74,7 +74,7 @@ const makeStake = (netuid: number, stakeRao: bigint): StakeInfo => ({
     taoEmission: 0,
     drain: 0,
     isRegistered: true,
-    validator: 'TAOApp',
+    validator: 'Tao Outsider',
 });
 
 describe('last-good source cache schema helpers', () => {
@@ -217,11 +217,11 @@ describe('last-good source cache schema helpers', () => {
             ...persistentScopeA,
             backendIdentity: 'none',
         };
-        const endpointScope = taoUsdCacheScope(networkScopeWithoutApi, 'https://api.tao.app');
+        const endpointScope = taoUsdCacheScope(networkScopeWithoutApi, 'http://localhost:8000');
         const endpointKey = taoUsdPriceCacheKey(endpointScope);
         const fallbackKey = taoUsdPriceCacheKey(networkScopeWithoutApi);
 
-        expect(endpointScope.backendIdentity).toBe('https://api.tao.app');
+        expect(endpointScope.backendIdentity).toBe('http://localhost:8000');
         expect(endpointKey).not.toBe(fallbackKey);
         expect(taoUsdOwnerKey(endpointScope)).not.toBe(taoUsdOwnerKey(networkScopeWithoutApi));
     });
@@ -232,7 +232,7 @@ describe('last-good source cache schema helpers', () => {
             ...persistentScopeA,
             backendIdentity: 'none',
         };
-        const keyScope = taoUsdCacheScope(scopeWithNoneBackend, 'https://api.tao.app');
+        const keyScope = taoUsdCacheScope(scopeWithNoneBackend, 'http://localhost:8000');
         const key = taoUsdPriceCacheKey(keyScope);
         const cache = createLastGoodCache({
             key,
@@ -258,7 +258,7 @@ describe('last-good source cache schema helpers', () => {
             observedAt: expect.any(Number),
         });
         expect([...persistentWrites.keys()]).toEqual([key]);
-        expect(key).toContain('https://api.tao.app');
+        expect(key).toContain('http://localhost:8000');
         expect(key).not.toContain(':none:tao-usd-price:');
     });
 

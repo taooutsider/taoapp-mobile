@@ -136,8 +136,8 @@ export function SettingsNotificationsSection() {
                     testID="transaction-notifications-open-settings"
                 >
                     <Text style={s.noteText}>
-                        Notifications are turned off for TAOApp in system settings. Tap to open
-                        them.
+                        Notifications are turned off for Tao Outsider in system settings. Tap to
+                        open them.
                     </Text>
                 </TouchableOpacity>
             )}
@@ -213,7 +213,7 @@ function describeTestResult(result: TestNotificationResult): string {
             // app did its job and something in system settings swallowed it.
             return `iOS accepted it (${result.pending} queued) and it arrives in ${result.seconds} seconds. Lock the phone now — a paired watch only gets it while the phone is locked. If nothing appears, check Notification Center and any Focus mode.`;
         case 'no_permission':
-            return `iOS is not allowing notifications for TAOApp — permission is "${result.iosStatus}". Turn the switch above on, or grant them in system settings.`;
+            return `iOS is not allowing notifications for Tao Outsider — permission is "${result.iosStatus}". Turn the switch above on, or grant them in system settings.`;
         case 'disabled':
             return 'Turn transaction results on above first.';
         case 'failed':

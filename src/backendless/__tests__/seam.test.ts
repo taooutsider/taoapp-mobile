@@ -68,7 +68,7 @@ const {
 const { hotkeySetOwner } = require('@/src/backendless/validators');
 const { TAO_NETWORK_PROFILES } = require('@/src/config/tao-network');
 const { createCustomNetworkProfile } = require('@/src/lib/custom-rpc');
-const { TAO_APP_VALIDATOR } = require('@/src/lib/swap/validators');
+const TAO_APP_VALIDATOR = '5CoZxgtfhcJKX2HmkwnsN18KbaT9aih9eF3b6qVPTgAUbifj';
 const { recommendedValidatorFor } = require('../availability');
 
 const FINNEY = TAO_NETWORK_PROFILES.finney;
@@ -176,7 +176,7 @@ describe('a subnet’s validators for the swap picker', () => {
         ]);
     });
 
-    it('recommends TAO.app on a node of Finney’s chain, though the list is read from the chain', () => {
+    it('recommends Tao Outsider on a node of Finney’s chain, though the list is read from the chain', () => {
         mockProfile = FINNEY_NODE;
         mockData.set(chainSubnetValidatorsFeed, [
             { hotkey: HOT_A, stakeAlpha: 5 },
@@ -189,7 +189,6 @@ describe('a subnet’s validators for the swap picker', () => {
         expect(ownerOf(validatorApyFeed)).toBeNull();
         expect(ownerOf(chainSubnetValidatorsFeed)).toBe(3);
         expect(subnet.choices).toEqual([
-            { hotkey: TAO_APP_VALIDATOR, name: '', totalStake: null },
             { hotkey: HOT_B, name: '', totalStake: 50 },
             { hotkey: HOT_A, name: '', totalStake: 5 },
         ]);

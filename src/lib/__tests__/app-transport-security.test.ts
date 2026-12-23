@@ -26,13 +26,16 @@ describe('app transport security', () => {
     });
 
     it.each(['development', 'preview'])(
-        'keeps custom ws:// endpoints reachable on %s builds',
+        'keeps ATS on for %s builds and allows only local-network cleartext',
         appEnv => {
             const config = loadAppConfig(appEnv);
 
             expect(config.ios.infoPlist.NSAppTransportSecurity).toEqual({
-                NSAllowsArbitraryLoads: true,
+                NSAllowsLocalNetworking: true,
             });
+            expect(
+                config.ios.infoPlist.NSAppTransportSecurity.NSAllowsArbitraryLoads
+            ).toBeUndefined();
             expect(config.android.usesCleartextTraffic).toBe(true);
         }
     );

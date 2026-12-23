@@ -4,7 +4,7 @@
  * The personal MEV relay may be a dev account while Developer mode shows it, like any account
  * whose key is here. Hidden, the choice that named it reads as gone.
  *
- * The TAOApp relay row says one line about itself. Where the network has no relay, that line
+ * The Tao Outsider relay row says one line about itself. Where the network has no relay, that line
  * says why, and the row cannot be chosen — no mark beside it.
  */
 import { ReactHookHarness } from '@/src/lib/__tests__/react-hook-harness';
@@ -213,7 +213,7 @@ it('hands each row its account’s badge, its Proxy mark included', () => {
     );
 });
 
-it('marks the TAOApp relay with the app’s icon, in the shared round mark', () => {
+it('marks the Tao Outsider relay with the app’s icon, in the shared round mark', () => {
     mockHarness.render(() => RelayAccountList({ onChosen: jest.fn() }));
     const relay = elements(mockHarness.output).find(
         node => node.props?.testID === 'mev-relay-account-none'
@@ -259,7 +259,7 @@ it('keeps an account whose balance could not be read on offer: unknown is not br
     expect(unread.disabled).toBe(false);
 });
 
-describe('the TAOApp relay row', () => {
+describe('the Tao Outsider relay row', () => {
     const relayRow = () =>
         elements(mockHarness.output).find(node => node.props?.testID === 'mev-relay-account-none')
             .props;
@@ -271,7 +271,7 @@ describe('the TAOApp relay row', () => {
         mockRelay = null;
         mockHarness.render(() => RelayAccountList({ onChosen: jest.fn() }));
         const row = relayRow();
-        expect(row.label).toBe('TAOApp relay');
+        expect(row.label).toBe('Tao Outsider relay');
         expect(row.caption).toBe(RELAY_NOT_HERE);
         expect(row.note).toBeUndefined();
         expect(row.trailing).toBeUndefined();

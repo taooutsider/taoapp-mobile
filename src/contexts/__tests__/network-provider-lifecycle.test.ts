@@ -68,7 +68,7 @@ let mockLastGoodEntries = new Map<string, { data: unknown; observedAt: number }>
 /** Every last-good write, with the scope its cache was opened under. */
 const mockCacheWrites: { key: string; scope: NetworkCacheScope; data: unknown }[] = [];
 /** The backend the TAO price is asked of. */
-let mockEndpoint = 'https://api.tao.app';
+let mockEndpoint = 'http://localhost:8000';
 /** A network cache scope a test holds in place of the live one; null: the live one. */
 let mockScopeOverride: NetworkCacheScope | null = null;
 
@@ -202,7 +202,7 @@ describe('network provider lifecycle transitions', () => {
         mockFetchCurrentTaoMetricsStrict = jest.fn(async () => ({ price: 0 }));
         mockLastGoodEntries = new Map();
         mockCacheWrites.length = 0;
-        mockEndpoint = 'https://api.tao.app';
+        mockEndpoint = 'http://localhost:8000';
         mockScopeOverride = null;
         mockWalletHook = { activeWallet: { address: '5Wallet' }, isHydrated: true };
         mockSubtensorHook = {
@@ -1367,7 +1367,7 @@ describe('network provider lifecycle transitions', () => {
                         taoEmission: 0,
                         drain: 0,
                         isRegistered: true,
-                        validator: 'TAOApp',
+                        validator: 'Tao Outsider',
                     },
                 ],
                 unstakedRao: 3_000_000_000n,

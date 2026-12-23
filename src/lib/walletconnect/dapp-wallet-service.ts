@@ -373,7 +373,8 @@ function admitRequest(
         dropDappRequest(event.topic, event.id);
         void refuseRequest(client, event.topic, event.id, {
             ...getSdkError('UNSUPPORTED_CHAINS'),
-            message: 'TAOApp is on a different network. Switch networks in the app and retry.',
+            message:
+                'Tao Outsider is on a different network. Switch networks in the app and retry.',
         });
         return;
     }

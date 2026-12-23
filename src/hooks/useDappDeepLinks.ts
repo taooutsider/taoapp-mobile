@@ -1,5 +1,5 @@
 /**
- * `taoapp://wc?uri=…` — the link a site opens on this phone to connect to the app. The
+ * `tao-outsider://wc?uri=…` — the link a site opens on this phone to connect to the app. The
  * link that launched the app is read once the network is known; later ones as they come.
  * On a network where sites cannot connect, the link is answered with a toast, not dropped.
  */

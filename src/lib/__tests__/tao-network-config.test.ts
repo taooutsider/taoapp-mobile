@@ -36,10 +36,10 @@ describe('TAO_NETWORK Expo config', () => {
         const config = loadConfig('finney');
 
         expect(config.ios.infoPlist.NSAppTransportSecurity).toEqual({
-            NSAllowsArbitraryLoads: true,
+            NSAllowsLocalNetworking: true,
         });
         expect(config.ios.infoPlist.NSLocalNetworkUsageDescription).toBe(
-            'Allow TAOApp to connect to a custom Subtensor RPC on your local network.'
+            'Allow Tao Outsider to connect to a custom Subtensor RPC on your local network.'
         );
         expect(config.android.usesCleartextTraffic).toBe(true);
     });

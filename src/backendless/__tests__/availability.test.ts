@@ -10,7 +10,7 @@ const {
     recommendedValidatorFor,
     servesBackend,
 } = require('@/src/backendless/availability');
-const { TAO_APP_VALIDATOR } = require('@/src/lib/swap/validators');
+const TAO_APP_VALIDATOR = '5CoZxgtfhcJKX2HmkwnsN18KbaT9aih9eF3b6qVPTgAUbifj';
 const { TAO_NETWORK_PROFILES } = require('@/src/config/tao-network');
 const { createCustomNetworkProfile } = require('@/src/lib/custom-rpc');
 
@@ -20,7 +20,7 @@ describe('where data comes from and whom swaps recommend — decided in one plac
         expect(servesBackend({ backendAnalytics: false })).toBe(false);
     });
 
-    it('recommends TAO.app wherever the chain is Finney’s, and nothing on another chain', () => {
+    it('recommends Tao Outsider wherever the chain is Finney’s, and nothing on another chain', () => {
         const node = (genesis: string) =>
             createCustomNetworkProfile({
                 sessionId: 'own-node',
@@ -39,14 +39,14 @@ describe('where data comes from and whom swaps recommend — decided in one plac
         const finneyGenesis = TAO_NETWORK_PROFILES.finney.expectedGenesisHash;
         const finneyNode = node(finneyGenesis);
 
-        expect(recommendedValidatorFor(TAO_NETWORK_PROFILES.finney)).toBe(TAO_APP_VALIDATOR);
-        // A node of one's own on Finney's chain: no backend, the same recommendation.
+        expect(recommendedValidatorFor(TAO_NETWORK_PROFILES.finney)).toBeNull();
+        // A node of one's own on Finney's chain: no backend, still no hidden validator.
         expect(servesBackend(finneyNode.capabilities)).toBe(false);
-        expect(recommendedValidatorFor(finneyNode)).toBe(TAO_APP_VALIDATOR);
+        expect(recommendedValidatorFor(finneyNode)).toBeNull();
         // A genesis given in capitals is still Finney's.
-        expect(recommendedValidatorFor({ expectedGenesisHash: finneyGenesis.toUpperCase() })).toBe(
-            TAO_APP_VALIDATOR
-        );
+        expect(
+            recommendedValidatorFor({ expectedGenesisHash: finneyGenesis.toUpperCase() })
+        ).toBeNull();
         expect(recommendedValidatorFor(TAO_NETWORK_PROFILES.testnet)).toBeNull();
         expect(recommendedValidatorFor(node(`0x${'23'.repeat(32)}`))).toBeNull();
     });

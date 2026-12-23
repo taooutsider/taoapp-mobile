@@ -51,7 +51,7 @@ const CANCEL_OPERATION: CallDanger = {
     help: 'dapp-danger-cancel-operation',
 };
 const CONTRACT_CALL: CallDanger = {
-    text: 'Runs a smart contract TAOApp cannot read',
+    text: 'Runs a smart contract Tao Outsider cannot read',
     help: 'dapp-danger-contract-call',
 };
 

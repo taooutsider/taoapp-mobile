@@ -432,7 +432,7 @@ export function ConnectLedgerScreen({
                         {available === false && (
                             <InlineNotice
                                 tone="info"
-                                text="Ledger Bluetooth requires a native TAOApp build."
+                                text="Ledger Bluetooth requires a native Tao Outsider build."
                                 testID="ledger-unavailable"
                             />
                         )}
@@ -682,7 +682,7 @@ export function ConnectLedgerScreen({
             <BottomModal
                 visible={autoConnectPrompt}
                 title="Connect your Ledger automatically?"
-                subtitle="TAOApp keeps searching for it over Bluetooth, which drains the battery faster."
+                subtitle="Tao Outsider keeps searching for it over Bluetooth, which drains the battery faster."
                 onClose={dismissAutoConnect}
                 dismissBlocked={savingAutoConnect}
                 onCloseComplete={() => {

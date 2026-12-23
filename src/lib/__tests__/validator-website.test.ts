@@ -11,7 +11,7 @@ describe('validator website URLs', () => {
 
     it.each([
         'javascript:alert(1)',
-        'taoapp://validator.example',
+        'tao-outsider://validator.example',
         'mailto:validator@example.com',
         'https://',
         'not a valid host',

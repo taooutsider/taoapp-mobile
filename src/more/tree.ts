@@ -7,6 +7,7 @@
  * its schema, and More only holds the door to it.
  */
 import { offers } from '@/src/backendless/features';
+import { ENV } from '@/src/config/env';
 import { isShown, type SettingsContext, type SettingsIcon } from '@/src/settings/schema';
 
 /** A door in the More list: where it leads, and how the row is drawn. */
@@ -61,7 +62,8 @@ export interface MoreSection {
     rows: MoreRow[];
 }
 
-const withSites = (context: SettingsContext) => offers(context.capabilities, 'dappConnect');
+const withSites = (context: SettingsContext) =>
+    ENV.ENABLE_WALLETCONNECT && offers(context.capabilities, 'dappConnect');
 const withRoutes = (context: SettingsContext) => offers(context.capabilities, 'routedSigning');
 
 /**

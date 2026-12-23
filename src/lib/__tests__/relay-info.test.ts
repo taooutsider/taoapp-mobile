@@ -16,7 +16,7 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
 
 import { loadRelayInfo, relayInfoUrl, resetRelayInfoMemo, withRelayInfo } from '../relay-client';
 
-const SUBMIT_URL = 'https://api.tao.app/api/relay/submit';
+const SUBMIT_URL = 'http://localhost:8000/api/relay/submit';
 const DAY = 24 * 60 * 60 * 1000;
 
 const okBody = (fee: unknown, recipient: unknown = '5CGF') => ({
@@ -35,7 +35,7 @@ beforeEach(() => {
 
 describe('relayInfoUrl', () => {
     it('describes itself one step up from submit', () => {
-        expect(relayInfoUrl(SUBMIT_URL)).toBe('https://api.tao.app/api/relay/');
+        expect(relayInfoUrl(SUBMIT_URL)).toBe('http://localhost:8000/api/relay/');
         expect(relayInfoUrl('http://localhost:8787/api/relay/submit/')).toBe(
             'http://localhost:8787/api/relay/'
         );

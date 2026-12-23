@@ -2,7 +2,7 @@
  * Where a locally-run relay lives, for testing the external MEV Shield mode on the dev
  * networks — Testnet and a custom RPC.
  *
- * No relay is deployed against either, so "TAO.app relay" is correctly absent there.
+ * No relay is deployed against either, so "Tao Outsider relay" is correctly absent there.
  * Setting a URL here makes it appear; clearing the field makes it disappear again. It never
  * affects Finney: the override applies to the dev networks only (`withTestnetRelay`), and
  * Finney's relay is described by the build.

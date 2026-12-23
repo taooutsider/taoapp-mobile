@@ -52,7 +52,7 @@ describe('the Metrics tab, decided in src/backendless', () => {
             JSON.stringify(screen, (_key, value) =>
                 typeof value === 'function' ? undefined : value
             )
-        ).not.toContain('TAO.app');
+        ).not.toContain('Tao Outsider');
     });
 
     it('starts its doors right under the band: their rows carry their own weight', () => {

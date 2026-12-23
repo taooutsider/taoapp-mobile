@@ -16,6 +16,7 @@
  */
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import { offers } from '@/src/backendless/features';
+import { ENV } from '@/src/config/env';
 import { useNetwork } from '@/src/contexts/NetworkContext';
 import { DOCK_ROW_STEP } from '@/src/components/docked-row';
 import { useModeLayout } from '@/src/hooks/useModeLayout';
@@ -39,7 +40,7 @@ export type SavantTab = keyof ModeTabParamList;
 export function useSavantShown(): boolean {
     const { capabilities } = useNetwork();
     const enabled = usePreference(askSavantBarStore);
-    return offers(capabilities, 'savant') && enabled;
+    return ENV.ENABLE_SAVANT && offers(capabilities, 'savant') && enabled;
 }
 
 /**

@@ -16,7 +16,7 @@ export function getNetworkSwitchUnavailableServices(profile: TaoNetworkProfile):
         !offers(capabilities, 'subnetAnalytics') ||
         !capabilities.backendTransactions
     ) {
-        unavailable.push('TAOApp API, analytics and transaction history');
+        unavailable.push('Tao Outsider API, analytics and transaction history');
     }
     if (!offers(capabilities, 'savant')) unavailable.push('Savant and MCP');
     if (!offers(capabilities, 'push')) unavailable.push('Alerts and push notifications');

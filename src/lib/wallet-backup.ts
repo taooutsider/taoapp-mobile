@@ -1,5 +1,5 @@
 /**
- * TAO.app wallet backup (`.tawb`) — the interchange format shared with the browser extension.
+ * Tao Outsider wallet backup (`.tawb`) — the interchange format shared with the browser extension.
  *
  * A backup is plain JSON wrapping one encrypted vault: PBKDF2-SHA256 derives an AES-GCM key
  * from the backup password, and the ciphertext holds every account, including the mnemonics of

@@ -41,7 +41,7 @@ interface SubnetAboutModalProps {
     isLoading: boolean;
     error: string | null;
     /**
-     * Who wrote the profile shown: its owner, on chain, or TAO.app's curated copy — the
+     * Who wrote the profile shown: its owner, on chain, or Tao Outsider's curated copy — the
      * owner's wins when there is one, as on the web.
      */
     source: SubnetProfileSource;
@@ -54,7 +54,7 @@ export type SubnetProfileSource = 'owner' | 'curated';
 /** Roadmap items and team members shown before "Show all". */
 const ROADMAP_PREVIEW = 3;
 const TEAM_PREVIEW = 4;
-/** Where a TAO.app profile is requested: the subnet owners' door when none exists yet. */
+/** Where a Tao Outsider profile is requested: the subnet owners' door when none exists yet. */
 const PROFILE_REQUEST_URL = 'https://discord.gg/WJuZU5jbRH';
 
 function formatUrl(url: string): string {
@@ -223,7 +223,7 @@ function Profile({ data, source }: { data: SubnetAboutData; source: SubnetProfil
                 <Text style={s.note}>
                     {source === 'owner'
                         ? 'Published on chain by the subnet owner'
-                        : 'Curated by TAO.app'}
+                        : 'Curated by Tao Outsider'}
                 </Text>
                 <HelpHint
                     topic={source === 'owner' ? 'subnet-profile-owner' : 'subnet-profile-curated'}

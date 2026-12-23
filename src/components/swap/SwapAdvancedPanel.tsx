@@ -78,7 +78,7 @@ interface SwapAdvancedPanelProps {
     /** Whether the encrypted swap goes through a relay, and the switch that decides it. */
     relayEnabled: boolean;
     onRelayChange: (value: boolean) => void;
-    /** The relay as chosen: the TAOApp relay, or an account of the user's with its address. */
+    /** The relay as chosen: the Tao Outsider relay, or an account of the user's with its address. */
     relay: {
         label: string;
         address: string;

@@ -1,5 +1,5 @@
 /**
- * The subnets as this network names and prices them: the TAO.app screener on Finney, the
+ * The subnets as this network names and prices them: the Tao Outsider screener on Finney, the
  * chain's trade list everywhere else (`subnet-source.ts`). Root comes first either way.
  */
 import { useMemo } from 'react';

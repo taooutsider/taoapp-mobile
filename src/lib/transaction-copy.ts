@@ -309,7 +309,7 @@ export const sentTitle = sentTitleOf;
 export function describeTransaction(story: TransactionStory): string {
     if (story.kind === 'claim') return `root claim for ${story.from}`;
     if (story.kind === 'identity') return `${story.to} for ${story.from}`;
-    // "add stake for Treasury, asked by app.tao.app": the call, for the account, and who asked.
+    // "add stake for Treasury, asked by app.taooutsider.com": the call, for the account, and who asked.
     if (story.kind === 'site') return `${story.to}, asked by ${story.from}`;
     // "Apex lock to Opentensor", "Apex lock to perpetual": nothing left the account.
     if (story.kind === 'lock' && story.lockStep) {

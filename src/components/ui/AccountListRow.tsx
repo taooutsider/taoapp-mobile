@@ -55,7 +55,7 @@ type AccountListRowIdentity =
     | {
           address: string;
           /**
-           * Takes the identicon's place — the TAO.app relay wears the brand mark here. Same
+           * Takes the identicon's place — the Tao Outsider relay wears the brand mark here. Same
            * footprint, so the text columns stay aligned.
            */
           avatar?: React.ReactNode;

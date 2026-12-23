@@ -98,7 +98,7 @@ export function createInitialSwapState(
         slippage,
         mevMode,
         allowPartial: false,
-        useRecommendedValidator: true,
+        useRecommendedValidator: false,
         // On by default at both levels: selling starts from everything the account
         // holds on the subnet, and narrowing to one position is the deliberate act.
         useAllPositions: true,
