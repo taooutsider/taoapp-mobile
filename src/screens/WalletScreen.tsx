@@ -96,6 +96,10 @@ import {
     type PortfolioHistoryPoint,
 } from '@/src/lib/portfolio-change';
 import { isDustHolding, valueHoldings } from '@/src/lib/holdings-valuation';
+import { useLiquidationMarks } from '@/src/hooks/useLiquidationMarks';
+import { hideUsdDustStore } from '@/src/lib/hide-dust-preference';
+import { isUsdDust, taoRaoToUsd } from '@/src/lib/usd-dust';
+import { ToggleRow } from '@/src/components/ui/ToggleRow';
 import { appendLiveBalancePoint } from '@/src/lib/wallet/balance-chart';
 import {
     taoHoldingFigures,
@@ -185,6 +189,8 @@ type Asset = {
     value: string;
     /** The other reading, always shown under it so the row keeps its height. */
     secondary: string;
+    /** Real sale proceeds, shown only when they differ from spot by more than 5%. */
+    liquidation?: string;
     /** Percent of the wallet to one decimal, or null when the wallet has no honest total. */
     share: string | null;
 };
@@ -232,6 +238,11 @@ export function WalletScreen() {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const [activeTab, setActiveTab] = useState<WalletTab>('assets');
     const positionSort = usePreference(walletPositionSortStore);
+    const [hideUsdDust, setHideUsdDust] = useState(hideUsdDustStore.getCached());
+    useEffect(() => {
+        void hideUsdDustStore.load().then(setHideUsdDust);
+        return hideUsdDustStore.subscribe(() => setHideUsdDust(hideUsdDustStore.getCached()));
+    }, []);
     const [sortSheetVisible, setSortSheetVisible] = useState(false);
     // iOS asks through the system's own sheet, which no state of ours draws.
     const [nativeSortOpen, setNativeSortOpen] = useState(false);
@@ -740,6 +751,20 @@ export function WalletScreen() {
         () => sortWalletPositions(valuation.subnets, subnetByNetuid, positionSort),
         [valuation.subnets, subnetByNetuid, positionSort]
     );
+    const visiblePositions = useMemo(
+        () =>
+            sortedPositions.filter(
+                holding =>
+                    !isUsdDust(taoRaoToUsd(holding.taoValueRao ?? 0n, taoUsdPrice), hideUsdDust) ||
+                    holding.taoValueRao === null
+            ),
+        [sortedPositions, hideUsdDust, taoUsdPrice]
+    );
+    const liquidationMarks = useLiquidationMarks(
+        visiblePositions,
+        spot.rao,
+        walletSnapshotIsCurrent && activeTab === 'assets'
+    );
     // What Ask Savant offers to ask about: this account's largest position, never one
     // left over from the account shown before.
     const savantSubnet = useMemo(
@@ -855,9 +880,9 @@ export function WalletScreen() {
             },
             // Fixed holdings lead; only the subnet positions below the control are ranked.
             ...(basketRow ? [basketRow] : []),
-            ...(sortedPositions.length > 0 ? [{ kind: 'positions-header' as const }] : []),
+            ...(visiblePositions.length > 0 ? [{ kind: 'positions-header' as const }] : []),
             // All validators of a subnet were already summed by holdings-valuation.
-            ...sortedPositions.map((holding, rankIndex) => {
+            ...visiblePositions.map((holding, rankIndex) => {
                 const subnet = subnetByNetuid.get(holding.netuid);
                 const label = positionLabel(holding.netuid, subnet);
                 return {
@@ -878,6 +903,7 @@ export function WalletScreen() {
                         tokenSymbol: subnet?.tokenSymbol ?? 'α',
                     }),
                     share: holding.share,
+                    liquidation: liquidationMarks[holding.netuid],
                 };
             }),
         ];
@@ -892,7 +918,8 @@ export function WalletScreen() {
         portfolio.basket,
         portfolio.unstakedRao,
         subnetByNetuid,
-        sortedPositions,
+        visiblePositions,
+        liquidationMarks,
         spot.rao,
         taoUsdPrice,
         taoUsdRate,
@@ -979,22 +1006,33 @@ export function WalletScreen() {
                     />
                 </View>
             ) : item.kind === 'positions-header' ? (
-                <GroupTitle
-                    title="Positions"
-                    trailing={
-                        <HeaderIconButton
-                            icon="sort"
-                            label="Sort positions"
-                            hint={
-                                WALLET_POSITION_SORT_OPTIONS.find(
-                                    option => option.value === positionSort
-                                )?.label
-                            }
-                            onPress={openPositionSort}
-                            testID="wallet-position-sort"
-                        />
-                    }
-                />
+                <View>
+                    <GroupTitle
+                        title="Positions"
+                        trailing={
+                            <HeaderIconButton
+                                icon="sort"
+                                label="Sort positions"
+                                hint={
+                                    WALLET_POSITION_SORT_OPTIONS.find(
+                                        option => option.value === positionSort
+                                    )?.label
+                                }
+                                onPress={openPositionSort}
+                                testID="wallet-position-sort"
+                            />
+                        }
+                    />
+                    <ToggleRow
+                        label="Hide dust (< US$ 10)"
+                        value={hideUsdDust}
+                        onValueChange={value => {
+                            setHideUsdDust(value);
+                            void hideUsdDustStore.set(value);
+                        }}
+                        testID="wallet-hide-dust"
+                    />
+                </View>
             ) : item.kind === 'trade' ? (
                 <TradeRow
                     alignLeadingMark
@@ -1668,6 +1706,7 @@ const AssetRow = React.memo(function AssetRow({
     name,
     value,
     secondary,
+    liquidation,
     share,
     assetKind,
     validators,
@@ -1738,6 +1777,7 @@ const AssetRow = React.memo(function AssetRow({
                     {name}
                 </Text>
                 {caption.length > 0 && <Text style={s.secondary}>{caption}</Text>}
+                {liquidation ? <Text style={s.secondary}>{liquidation}</Text> : null}
             </View>
             <View style={s.assetValueColumn}>
                 <AmountText style={[s.assetValue, disabled && s.assetInkQuiet]} {...figureFitProps}>

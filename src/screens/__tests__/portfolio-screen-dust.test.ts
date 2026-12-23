@@ -38,6 +38,8 @@ jest.mock('react', () => ({
     useState: (value: unknown) => mockHarness.useState(value),
     useMemo: (compute: () => unknown, deps: readonly unknown[]) =>
         mockHarness.useMemo(compute, deps),
+    useEffect: (effect: () => void | (() => void), deps?: readonly unknown[]) =>
+        mockHarness.useEffect(effect, deps),
 }));
 jest.mock('react-native', () => ({
     StyleSheet: { create: (value: unknown) => value },
@@ -63,6 +65,17 @@ jest.mock('@/src/components/ui/AccountBadge', () => ({
 jest.mock('@/src/components/ui/AccountListRow', () => ({ AccountListRow: 'Row' }));
 jest.mock('@/src/components/ui/AmountText', () => ({ AmountText: 'AmountText' }));
 jest.mock('@/src/components/ui/AppButton', () => ({ AppButton: 'AppButton' }));
+jest.mock('@/src/components/ui/ToggleRow', () => ({ ToggleRow: 'ToggleRow' }));
+jest.mock('@/src/components/ui/AppTextInput', () => ({ AppTextInput: 'AppTextInput' }));
+jest.mock('@/src/components/ui/InlineNotice', () => ({ InlineNotice: 'InlineNotice' }));
+jest.mock('@/src/lib/hide-dust-preference', () => ({
+    hideUsdDustStore: {
+        getCached: () => false,
+        load: async () => false,
+        subscribe: () => () => undefined,
+        set: async () => true,
+    },
+}));
 jest.mock('@/src/components/ui/LoadingState', () => ({ LoadingState: 'LoadingState' }));
 jest.mock('@/src/components/ui/HelpHint', () => ({ HelpHint: 'HelpHint' }));
 jest.mock('@/src/components/ui/HeroBalance', () => ({ HeroBalance: 'HeroBalance' }));
@@ -98,7 +111,9 @@ jest.mock('@/src/contexts/FiatCurrencyContext', () => ({
 jest.mock('@/src/hooks/useUsdToggle', () => ({
     useUsdToggle: () => ({ isUsdMode: mockUsdMode, setUsdMode: mockSetUsdMode }),
 }));
-jest.mock('@/src/hooks/useWallet', () => ({ useWallet: () => ({ switchWallet: jest.fn() }) }));
+jest.mock('@/src/hooks/useWallet', () => ({
+    useWallet: () => ({ switchWallet: jest.fn(), addViewOnlyWallet: jest.fn() }),
+}));
 // The switch, as `useAsAccount` makes it: a failure is said on the page's line, and what was
 // to open after it never opens.
 let mockSwitchFails = false;

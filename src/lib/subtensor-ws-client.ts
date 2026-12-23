@@ -19,6 +19,7 @@ import {
     blake2AsHex,
 } from '@polkadot/util-crypto';
 import { u8aToHex, hexToU8a, u8aConcat, compactStripLength } from '@polkadot/util';
+import { decodeSimSwapResult, type SimSwapResult } from './swap/sim-swap-result';
 import { SS58_ADDRESS_SOURCE } from '@/src/lib/address-format';
 import { walkHeights } from './block-walk';
 import { decodeSubnetInfoV2 } from './scale-codec-utils';
@@ -128,6 +129,7 @@ import {
     type MetadataCacheIdentity,
 } from './subtensor-metadata-cache';
 import {
+    decodePoolReserves,
     decodeSubnetAlphaPrices,
     decodeSubnetTradeRuntimeResults,
     type SubnetTradeItem,
@@ -151,9 +153,11 @@ export const RAO_PER_TAO = 1_000_000_000;
  * One u64 field of the swap simulation's result, as rao. `.toJSON()` would hand back a JS
  * number below 2^53 and a hex string above it; `.toBigInt()` is the value itself.
  */
-function swapSimAmountRao(decoded: unknown, field: 'taoAmount' | 'alphaAmount' | 'taoFee'): bigint {
-    const value = (decoded as { get(key: string): { toBigInt(): bigint } | undefined }).get(field);
-    return value ? value.toBigInt() : 0n;
+function swapSimAmountRao(
+    decoded: SimSwapResult,
+    field: 'taoAmount' | 'alphaAmount' | 'taoFee'
+): bigint {
+    return decoded[field];
 }
 
 /**
@@ -1828,6 +1832,33 @@ export class SubtensorWSClient {
         return decodeSubnetAlphaPrices(resolvedMetadataHex, pricesResultHex);
     }
 
+    /** Pool reserves in rao for the local simulation fallback. */
+    async getPoolReserves(): Promise<Record<string, { taoInRao: bigint; alphaInRao: bigint }>> {
+        await this.ensureConnected();
+        const genesisHash = this.verifiedGenesisHash;
+        if (!genesisHash) throw new Error('Subtensor chain identity is not verified');
+        const blockHash = await this.call('chain_getBlockHash', []);
+        const runtime = await this.getRuntimeVersion(blockHash);
+        const identity = {
+            genesisHash,
+            specVersion: runtime.specVersion,
+            metadataVersion: 15 as const,
+            artifact: 'runtime-api-v15' as const,
+        };
+        const [resolvedMetadataHex, dynamicResultHex] = await Promise.all([
+            this.runtimeMetadata(identity, blockHash),
+            this.call('state_call', [SUBNET_METADATA_RUNTIME_METHOD, '0x', blockHash]),
+        ]);
+        if (
+            typeof resolvedMetadataHex !== 'string' ||
+            typeof dynamicResultHex !== 'string' ||
+            dynamicResultHex === '0x'
+        ) {
+            throw new Error('Subtensor pool reserves runtime API returned no data');
+        }
+        return decodePoolReserves(resolvedMetadataHex, dynamicResultHex);
+    }
+
     private async getStakeInfoForEncodedColdkeyStrict(
         encodedColdkey: string
     ): Promise<StakeInfo[]> {
@@ -3386,20 +3417,26 @@ export class SubtensorWSClient {
                 encodedParams,
             ]);
 
-            if (!resultHex) return 0n;
-
-            const bytes = hexToU8a(resultHex);
-            const decoded = this.registry.createType(
-                '{"taoAmount": "u64", "alphaAmount": "u64", "taoFee": "u64", "alphaFee": "u64"}',
-                bytes
-            );
-            return swapSimAmountRao(decoded, 'taoAmount');
+            return swapSimAmountRao(decodeSimSwapResult(resultHex), 'taoAmount');
         } catch (error) {
             logChainFailure('[SubtensorWS] Error simulating swap alpha for tao:', error);
             // Fail closed: a zero here would read as a real quote of nothing and let the
             // form offer a trade it has no simulation for.
             throw error;
         }
+    }
+
+    /** Full `sim_swap_alpha_for_tao` result, including fee and the chain's slippage fields. */
+    async simSwapAlphaForTaoResult(netuid: number, alphaRao: bigint): Promise<SimSwapResult> {
+        if (!this.ws || this.ws.readyState !== WebSocket.OPEN) {
+            await this.connect();
+        }
+        const encodedParams = this.encodeSwapParams(netuid, alphaRao);
+        const resultHex = await this.call('state_call', [
+            'SwapRuntimeApi_sim_swap_alpha_for_tao',
+            encodedParams,
+        ]);
+        return decodeSimSwapResult(resultHex);
     }
 
     /**
@@ -3433,19 +3470,49 @@ export class SubtensorWSClient {
                 encodedParams,
             ]);
 
-            if (!resultHex) return 0n;
-
-            const bytes = hexToU8a(resultHex);
-            const decoded = this.registry.createType(
-                '{"taoAmount": "u64", "alphaAmount": "u64", "taoFee": "u64", "alphaFee": "u64"}',
-                bytes
-            );
-            return swapSimAmountRao(decoded, field);
+            return swapSimAmountRao(decodeSimSwapResult(resultHex), field);
         } catch (error) {
             logChainFailure('[SubtensorWS] Error simulating swap tao for alpha:', error);
             // Fail closed, as above.
             throw error;
         }
+    }
+
+    /** Full `sim_swap_tao_for_alpha` result, including fee and the chain's slippage fields. */
+    async simSwapTaoForAlphaResult(netuid: number, taoRao: bigint): Promise<SimSwapResult> {
+        if (!this.ws || this.ws.readyState !== WebSocket.OPEN) {
+            await this.connect();
+        }
+        const encodedParams = this.encodeSwapParams(netuid, taoRao);
+        const resultHex = await this.call('state_call', [
+            'SwapRuntimeApi_sim_swap_tao_for_alpha',
+            encodedParams,
+        ]);
+        return decodeSimSwapResult(resultHex);
+    }
+
+    /**
+     * `SwapRuntimeApi_current_alpha_price(netuid)` — TAO rao per whole alpha.
+     * Root has no pool and prices at 1 TAO.
+     */
+    async currentAlphaPrice(netuid: number): Promise<bigint> {
+        if (netuid === 0) return 1_000_000_000n;
+        if (!this.ws || this.ws.readyState !== WebSocket.OPEN) {
+            await this.connect();
+        }
+        const encoded = u8aToHex(new Uint8Array([netuid & 0xff, (netuid >> 8) & 0xff]));
+        const resultHex = await this.call('state_call', [
+            'SwapRuntimeApi_current_alpha_price',
+            encoded,
+        ]);
+        if (!resultHex || resultHex === '0x') {
+            throw new Error('SwapRuntimeApi_current_alpha_price returned no data');
+        }
+        const bytes = hexToU8a(resultHex);
+        if (bytes.length !== 8) {
+            throw new Error('SwapRuntimeApi_current_alpha_price returned a non-u64');
+        }
+        return new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getBigUint64(0, true);
     }
 
     /**

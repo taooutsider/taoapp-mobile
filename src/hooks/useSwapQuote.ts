@@ -24,9 +24,11 @@ import { calcPriceImpact, type PriceImpact } from '@/src/lib/swap/price-impact';
 import { buildQuotePlan, planLegPrices, type QuotePlan } from '@/src/lib/swap/quote-plan';
 import type { SwapRoute } from '@/src/lib/swap/route';
 import { RAO_PER_TAO } from '@/src/lib/swap/amount';
+import { quoteAlphaForTao, quoteTaoForAlpha } from '@/src/lib/swap/pool-math';
+import { minimumReceivedRao } from '@/src/lib/swap/extrinsic-review';
 
 /** Long enough that typing does not fire a call per keystroke, short enough to feel live. */
-const SIMULATE_DEBOUNCE_MS = 300;
+export const SIMULATE_DEBOUNCE_MS = 250;
 
 export interface SwapQuote {
     /** What the destination side receives, in its own unit. */
@@ -48,6 +50,12 @@ export interface SwapQuote {
      * priced the trade — nothing typed, no pool crossed, or the simulation failed.
      */
     limitBasis: LimitBasis | null;
+    /** Pool fee from the simulation, in rao. Null when the runtime did not report one. */
+    poolFeeRao: bigint | null;
+    /** Quoted output after the chosen slippage, floored. */
+    minReceivedRao: bigint | null;
+    /** True when the quote came from local pool math after the runtime call failed. */
+    usedFallback: boolean;
     loading: boolean;
     /** The quote matches the form as it stands right now. */
     isCurrent: boolean;
@@ -74,6 +82,9 @@ const IDLE: SwapQuote = {
     destImpact: null,
     limitPriceRao: null,
     limitBasis: null,
+    poolFeeRao: null,
+    minReceivedRao: null,
+    usedFallback: false,
     loading: false,
     isCurrent: true,
     failed: false,
@@ -145,6 +156,9 @@ export function useSwapQuote(params: UseSwapQuoteParams): SwapQuote {
                 destImpact: null,
                 limitPriceRao: null,
                 limitBasis: null,
+                poolFeeRao: null,
+                minReceivedRao: null,
+                usedFallback: false,
                 loading: false,
                 failed: false,
             });
@@ -203,6 +217,9 @@ export function useSwapQuote(params: UseSwapQuoteParams): SwapQuote {
                             params.slippagePercent
                         ),
                         limitBasis: null,
+                        poolFeeRao: null,
+                        minReceivedRao: null,
+                        usedFallback: false,
                         loading: false,
                         failed: true,
                     });
@@ -278,11 +295,34 @@ async function runSimulation(args: {
     } = args;
     if (plan.kind !== 'legs' || !subtensor) throw new Error('No simulation to run');
 
+    let usedFallback = false;
+    let poolFeeRao = 0n;
+    const reservesOf = async (netuid: number) => {
+        if (typeof subtensor.getPoolReserves !== 'function') return null;
+        const all = await subtensor.getPoolReserves();
+        return all[String(netuid)] ?? null;
+    };
+
     // Selling into TAO, either as the whole trade or as the first half of a swap.
     let taoRao = inputRao;
     let sourceImpact: PriceImpact | null = null;
     if (plan.source !== null) {
-        taoRao = await subtensor.simSwapAlphaForTao(plan.source, inputRao);
+        try {
+            if (typeof subtensor.simSwapAlphaForTaoResult === 'function') {
+                const sim = await subtensor.simSwapAlphaForTaoResult(plan.source, inputRao);
+                taoRao = sim.taoAmount;
+                poolFeeRao += sim.taoFee;
+            } else {
+                taoRao = await subtensor.simSwapAlphaForTao(plan.source, inputRao);
+            }
+        } catch (error) {
+            const reserves = await reservesOf(plan.source);
+            const fallback = reserves ? quoteAlphaForTao(reserves, inputRao, 0n) : null;
+            if (!fallback) throw error;
+            taoRao = fallback.outputRao;
+            poolFeeRao += fallback.feeRao;
+            usedFallback = true;
+        }
         sourceImpact = calcPriceImpact({
             actualOutputRao: taoRao,
             inputRao,
@@ -306,12 +346,31 @@ async function runSimulation(args: {
                 destImpact: null,
                 limitPriceRao: limitPriceAt(limitBasis, slippagePercent),
                 limitBasis,
+                poolFeeRao,
+                minReceivedRao: minimumReceivedRao(taoRao, slippagePercent),
+                usedFallback,
                 failed: false,
             };
         }
     }
 
-    const alphaRao = await subtensor.simSwapTaoForAlpha(plan.dest!, taoRao);
+    let alphaRao: bigint;
+    try {
+        if (typeof subtensor.simSwapTaoForAlphaResult === 'function') {
+            const sim = await subtensor.simSwapTaoForAlphaResult(plan.dest!, taoRao);
+            alphaRao = sim.alphaAmount;
+            poolFeeRao += sim.taoFee;
+        } else {
+            alphaRao = await subtensor.simSwapTaoForAlpha(plan.dest!, taoRao);
+        }
+    } catch (error) {
+        const reserves = await reservesOf(plan.dest!);
+        const fallback = reserves ? quoteTaoForAlpha(reserves, taoRao, 0n) : null;
+        if (!fallback) throw error;
+        alphaRao = fallback.outputRao;
+        poolFeeRao += fallback.feeRao;
+        usedFallback = true;
+    }
     const destImpact = calcPriceImpact({
         actualOutputRao: alphaRao,
         inputRao: taoRao,
@@ -337,6 +396,9 @@ async function runSimulation(args: {
         destImpact,
         limitPriceRao: limitPriceAt(limitBasis, slippagePercent),
         limitBasis,
+        poolFeeRao,
+        minReceivedRao: minimumReceivedRao(alphaRao, slippagePercent),
+        usedFallback,
         failed: false,
     };
 }

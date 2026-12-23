@@ -102,6 +102,7 @@ describe('getSwapCtaState', () => {
         ['price_unavailable', { priceAvailable: false }],
         ['price_not_live', { priceLive: false }],
         ['quote_failed', { quoteFailed: true }],
+        ['high_impact', { highImpactUnconfirmed: true }],
         ['quote_loading', { quoteLoading: true }],
         ['quote_stale', { quoteCurrent: false }],
         ['fee_unknown', { feeRao: null }],

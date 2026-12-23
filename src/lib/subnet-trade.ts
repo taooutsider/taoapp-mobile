@@ -144,6 +144,42 @@ export function decodeSubnetAlphaPrices(
     return result;
 }
 
+const raoAmount = (value: unknown): bigint | null => {
+    try {
+        const parsed = typeof value === 'bigint' ? value : BigInt(String(value ?? ''));
+        return parsed >= 0n ? parsed : null;
+    } catch {
+        return null;
+    }
+};
+
+/** Pool reserves in rao, keyed by netuid, from `get_all_dynamic_info`. */
+export function decodePoolReserves(
+    metadataHex: string,
+    dynamicResultHex: string
+): Record<string, { taoInRao: bigint; alphaInRao: bigint }> {
+    const dynamic = decodeRuntimeApiResult(
+        metadataHex,
+        'SubnetInfoRuntimeApi',
+        'get_all_dynamic_info',
+        dynamicResultHex
+    );
+    if (!Array.isArray(dynamic)) {
+        throw new Error('Subtensor dynamic info runtime response is not an array');
+    }
+    const result: Record<string, { taoInRao: bigint; alphaInRao: bigint }> = {};
+    for (const value of dynamic) {
+        if (!isRecord(value)) continue;
+        const netuid = integer(value.netuid);
+        if (netuid === null || netuid === 0) continue;
+        const taoInRao = raoAmount(value.taoIn ?? value.tao_in);
+        const alphaInRao = raoAmount(value.alphaIn ?? value.alpha_in);
+        if (taoInRao === null || alphaInRao === null) continue;
+        result[String(netuid)] = { taoInRao, alphaInRao };
+    }
+    return result;
+}
+
 export function mergeSubnetTradeItems(dynamic: unknown, prices: unknown): SubnetTradeItem[] {
     if (!Array.isArray(dynamic) || !Array.isArray(prices)) {
         throw new Error('Subtensor trade runtime response is not an array');

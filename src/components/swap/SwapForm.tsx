@@ -121,13 +121,12 @@ import {
 } from '@/src/lib/transaction-copy';
 import { isInAppSource } from '@/src/types/wallet';
 import { resolveFeeBreakdownState } from '@/src/lib/fee-breakdown';
-import {
-    buildBatchEntries,
-    ownMaxInputRao,
-    isFullExit,
-    shareOfRao,
-} from '@/src/lib/swap/positions';
-import { AmountShares } from '@/src/components/ui/AmountShares';
+import { buildBatchEntries, isFullExit, shareOfRao } from '@/src/lib/swap/positions';
+import { maxTaoInputRao } from '@/src/lib/swap/max-reserve';
+import { combinedImpactPercent, estimatedLossUsd, impactGuard } from '@/src/lib/swap/impact-guard';
+import { extrinsicReviewRows } from '@/src/lib/swap/extrinsic-review';
+import { AmountShares, SWAP_AMOUNT_SHARES } from '@/src/components/ui/AmountShares';
+import { SwapSlippageChips } from '@/src/components/swap/SwapSlippageChips';
 import {
     AmountFaultPill,
     resolveAmountSlot,
@@ -816,6 +815,46 @@ export function SwapForm({
                 : [],
         [quotePlan, quote.sourceImpact, quote.destImpact, quoteSettled, effectiveAmountRao]
     );
+    const [highImpactAck, setHighImpactAck] = useState(false);
+    const tradeImpact = useMemo(() => {
+        const impactPercent = combinedImpactPercent(
+            quote.sourceImpact?.percent,
+            quote.destImpact?.percent
+        );
+        const quoted = quote.estimatedOutputRao;
+        const lossUsd =
+            quoted !== null && quote.isCurrent
+                ? estimatedLossUsd({
+                      spotOutputRao: quoted,
+                      quotedOutputRao: quoted,
+                      outputIsTao: state.dest.kind === 'freeTao',
+                      taoUsd: taoUsdPrice > 0 ? taoUsdPrice : null,
+                      outputPriceRao:
+                          state.dest.kind === 'netuid'
+                              ? (alphaPricesRao[String(state.dest.netuid)] ?? null)
+                              : null,
+                  })
+                : null;
+        // Loss against spot uses the impact percent when a dollar figure cannot be built
+        // from equal quoted/spot outputs: impact already measures that gap.
+        const impactLossUsd =
+            impactPercent !== null && taoUsdPrice > 0 && quote.taoLegRao !== null
+                ? (Number(quote.taoLegRao) / 1e9) * taoUsdPrice * (Math.abs(impactPercent) / 100)
+                : lossUsd;
+        return impactGuard({ impactPercent, lossUsd: impactLossUsd });
+    }, [
+        quote.sourceImpact,
+        quote.destImpact,
+        quote.estimatedOutputRao,
+        quote.isCurrent,
+        quote.taoLegRao,
+        state.dest,
+        taoUsdPrice,
+        alphaPricesRao,
+    ]);
+    useEffect(() => {
+        setHighImpactAck(false);
+    }, [quote.estimatedOutputRao, effectiveAmountRao, state.source, state.dest]);
     // The card's opening lines: each traded token's own price in τ, from the same spot
     // map the quote and the impact are measured against.
     const priceRows = useMemo(
@@ -877,9 +916,34 @@ export function SwapForm({
                 helpTopic: 'swap-full-exit',
             });
         }
+        if (tradeImpact.level === 'warn') {
+            list.push({
+                key: 'impact-warn',
+                text: `Price impact ${tradeImpact.impactPercent?.toFixed(2)}% is above 2%`,
+                helpTopic: 'swap-price-impact',
+                tone: 'warning',
+            });
+        }
+        if (tradeImpact.level === 'confirm') {
+            list.push({
+                key: 'impact-confirm',
+                text:
+                    tradeImpact.lossUsd !== null && tradeImpact.lossUsd > 100
+                        ? `High impact: estimated loss about US$ ${tradeImpact.lossUsd.toFixed(0)}. Confirm before signing.`
+                        : `Price impact ${tradeImpact.impactPercent?.toFixed(2)}% is above 5%. Confirm before signing.`,
+                helpTopic: 'swap-price-impact',
+                tone: 'error',
+            });
+        }
         // A route with no price guard says so once, in both sheets: the Protection row's (!).
         return list;
-    }, [batchPlan.roundedUpToAvoidDust, batchPlan.actualTotalRao]);
+    }, [
+        batchPlan.roundedUpToAvoidDust,
+        batchPlan.actualTotalRao,
+        tradeImpact.level,
+        tradeImpact.impactPercent,
+        tradeImpact.lossUsd,
+    ]);
 
     /**
      * A fact sounds once in the sheet. Under a frozen review the summary already carries the
@@ -1369,6 +1433,7 @@ export function SwapForm({
         quoteLoading: quote.loading,
         quoteCurrent: quote.isCurrent,
         quoteFailed: quote.failed,
+        highImpactUnconfirmed: tradeImpact.level === 'confirm' && !highImpactAck,
         // Through a route its plan prices and checks every account's share; the account it
         // acts for is held only to what it pays itself.
         feeRao: signsByRoute ? routedTargetFeeRao : currentFeeRao,
@@ -1501,6 +1566,7 @@ export function SwapForm({
             amountRao: effectiveAmountRao,
         });
         if (!freezable || !modeSupported || calls.length === 0 || lockReviewBlocked) return;
+        if (tradeImpact.level === 'confirm' && !highImpactAck) return;
         // Compare normalised against normalised: the builder rewrites what it records
         // (MEV off on Root, partial fill off on a full exit), so raw form state held
         // against a built snapshot would read as stale forever and refreeze in a loop.
@@ -1547,6 +1613,8 @@ export function SwapForm({
         effectiveAmountRao,
         quoteKey,
         confirming,
+        tradeImpact.level,
+        highImpactAck,
         heldByFlight,
         dispatch,
     ]);
@@ -1658,13 +1726,15 @@ export function SwapForm({
             ? sellLimits.maxRao
             : signsByRoute
               ? routedLimit.maxRao
-              : ownMaxInputRao(
-                    ownSpendableRao,
-                    traderFeeShareRao(
-                        { feeRao: currentFeeRao, wrapperFeeRao: fee.wrapperFeeRao },
-                        effectiveMevMode
-                    )
-                );
+              : ownSpendableRao === null || currentFeeRao === null
+                ? null
+                : maxTaoInputRao(
+                      ownSpendableRao,
+                      traderFeeShareRao(
+                          { feeRao: currentFeeRao, wrapperFeeRao: fee.wrapperFeeRao },
+                          effectiveMevMode
+                      )
+                  );
     }, [
         ownSpendableRao,
         balanceLive,
@@ -2701,6 +2771,16 @@ export function SwapForm({
                                         payerNames={reviewPayerNames}
                                         validatorNames={validatorNames}
                                         routed={signsByRoute ? routedFees : null}
+                                        calls={
+                                            state.snapshot
+                                                ? planSwapCalls(
+                                                      state.snapshot,
+                                                      state.snapshot.route
+                                                  )
+                                                : []
+                                        }
+                                        poolFeeRao={quote.poolFeeRao ?? null}
+                                        minReceivedRao={quote.minReceivedRao ?? null}
                                     />
                                 ) : undefined
                             }
@@ -2896,6 +2976,22 @@ export function SwapForm({
                             verb="Pay"
                             height={swipeTrackHeight(fontScale)}
                             testIDPrefix="swap"
+                            shares={SWAP_AMOUNT_SHARES}
+                        />
+                    )}
+                    {gear.slippage && (
+                        <SwapSlippageChips
+                            slippage={slippagePercent}
+                            onSelect={controller.setSlippage}
+                            onCustom={() => setInlineView('advanced')}
+                        />
+                    )}
+                    {tradeImpact.level === 'confirm' && !highImpactAck && (
+                        <AppButton
+                            variant="danger"
+                            label="Confirm high impact"
+                            onPress={() => setHighImpactAck(true)}
+                            testID="swap-confirm-high-impact"
                         />
                     )}
                     {/* The pad, the page's own last block — in the flow, never over it. */}

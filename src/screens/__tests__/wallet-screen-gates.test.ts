@@ -154,6 +154,16 @@ jest.mock('@/src/components/SubnetLogo', () => ({
 }));
 jest.mock('@/src/components/ui/Divider', () => ({ DIVIDER_HEIGHT: 1, Divider: 'Divider' }));
 jest.mock('@/src/components/ui/GroupTitle', () => ({ GroupTitle: 'GroupTitle' }));
+jest.mock('@/src/components/ui/ToggleRow', () => ({ ToggleRow: 'ToggleRow' }));
+jest.mock('@/src/lib/hide-dust-preference', () => ({
+    hideUsdDustStore: {
+        getCached: () => false,
+        load: async () => false,
+        subscribe: () => () => undefined,
+        set: async () => true,
+    },
+}));
+jest.mock('@/src/hooks/useLiquidationMarks', () => ({ useLiquidationMarks: () => ({}) }));
 jest.mock('@/src/components/WalletEmptyState', () => ({ WalletEmptyState: 'WalletEmptyState' }));
 jest.mock('@/src/components/ui/HeaderIconButton', () => ({ HeaderIconButton: 'IconButton' }));
 jest.mock('@/src/components/BottomModal', () => ({ BottomModal: 'BottomModal' }));

@@ -17,6 +17,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, LayoutAnimation, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import { SwapDetailsBlocks } from '@/src/components/swap/SwapDetailsBlocks';
+import { DetailsGroup, DetailsRow } from '@/src/components/swap/DetailsGroup';
+import { extrinsicReviewRows } from '@/src/lib/swap/extrinsic-review';
+import { truncateAddress } from '@/src/lib/address-format';
 import { buildSwapExecution } from '@/src/lib/swap/execution';
 import { feeBreakdownValue } from '@/src/lib/fee-breakdown';
 import { swapCostRows, type SwapCostRow, type SwapFeePayerNames } from '@/src/lib/swap/fee-costs';
@@ -25,7 +28,7 @@ import { raoToExactTaoString, raoToTaoString } from '@/src/lib/swap/amount';
 import type { Ratio } from '@/src/lib/swap/rational';
 import { isTaoSide, taoRateAt, taoWorthText } from '@/src/lib/swap/tao-worth';
 import { helpTopic } from '@/src/lib/help-topics';
-import { protectionRows } from '@/src/lib/swap/limit-price';
+import { formatLimitPrice, protectionRows } from '@/src/lib/swap/limit-price';
 import { priceImpactRows } from '@/src/lib/swap/price-impact';
 import { buildQuotePlan } from '@/src/lib/swap/quote-plan';
 import { getSwapRouteCapabilities } from '@/src/lib/swap/route';
@@ -59,6 +62,10 @@ interface SwapReviewSummaryProps {
         /** Without fees: whether its plan is still read, or the route refused it. */
         readonly loading?: boolean;
     } | null;
+    /** Planned calls, named on the review so the signed extrinsic is visible. */
+    calls?: readonly import('@/src/lib/swap/snapshot').SwapCallPlan[];
+    poolFeeRao?: bigint | null;
+    minReceivedRao?: bigint | null;
 }
 
 /** A short background flash when the value changes under an already-visible panel. */
@@ -85,6 +92,9 @@ export function SwapReviewSummary({
     payerNames,
     validatorNames,
     routed = null,
+    calls = [],
+    poolFeeRao = null,
+    minReceivedRao = null,
 }: SwapReviewSummaryProps) {
     const full = variant === 'full';
     // At large text each row stacks: the label above, the figure below at full width.
@@ -191,8 +201,31 @@ export function SwapReviewSummary({
         [routed, snapshot.feeComponents, payerNames]
     );
 
+    const callRows = extrinsicReviewRows(calls);
     return (
         <View testID="swap-review-summary">
+            {callRows.length > 0 && (
+                <DetailsGroup title="Call">
+                    {callRows.map((row, index) => (
+                        <DetailsRow
+                            key={`${row.extrinsic}-${index}`}
+                            label={row.extrinsic}
+                            value={`${row.netuid} · ${truncateAddress(row.validator)}${
+                                row.limitPriceRao ? ` · ${formatLimitPrice(row.limitPriceRao)}` : ''
+                            }`}
+                        />
+                    ))}
+                    {minReceivedRao !== null && (
+                        <DetailsRow
+                            label="Minimum received"
+                            value={raoToTaoString(minReceivedRao, 6)}
+                        />
+                    )}
+                    {poolFeeRao !== null && (
+                        <DetailsRow label="Pool fee" value={raoToTaoString(poolFeeRao, 6)} />
+                    )}
+                </DetailsGroup>
+            )}
             <SwapDetailsBlocks
                 source={{
                     side: snapshot.source,

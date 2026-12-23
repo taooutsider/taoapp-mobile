@@ -5,7 +5,7 @@
  * while the accounts scroll; dust accounts wait under one folded row at the bottom of the list,
  * and are in the sum all the same.
  */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useChainLoadingLabel } from '@/src/hooks/useChainLoadingLabel';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
@@ -39,6 +39,12 @@ import { usdPerTao } from '@/src/lib/swap/usd-mode';
 import { accountMetricFigures, walletBalanceReadings } from '@/src/lib/wallet/holding-figures';
 import { portfolioPageReady } from '@/src/lib/accounts-overview';
 import { portfolioListItems } from '@/src/lib/portfolio-dust';
+import { hideUsdDustStore } from '@/src/lib/hide-dust-preference';
+import { isUsdDust, taoRaoToUsd } from '@/src/lib/usd-dust';
+import { ToggleRow } from '@/src/components/ui/ToggleRow';
+import { AppTextInput } from '@/src/components/ui/AppTextInput';
+import { useWallet } from '@/src/hooks/useWallet';
+import { isValidSubstrateAddress } from '@/src/lib/subtensor-ws-client';
 import type { RootStackParamList } from '@/src/navigation/RootNavigator';
 import {
     amountFigures,
@@ -69,9 +75,27 @@ export function PortfolioScreen() {
     });
     // Folded whenever the page opens: a look at the dust is for this visit only.
     const [dustOpen, setDustOpen] = useState(false);
+    const [hideUsdDust, setHideUsdDust] = useState(hideUsdDustStore.getCached());
+    const [watchAddress, setWatchAddress] = useState('');
+    const [watchError, setWatchError] = useState<string | null>(null);
+    const wallet = useWallet();
+    useEffect(() => {
+        void hideUsdDustStore.load().then(setHideUsdDust);
+        return hideUsdDustStore.subscribe(() => setHideUsdDust(hideUsdDustStore.getCached()));
+    }, []);
+    const visibleAccounts = useMemo(
+        () =>
+            accounts.filter(account => {
+                if (account.row.kind !== 'ready') return true;
+                const usd = taoRaoToUsd(account.row.valuation.totalRao ?? 0n, taoUsdPrice);
+                if (account.row.valuation.totalRao === null) return true;
+                return !isUsdDust(usd, hideUsdDust);
+            }),
+        [accounts, hideUsdDust, taoUsdPrice]
+    );
     const listItems = useMemo(
-        () => portfolioListItems(accounts, minStakeRao, dustOpen),
-        [accounts, minStakeRao, dustOpen]
+        () => portfolioListItems(visibleAccounts, minStakeRao, dustOpen),
+        [visibleAccounts, minStakeRao, dustOpen]
     );
     const toggleCurrency = offers(capabilities, 'usd')
         ? () => void setUsdMode(!isUsdMode)
@@ -124,6 +148,41 @@ export function PortfolioScreen() {
                     </View>
                 )}
                 {error && <InlineNotice tone="error" text={error} />}
+                <ToggleRow
+                    label="Hide dust (< US$ 10)"
+                    value={hideUsdDust}
+                    onValueChange={value => {
+                        setHideUsdDust(value);
+                        void hideUsdDustStore.set(value);
+                    }}
+                    testID="portfolio-hide-dust"
+                />
+                <AppTextInput
+                    value={watchAddress}
+                    onChangeText={setWatchAddress}
+                    placeholder="Watch any SS58 address"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    testID="portfolio-watch-address"
+                />
+                <AppButton
+                    variant="neutral"
+                    label="Watch address"
+                    onPress={() => {
+                        const address = watchAddress.trim();
+                        if (!isValidSubstrateAddress(address)) {
+                            setWatchError('Enter a valid SS58 address');
+                            return;
+                        }
+                        setWatchError(null);
+                        void wallet.addViewOnlyWallet?.(address).then(
+                            () => setWatchAddress(''),
+                            () => setWatchError('Could not watch that address')
+                        );
+                    }}
+                    testID="portfolio-watch-submit"
+                />
+                {watchError && <InlineNotice tone="error" text={watchError} />}
             </View>
         );
     const pageReady = portfolioPageReady(accounts.map(item => item.row));
