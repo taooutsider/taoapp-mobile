@@ -1,7 +1,7 @@
 /**
  * What an account's stored secret may be.
  *
- * A TAO.app account does not always come from a seed phrase. The browser extension writes
+ * A Tao Outsider account does not always come from a seed phrase. The browser extension writes
  * whichever secret the account was created with, and a wallet backup carries it verbatim:
  *
  *   - a BIP39 mnemonic — 12 or 24 words;

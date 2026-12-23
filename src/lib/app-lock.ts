@@ -99,7 +99,7 @@ export class AppLockOperationBlockedError extends Error {
     readonly code = 'APP_LOCKED';
 
     constructor() {
-        super('Unlock TAOApp before signing');
+        super('Unlock Tao Outsider before signing');
         this.name = 'AppLockOperationBlockedError';
     }
 }
@@ -503,7 +503,7 @@ export function createAppLockController(dependencies: {
 
         unlockKind = 'biometric';
         biometricFlight = authenticateBiometric({
-            message: 'Unlock TAOApp',
+            message: 'Unlock Tao Outsider',
             subtitle: 'Confirm it is you',
         })
             .then(result => ({ ...result, generation }))

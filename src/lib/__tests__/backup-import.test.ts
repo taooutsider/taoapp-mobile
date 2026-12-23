@@ -220,7 +220,7 @@ describe('accounts without a key', () => {
 });
 
 describe('what a transfer says when its backup does not open', () => {
-    const newer = 'This backup needs a newer TAOApp. Update the app and scan again.';
+    const newer = 'This backup needs a newer Tao Outsider. Update the app and scan again.';
     const failure = (message: string, isPasswordError = false) =>
         new WalletBackupError(message, { isPasswordError });
 
@@ -228,23 +228,23 @@ describe('what a transfer says when its backup does not open', () => {
         expect(transferReadError(failure('Unsupported backup version.'))).toBe(newer);
         expect(transferReadError(failure('Unsupported backup encryption.'))).toBe(newer);
         expect(transferReadError(failure('Unsupported backup format.'))).toBe(
-            "These QR codes aren't from TAOApp."
+            "These QR codes aren't from Tao Outsider."
         );
         expect(transferReadError(failure('Backup file is invalid.'))).toBe(
-            "These QR codes aren't from TAOApp."
+            "These QR codes aren't from Tao Outsider."
         );
     });
 
     it('names the extension for a wrong password and leaves every other reason its own words', () => {
         expect(transferUnlockError(failure('Wrong backup password.', true))).toBe(
-            'Wrong password. Enter the one you used in the TAOApp extension.'
+            'Wrong password. Enter the one you used in the Tao Outsider extension.'
         );
         // One account is opened with the confirmation code, so that is what was wrong.
         expect(transferUnlockError(failure('Wrong backup password.', true), true)).toBe(
-            'Wrong code. Check it in the TAOApp extension and try again.'
+            'Wrong code. Check it in the Tao Outsider extension and try again.'
         );
         expect(transferUnlockError(failure('Unsupported vault version.'))).toBe(newer);
-        // An empty field is not a wrong password; damaged contents are still a TAOApp backup.
+        // An empty field is not a wrong password; damaged contents are still a Tao Outsider backup.
         expect(transferUnlockError(failure('Password is required.', true))).toBeNull();
         expect(transferUnlockError(failure('Backup contents are unreadable.'))).toBeNull();
         expect(transferUnlockError(new Error('boom'))).toBeNull();

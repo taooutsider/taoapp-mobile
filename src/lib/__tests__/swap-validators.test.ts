@@ -1,6 +1,5 @@
+const TAO_APP_VALIDATOR = '5CoZxgtfhcJKX2HmkwnsN18KbaT9aih9eF3b6qVPTgAUbifj';
 import {
-    TAO_APP_VALIDATOR,
-    TAO_APP_VALIDATOR_LABEL,
     filterValidatorChoices,
     pickerChoices,
     pinRecommended,
@@ -26,18 +25,11 @@ describe('resolveRecommendedValidator', () => {
         recommendedHotkey: TAO_APP_VALIDATOR as string | null,
     };
 
-    it('picks the TAOApp validator by default', () => {
+    it('never resolves a hidden default validator', () => {
         expect(resolveRecommendedValidator(base)).toEqual({
-            status: 'resolved',
-            hotkey: TAO_APP_VALIDATOR,
-            label: TAO_APP_VALIDATOR_LABEL,
+            status: 'unavailable',
+            reason: 'no_recommendation',
         });
-    });
-
-    it('needs no destination validator when the preference is off', () => {
-        expect(resolveRecommendedValidator({ ...base, enabled: false }).status).toBe(
-            'not_required'
-        );
     });
 
     it('needs no destination validator when selling', () => {
@@ -51,43 +43,15 @@ describe('resolveRecommendedValidator', () => {
             'not_required'
         );
     });
-
-    it('still recommends TAOApp when the source is a different validator', () => {
-        const resolved = resolveRecommendedValidator({ ...base, excludeHotkey: 'someone-else' });
-        expect(resolved).toEqual({
-            status: 'resolved',
-            hotkey: TAO_APP_VALIDATOR,
-            label: TAO_APP_VALIDATOR_LABEL,
-        });
-    });
-
-    it('names no one else when the stake already sits on TAOApp — the user chooses', () => {
-        expect(
-            resolveRecommendedValidator({
-                ...base,
-                operation: 'swap',
-                excludeHotkey: TAO_APP_VALIDATOR,
-            })
-        ).toEqual({ status: 'unavailable', reason: 'source_is_recommended' });
-    });
 });
 
 describe('sortValidatorChoices', () => {
-    it('puts TAOApp first regardless of stake', () => {
+    it('orders by stake, descending, with no pinned validator', () => {
         const sorted = sortValidatorChoices(
             [choice('big', 900), choice(TAO_APP_VALIDATOR, 1), choice('mid', 500)],
             TAO_APP_VALIDATOR
         );
-        expect(sorted.map(c => c.hotkey)).toEqual([TAO_APP_VALIDATOR, 'big', 'mid']);
-    });
-
-    it('orders the rest by stake, descending', () => {
-        expect(
-            sortValidatorChoices(
-                [choice('a', 1), choice('b', 3), choice('c', 2)],
-                TAO_APP_VALIDATOR
-            ).map(c => c.hotkey)
-        ).toEqual(['b', 'c', 'a']);
+        expect(sorted.map(c => c.hotkey)).toEqual(['big', 'mid', TAO_APP_VALIDATOR]);
     });
 
     it('does not mutate the input', () => {
@@ -106,24 +70,10 @@ describe('sortValidatorChoices', () => {
 });
 
 describe('orderValidatorChoices', () => {
-    it('puts the recommendation in, first, and the rest by stake — for every list alike', () => {
+    it('orders by stake and never pins a missing validator', () => {
         expect(
             orderValidatorChoices([choice('small', 1), choice('big', 9)], TAO_APP_VALIDATOR)
-        ).toEqual([
-            { hotkey: TAO_APP_VALIDATOR, name: '', totalStake: null },
-            choice('big', 9),
-            choice('small', 1),
-        ]);
-        // Listed already: moved first with its own stake, not repeated.
-        expect(
-            orderValidatorChoices(
-                [choice('big', 9), choice(TAO_APP_VALIDATOR, 2)],
-                TAO_APP_VALIDATOR
-            ).map(entry => [entry.hotkey, entry.totalStake])
-        ).toEqual([
-            [TAO_APP_VALIDATOR, 2],
-            ['big', 9],
-        ]);
+        ).toEqual([choice('big', 9), choice('small', 1)]);
         expect(orderValidatorChoices([choice('small', 1), choice('big', 9)], null)).toEqual([
             choice('big', 9),
             choice('small', 1),
@@ -145,35 +95,9 @@ describe('pickerChoices', () => {
 });
 
 describe('pinRecommended', () => {
-    it('adds nothing and orders by stake alone with no recommendation', () => {
+    it('adds nothing: the list is only what a source listed', () => {
+        expect(pinRecommended([choice('a', 1)], TAO_APP_VALIDATOR)).toEqual([choice('a', 1)]);
         expect(pinRecommended([choice('a', 1)], null)).toEqual([choice('a', 1)]);
-        expect(
-            sortValidatorChoices(
-                [choice('small', 1), choice(TAO_APP_VALIDATOR, 2), choice('big', 9)],
-                null
-            ).map(c => c.hotkey)
-        ).toEqual(['big', TAO_APP_VALIDATOR, 'small']);
-    });
-
-    it('adds TAOApp, without an amount, when the list has none', () => {
-        const pinned = pinRecommended([choice('a', 1)], TAO_APP_VALIDATOR);
-        expect(pinned[0]).toEqual({ hotkey: TAO_APP_VALIDATOR, name: '', totalStake: null });
-    });
-
-    it('leaves the list alone when TAOApp is already in it', () => {
-        const pinned = pinRecommended(
-            [choice('a', 1), choice(TAO_APP_VALIDATOR, 42)],
-            TAO_APP_VALIDATOR
-        );
-        expect(pinned.filter(c => c.hotkey === TAO_APP_VALIDATOR)).toEqual([
-            choice(TAO_APP_VALIDATOR, 42),
-        ]);
-    });
-
-    it('does not mutate the input', () => {
-        const input = [choice('a', 1)];
-        pinRecommended(input, TAO_APP_VALIDATOR);
-        expect(input).toHaveLength(1);
     });
 });
 
@@ -185,7 +109,7 @@ describe('manualHotkeyReason', () => {
         expect(manualHotkeyReason({ ...base, available: [] })).toBe('no_other_validator');
     });
 
-    it('recommends nothing off Finney: the user names the validator', () => {
+    it('recommends nothing: the user names the validator', () => {
         expect(
             resolveRecommendedValidator({
                 enabled: true,
@@ -198,11 +122,6 @@ describe('manualHotkeyReason', () => {
 
     it('names a failed read', () => {
         expect(manualHotkeyReason({ ...base, failed: true })).toBe('load_failed');
-    });
-
-    // A subnet nobody else currently earns on: TAOApp is pinned, and the move is off TAOApp.
-    it('names the empty list when the excluded validator was the only one left', () => {
-        expect(manualHotkeyReason({ ...base, available: [] })).toBe('no_other_validator');
     });
 
     it('waits while the list is still loading', () => {
@@ -233,13 +152,6 @@ describe('filterValidatorChoices', () => {
         expect(filterValidatorChoices(list, 'taost').map(v => v.name)).toEqual(['Taostats']);
     });
 
-    it('finds TAOApp by the name it is shown under, not the one the directory gave it', () => {
-        // The directory returns no name for it; the row still says TAOApp, so search must too.
-        expect(filterValidatorChoices(list, 'taoapp').map(v => v.hotkey)).toEqual([
-            TAO_APP_VALIDATOR,
-        ]);
-    });
-
     it('matches a pasted hotkey', () => {
         expect(filterValidatorChoices(list, '5ENsvf8').map(v => v.totalStake)).toEqual([12]);
     });
@@ -250,16 +162,10 @@ describe('filterValidatorChoices', () => {
 });
 
 describe('validatorDisplayName', () => {
-    it('names TAOApp whatever fallback the caller offers', () => {
-        // The directory returns no name for it, and the row would otherwise show an address.
-        expect(validatorDisplayName(TAO_APP_VALIDATOR, '')).toBe('TAOApp');
-        expect(validatorDisplayName(TAO_APP_VALIDATOR, '5CoZ…bifj')).toBe('TAOApp');
-    });
-
-    it('uses the fallback the caller chose for everyone else', () => {
-        // The picker offers a directory name; a row with no directory offers an address.
+    it('uses the fallback the caller chose', () => {
         expect(validatorDisplayName('5Fbh', 'Taostats')).toBe('Taostats');
         expect(validatorDisplayName('5Fbh', '5Fbh…G5Ue')).toBe('5Fbh…G5Ue');
+        expect(validatorDisplayName(TAO_APP_VALIDATOR, '')).toBe('');
     });
 
     it('trims, so an all-blank name reads as absent rather than as a space', () => {

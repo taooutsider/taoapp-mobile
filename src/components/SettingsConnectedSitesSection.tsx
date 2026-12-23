@@ -89,7 +89,7 @@ export function SettingsConnectedSitesSection() {
                                         <View>
                                             {face.trust === 'ours' ? (
                                                 <BadgePill
-                                                    label="TAOApp verified"
+                                                    label="Tao Outsider verified"
                                                     tone="live"
                                                     icon="done"
                                                 />

@@ -161,7 +161,7 @@ export const SessionHistory = forwardRef<SessionHistoryHandle, SessionHistoryPro
             let shareUrl: string;
             try {
                 const response = await createShareLink({ session_id: sessionId, address });
-                shareUrl = `https://tao.app/savant/share/${response.share_id}`;
+                shareUrl = `https://taooutsider.com/savant/share/${response.share_id}`;
             } catch (error) {
                 console.error('[SessionHistory] Error sharing session:', error);
                 showToast('Failed to create share link', { type: 'error' });

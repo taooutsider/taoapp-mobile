@@ -121,8 +121,8 @@ describe('accent color contrast', () => {
         // alike; the dark ladder is sampled from the same screen.
         expect(lightColors.accent.primary).toBe('#597196');
         expect(lightColors.accent.subtle).toBe('#324f6e');
-        expect(darkColors.accent.primary).toBe('#aabef7');
-        expect(darkColors.accent.subtle).toBe('#aabef7');
+        expect(darkColors.accent.primary).toBe('#E8E8EE');
+        expect(darkColors.accent.subtle).toBe('#E8E8EE');
     });
 
     it.each([

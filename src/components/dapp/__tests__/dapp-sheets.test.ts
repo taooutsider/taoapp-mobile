@@ -1411,7 +1411,7 @@ describe('a site’s transaction for a key account: the route door', () => {
         expect(badges()).toEqual([['AccountBadge', keyRow]]);
     });
 
-    describe('a route that waits, started in TAOApp (4002)', () => {
+    describe('a route that waits, started in Tao Outsider (4002)', () => {
         const routedRow: StoredWallet = {
             id: 'waits',
             label: 'Waits',
@@ -1456,7 +1456,7 @@ describe('a site’s transaction for a key account: the route door', () => {
             expect(mockRefuse).toHaveBeenCalledTimes(1);
             expect(mockRefuse.mock.calls[0][1]).toEqual({
                 code: 4002,
-                message: 'Started in TAOApp. Follow it in Pending.',
+                message: 'Started in Tao Outsider. Follow it in Pending.',
                 data: {
                     reason: 'started-in-app',
                     extrinsicHash,
@@ -1491,7 +1491,10 @@ describe('a site’s transaction for a key account: the route door', () => {
             mockClient.getRuntimeVersion.mockRejectedValue(
                 new Error('RPC: connection reset by peer')
             );
-            expect(await refusedWith()).toEqual({ code: 4000, message: 'Declined in TAOApp.' });
+            expect(await refusedWith()).toEqual({
+                code: 4000,
+                message: 'Declined in Tao Outsider.',
+            });
         });
 
         it('passes on what the site can act on, as it is', async () => {

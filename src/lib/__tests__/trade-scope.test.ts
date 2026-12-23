@@ -20,7 +20,7 @@ beforeEach(() => {
         generation: 1,
         expectedGenesisHash: '0xfinney',
         verifiedGenesisHash: '0xfinney',
-        apiBaseUrl: 'https://api.tao.app',
+        apiBaseUrl: 'http://localhost:8000',
         persistence: 'persistent',
         customSessionId: null,
     };

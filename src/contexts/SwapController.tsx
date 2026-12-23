@@ -26,6 +26,7 @@ import { SubtensorContext } from '@/src/contexts/SubtensorContext';
 import { useAppMode } from '@/src/contexts/AppModeContext';
 import { useNetwork } from '@/src/contexts/NetworkContext';
 import { recommendedValidatorFor } from '@/src/backendless/availability';
+import { lastValidatorStore } from '@/src/lib/last-validator-preference';
 import { useAlphaPrices } from '@/src/contexts/AlphaPricesContext';
 import { usePortfolio } from '@/src/contexts/PortfolioContext';
 import { useWallet } from '@/src/hooks/useWallet';
@@ -50,7 +51,6 @@ import {
     resolveSwapChoices,
     destinationValidatorOffered,
     sameSubnetSourceExclusion,
-    simpleLeavesDestinationUnnamed,
     swapGearControls,
     swapPairOffered,
     type SwapChoices,
@@ -246,8 +246,18 @@ export function SwapControllerProvider({
         capabilities: networkCapabilities,
         generation: networkGeneration,
     } = useNetwork();
-    // TAO.app wherever the chain is Finney's; none on any other chain (`src/backendless`).
+    // Tao Outsider wherever the chain is Finney's; none on any other chain (`src/backendless`).
     const recommendedHotkey = recommendedValidatorFor(profile);
+    const lastValidator = lastValidatorStore.getCached();
+    useEffect(() => {
+        void lastValidatorStore.load().then(hotkey => {
+            if (hotkey && state.destHotkey === '') {
+                dispatch({ type: 'setDestHotkey', hotkey });
+            }
+        });
+        // Hydrate once per mount from the trader's last explicit choice.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
     const shieldOffered = offers(networkCapabilities, 'mevShield');
     const { activeWallet, address, isConnected, wallets, isHydrated } = useWallet();
     const { stakeInfo, unstakedRao, isLoading, isWalletSnapshotReady, chainError } = usePortfolio();
@@ -373,7 +383,7 @@ export function SwapControllerProvider({
     /**
      * Adopt it whenever it changes — the preference arriving from storage, a network switch,
      * a relay account appearing or going away. Without this a mode chosen on Finney would
-     * still read "TAO.app relay" on a chain that has none.
+     * still read "Tao Outsider relay" on a chain that has none.
      *
      * The form does not override it, so this is a plain follow rather than a negotiation:
      * the arrangement is made once in Settings and every trade inherits it.
@@ -542,7 +552,7 @@ export function SwapControllerProvider({
 
     // Every position that could fund the sale, before the destination is known. Used to
     // resolve the source validator, which the destination is then chosen against. Simple
-    // moves a subnet's stake onto TAOApp, so a TAOApp position is never one of its sources.
+    // moves a subnet's stake onto Tao Outsider, so a Tao Outsider position is never one of its sources.
     const candidateSourcePositions = useMemo(
         () =>
             getEligiblePositions(
@@ -562,15 +572,7 @@ export function SwapControllerProvider({
                 destinationNetuid: baseRoute?.destinationNetuid ?? null,
                 sourceHotkey: state.sourceHotkey,
                 useAllPositions: choices.useAllPositions,
-                // Simple on another chain names none across subnets; Advanced's pick waits for it.
-                destHotkey: simpleLeavesDestinationUnnamed({
-                    mode,
-                    recommendedHotkey,
-                    operation: baseRoute?.operation ?? null,
-                    sameSubnetMove,
-                })
-                    ? ''
-                    : state.destHotkey,
+                destHotkey: state.destHotkey || lastValidator,
                 useRecommendedValidator: choices.useRecommendedValidator,
                 eligibleSourceHotkeys: candidateSourcePositions.map(position => position.hotkey),
                 recommendedHotkey,
@@ -582,6 +584,7 @@ export function SwapControllerProvider({
             choices.useAllPositions,
             state.sourceHotkey,
             state.destHotkey,
+            lastValidator,
             choices.useRecommendedValidator,
             candidateSourcePositions,
             recommendedHotkey,
@@ -635,6 +638,7 @@ export function SwapControllerProvider({
 
     const selectValidator = useCallback((hotkey: string) => {
         dispatch({ type: 'setDestHotkey', hotkey });
+        if (hotkey.trim() !== '') void lastValidatorStore.set(hotkey);
     }, []);
 
     const capabilities = useMemo(

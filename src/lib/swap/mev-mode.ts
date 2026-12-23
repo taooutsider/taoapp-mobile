@@ -131,7 +131,7 @@ export type RelayAccountState = 'usable' | 'self' | 'removed';
  *
  * A relay account that is gone is where the levels differ. Advanced keeps today's rule —
  * the swap goes direct, which needs nothing but the chain. Simple carries on through the
- * TAOApp relay where there is one, which is how Simple sends every other swap; the stored
+ * Tao Outsider relay where there is one, which is how Simple sends every other swap; the stored
  * choice is left as it is, so the account is looked for again next time.
  */
 export function resolvePreferredMevMode(args: {
@@ -163,7 +163,7 @@ export type RelayGate = 'none' | 'relay_checking' | 'relay_balance_unknown' | 'r
  *
  * The inner trade is signed before the wrapper is built, so a relay that cannot pay has to
  * be caught before the first signature. A relay known to be short: Simple sends this trade
- * through the TAOApp relay instead, Advanced stops and says so. A relay whose balance
+ * through the Tao Outsider relay instead, Advanced stops and says so. A relay whose balance
  * cannot be read stops both — guessing either way would be wrong — until it is read again.
  * Nothing here writes the preference: the next trade, or a re-check, looks again.
  */
@@ -210,7 +210,7 @@ export function describeMevMode(mode: SwapMevMode): string {
         case 'off':
             return 'Off';
         case 'external':
-            return 'On · TAOApp relay';
+            return 'On · Tao Outsider relay';
         case 'direct':
             return 'On · direct';
         case 'personal':

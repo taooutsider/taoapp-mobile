@@ -1,6 +1,6 @@
 /**
  * The Metrics tab where there is no backend (Testnet, a custom RPC). The market figures —
- * price, charts, Fear & Greed, macro analytics, discussions — are TAO.app's and are not
+ * price, charts, Fear & Greed, macro analytics, discussions — are Tao Outsider's and are not
  * read here. What the chain answers on its own stays: Root's validators and the halvings.
  */
 import React from 'react';

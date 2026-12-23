@@ -1,4 +1,4 @@
-# Contributing to TAOApp Mobile
+# Contributing to Tao Outsider Mobile
 
 Contributions are welcome. For substantial changes, open an issue describing the behavior
 you want to change so maintainers and contributors can discuss scope before implementation.

@@ -1,5 +1,5 @@
 /**
- * Whether this phone lets TAOApp notify its owner: the one place that knows, and the one
+ * Whether this phone lets Tao Outsider notify its owner: the one place that knows, and the one
  * place that asks.
  *
  * Transaction results and price alerts share a single system permission, so every screen

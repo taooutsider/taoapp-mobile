@@ -151,7 +151,7 @@ describe('planLegPrices', () => {
 });
 
 describe('planPricesLive: the limit is built on live pool prices only', () => {
-    it('holds a leg whose price came from TAO.app or an earlier read', () => {
+    it('holds a leg whose price came from Tao Outsider or an earlier read', () => {
         const plan = { kind: 'legs', source: 5, dest: 7 } as const;
         expect(planPricesLive(plan, { '5': 'live', '7': 'live' })).toBe(true);
         expect(planPricesLive(plan, { '5': 'live', '7': 'backend' })).toBe(false);

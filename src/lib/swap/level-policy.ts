@@ -3,7 +3,7 @@
  *
  * Advanced controls hands three choices to the user; Simple makes them: every eligible
  * position funds the sale, the stake lands on the network's recommended validator
- * (TAOApp on Finney's chain — elsewhere the user names it), and nothing fills partially. The
+ * (Tao Outsider on Finney's chain — elsewhere the user names it), and nothing fills partially. The
  * form keeps whatever was chosen in Advanced and Simple lays its own values over it, so
  * switching levels mid-trade neither leaks an Advanced choice into a Simple trade nor
  * erases it for the way back.
@@ -24,7 +24,7 @@ export interface SwapChoices {
 
 export const SIMPLE_SWAP_CHOICES: SwapChoices = {
     useAllPositions: true,
-    useRecommendedValidator: true,
+    useRecommendedValidator: false,
     allowPartial: false,
 };
 
@@ -36,7 +36,7 @@ export function resolveSwapChoices(mode: AppMode, chosen: SwapChoices): SwapChoi
 /**
  * Whether Simple offers moving stake within subnet `netuid` at all.
  *
- * Simple moves a subnet's other positions onto the recommended validator (TAOApp on
+ * Simple moves a subnet's other positions onto the recommended validator (Tao Outsider on
  * Finney's chain), so the move exists only while some
  * other validator holds stake there. A position too small to trade still counts: the pair
  * is shown and the form says why it cannot go, rather than the subnet vanishing unexplained.
@@ -89,7 +89,7 @@ export function pickerHiddenNetuid(
 
 /**
  * The validator a move within one subnet may not draw from. In Simple the move lands on
- * the recommended validator (TAOApp on Finney's chain), so a position there is never one
+ * the recommended validator (Tao Outsider on Finney's chain), so a position there is never one
  * of its sources — only the stake held elsewhere moves. On another chain there is no
  * recommendation and nothing is excluded. Advanced leaves the choice of both ends to the
  * user.
@@ -104,7 +104,7 @@ export function sameSubnetSourceExclusion(
 
 /**
  * Whether the form shows the destination validator row. Where the choice is the user's,
- * or the recommendation has nothing to offer (a move off TAOApp), the row is there; a sale
+ * or the recommendation has nothing to offer (a move off Tao Outsider), the row is there; a sale
  * to free TAO lands on no validator.
  *
  * On another chain there is no recommendation at all. Advanced still names a validator for any
@@ -120,17 +120,7 @@ export function destinationValidatorOffered(args: {
     operation: SwapOperation | null;
     sameSubnetMove: boolean;
 }): boolean {
-    if (args.operation === 'unstake') return false;
-    if (!args.useRecommendedValidator) return true;
-    if (args.recommended.status !== 'unavailable') return false;
-    if (args.recommended.reason === 'no_recommendation') {
-        return !simpleLeavesDestinationUnnamed({
-            mode: args.mode,
-            recommendedHotkey: null,
-            operation: args.operation,
-            sameSubnetMove: args.sameSubnetMove,
-        });
-    }
+    if (args.operation === 'unstake' || args.operation === null) return false;
     return true;
 }
 

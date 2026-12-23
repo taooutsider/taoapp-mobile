@@ -1,7 +1,7 @@
 import type { KnownTaoNetworkId, TaoNetworkId } from '@/src/config/tao-network';
 
 export function getDeveloperNetworkFailureMessage(message: string): string {
-    return `${message} Keep TAOApp open and unlocked. If the target is not active, try again. If it is already active, switch to another network before trying again.`;
+    return `${message} Keep Tao Outsider open and unlocked. If the target is not active, try again. If it is already active, switch to another network before trying again.`;
 }
 
 export type DeveloperNetworkSwitchResult =

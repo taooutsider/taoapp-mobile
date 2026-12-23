@@ -12,7 +12,7 @@ export type AppLockCapability =
     | { available: false; reason: 'not-configured' | 'unavailable' };
 
 /**
- * Words the system dialog leads with. App Lock's own unlock says "Unlock TAO.app";
+ * Words the system dialog leads with. App Lock's own unlock says "Unlock Tao Outsider";
  * an action that reads a secret must instead name the action being confirmed, or the
  * dialog reads as the app relocking itself.
  */
@@ -79,7 +79,7 @@ export function createAppLockAuthenticationClient(
         async authenticate(prompt) {
             try {
                 const result = await adapter.authenticateAsync({
-                    promptMessage: prompt?.message ?? 'Unlock TAOApp',
+                    promptMessage: prompt?.message ?? 'Unlock Tao Outsider',
                     promptSubtitle: prompt?.subtitle ?? 'Confirm it is you',
                     cancelLabel: 'Cancel',
                     disableDeviceFallback: false,

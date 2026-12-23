@@ -1106,7 +1106,7 @@ export function itemFacts(
 
 /**
  * How a fact's account is named: a validator by its network identity (`validatorNames`,
- * TAO.app's own label included), any other by its name on this phone or its short address.
+ * Tao Outsider's own label included), any other by its name on this phone or its short address.
  */
 export function factLabel(
     fact: Extract<ItemFact, { account: PublicKeyHex }>,

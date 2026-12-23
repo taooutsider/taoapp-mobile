@@ -106,7 +106,7 @@ describe('what a network offers', () => {
     });
 
     it('finds a relay only where the profile names one, and the watch only on Finney', () => {
-        expect(hasTaoAppRelay(TAO_NETWORK_PROFILES.finney)).toBe(true);
+        expect(hasTaoAppRelay(TAO_NETWORK_PROFILES.finney)).toBe(false);
         expect(hasTaoAppRelay(TAO_NETWORK_PROFILES.testnet)).toBe(false);
         expect(sharesPortfolioWithWatch(TAO_NETWORK_PROFILES.finney)).toBe(true);
         expect(sharesPortfolioWithWatch(TAO_NETWORK_PROFILES.testnet)).toBe(false);
@@ -115,9 +115,11 @@ describe('what a network offers', () => {
 
 describe('the developer switch sheet', () => {
     it('explains Testnet limitations before a developer switches networks', () => {
-        expect(getNetworkSwitchUnavailableServices(TAO_NETWORK_PROFILES.finney)).toEqual([]);
+        expect(getNetworkSwitchUnavailableServices(TAO_NETWORK_PROFILES.finney)).toEqual([
+            'MEV Shield relay (encryption still works)',
+        ]);
         expect(getNetworkSwitchUnavailableServices(TAO_NETWORK_PROFILES.testnet)).toEqual([
-            'TAOApp API, analytics and transaction history',
+            'Tao Outsider API, analytics and transaction history',
             'Savant and MCP',
             'Alerts and push notifications',
             // Named so nobody reads it as "no MEV protection here": the shield is a chain
@@ -129,7 +131,7 @@ describe('the developer switch sheet', () => {
     it('names what a custom node lacks, the shield pallet included when it is missing', () => {
         const node = custom({ send: true, stake: true, trade: true, shield: false });
         expect(getNetworkSwitchUnavailableServices(node)).toEqual([
-            'TAOApp API, analytics and transaction history',
+            'Tao Outsider API, analytics and transaction history',
             'Savant and MCP',
             'Alerts and push notifications',
             'USD values',

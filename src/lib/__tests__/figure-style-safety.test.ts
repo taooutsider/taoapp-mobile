@@ -41,6 +41,7 @@ describe('the figure styles', () => {
         for (const fontSize of [typography.fontSize.xxl, typography.fontSize.hero]) {
             expect(figureStyle(fontSize)).toEqual({
                 fontFamily: typography.fontFamily.semiBold,
+                fontWeight: '600',
                 fontSize,
                 fontVariant: ['tabular-nums'],
                 writingDirection: 'ltr',
@@ -49,10 +50,11 @@ describe('the figure styles', () => {
     });
 
     it('sets the smaller figures in the UI face with equal-width digits, the Greek in the mono face', () => {
-        expect(typography.fontFamily.amount).toBe(fontFaces.ui.medium);
+        expect(typography.fontFamily.amount).toBeUndefined();
         expect(typography.fontFamily.symbol).toBe(fontFaces.mono.medium);
         expect(amountFigures).toEqual({
             fontFamily: typography.fontFamily.amount,
+            fontWeight: '500',
             fontVariant: ['tabular-nums'],
         });
     });

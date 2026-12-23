@@ -2075,7 +2075,9 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
             const wallet = wallets.find(candidate => isSameAccount(candidate.address, address));
             if (!wallet) throw new Error('This account is not on this device.');
             if (!isInAppSource(wallet.source)) {
-                throw new Error('Only an account whose key is in TAOApp can sign for a site.');
+                throw new Error(
+                    'Only an account whose key is in Tao Outsider can sign for a site.'
+                );
             }
             return wallet;
         },

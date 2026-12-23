@@ -30,11 +30,11 @@ export function FooterWebLink({ label, url }: { label: string; url: string }) {
             onPress={handleOpenWeb}
             activeOpacity={0.7}
             accessibilityRole="link"
-            accessibilityLabel={`${label} View more on tao.app Web`}
+            accessibilityLabel={`${label} View more on taooutsider.com Web`}
         >
             <Text style={s.footerText}>{label} </Text>
             <View style={s.footerLinkRow}>
-                <Text style={s.footerLink}>View more on tao.app Web</Text>
+                <Text style={s.footerLink}>View more on taooutsider.com Web</Text>
                 <Icon name="external" role="inline" color={colors.accent.primary} />
             </View>
         </TouchableOpacity>

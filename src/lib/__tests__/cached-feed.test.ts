@@ -5,7 +5,7 @@ import { disposeCustomSessionCaches, type NetworkCacheScope } from '../network-c
 const finney: NetworkCacheScope = {
     generation: 1,
     genesisHash: 'genesis-finney',
-    backendIdentity: 'https://api.tao.app',
+    backendIdentity: 'http://localhost:8000',
     customSessionId: null,
     persistence: 'persistent',
 };

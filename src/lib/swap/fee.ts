@@ -116,7 +116,7 @@ export type SwapFeePayer = 'trader' | 'relay_account';
 export interface SwapFeeComponent {
     /**
      * - `network`: the fee for what the trader signs — the call, or the relay's batch;
-     * - `relay_charge`: the TAOApp relay's own charge, carried inside that batch;
+     * - `relay_charge`: the Tao Outsider relay's own charge, carried inside that batch;
      * - `wrapper`: the fee for the encrypted envelope, signed by whoever sends it.
      */
     readonly kind: 'network' | 'relay_charge' | 'wrapper';

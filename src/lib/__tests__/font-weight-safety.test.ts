@@ -22,6 +22,8 @@ const repositoryRoot = path.join(__dirname, '..', '..', '..');
 const systemFaceWeights: Record<string, number> = {
     // The currency glyph: only the system face carries a light Greek tau (see the style).
     'src/components/ui/HeaderIconButton.tsx': 1,
+    // The interface is the system face; roles carry their weight in the theme.
+    'src/theme/index.tsx': 25,
 };
 
 function sourceFiles(directory: string): string[] {

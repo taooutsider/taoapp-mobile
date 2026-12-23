@@ -115,7 +115,7 @@ together before distributing a renamed fork:
   configuration for your application identifiers.
 - WalletConnect metadata, Savant sign-in domains in `src/lib/walletconnect/dapp-protocol.ts`
   and the backend, verified-domain association
-  files hosted on your domain, public links, icons, and other TAOApp branding throughout the app.
+  files hosted on your domain, public links, icons, and other Tao Outsider branding throughout the app.
 - Test application IDs and deep links if your identifiers or scheme change.
 
 `GOOGLE_SERVICES_JSON` points to your local or EAS-provided Firebase client configuration;

@@ -107,7 +107,7 @@ export function AddAccountOptions({
             key: 'transfer-from-extension',
             icon: 'transfer-from-extension',
             title: 'Transfer from extension',
-            description: 'Scan QR codes from the TAOApp browser extension',
+            description: 'Scan QR codes from the Tao Outsider browser extension',
             onPress: () =>
                 onNavigate({
                     name: 'WalletSetup',
@@ -217,7 +217,7 @@ export function AddAccountOptions({
             // Backup & Restore door wears.
             icon: 'restore',
             title: 'Restore from Backup',
-            description: 'Accounts from a TAOApp backup file',
+            description: 'Accounts from a Tao Outsider backup file',
             onPress: () =>
                 onNavigate({
                     name: 'WalletSetup',

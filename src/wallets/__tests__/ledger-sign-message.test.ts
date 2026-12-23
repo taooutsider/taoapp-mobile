@@ -30,7 +30,7 @@ const account = {
         deviceId: 'device-1',
     },
 };
-const message = stringToU8a('tao.app wants you to sign in');
+const message = stringToU8a('taooutsider.com wants you to sign in');
 const wrapped = u8aWrapBytes(message);
 
 const answering = (event: unknown) => ({

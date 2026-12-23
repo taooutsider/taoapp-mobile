@@ -54,6 +54,10 @@ export const ENV = {
      * EAS project ID
      */
     EAS_PROJECT_ID: (extra.eas?.projectId as string) || '',
+
+    ENABLE_APPLE_WATCH: extra.enableAppleWatch === true,
+    ENABLE_WALLETCONNECT: extra.enableWalletConnect === true,
+    ENABLE_SAVANT: extra.enableSavant === true,
 } as const;
 
 /**

@@ -100,7 +100,7 @@ export function HoldersTabContent({ netuid }: HoldersTabContentProps) {
 
     const handleOpenWeb = async () => {
         try {
-            await openLink(`https://tao.app/subnets/${netuid}?active_tab=holders`, colors);
+            await openLink(`https://taooutsider.com/subnets/${netuid}?active_tab=holders`, colors);
         } catch (err) {
             console.error('[HoldersTab] Failed to open URL:', err);
         }
@@ -213,7 +213,7 @@ export function HoldersTabContent({ netuid }: HoldersTabContentProps) {
             <TouchableOpacity style={styles(colors).footerButton} onPress={handleOpenWeb}>
                 <Text style={styles(colors).footerText}>
                     Showing top {SUBNET_HOLDERS_SHOWN} holders.{' '}
-                    <Text style={styles(colors).footerLink}>View more on tao.app Web</Text>
+                    <Text style={styles(colors).footerLink}>View more on taooutsider.com Web</Text>
                 </Text>
                 <Icon name="external" role="inline" color={colors.accent.primary} />
             </TouchableOpacity>

@@ -103,7 +103,7 @@ export function SwapValidatorPicker({
     // the backend where there is one and from the chain otherwise (`src/backendless`).
     const isRoot = netuid === ROOT_NETUID;
     const asking = visible && netuid !== null;
-    // Marked only where the chain has a recommendation (TAO.app on Finney's chain).
+    // Marked only where the chain has a recommendation (Tao Outsider on Finney's chain).
     const profileRecommends = recommendedValidatorFor(useNetwork().profile);
     const recommendedHotkey = recommends ? profileRecommends : null;
     const root = useRootValidators(asking && isRoot);

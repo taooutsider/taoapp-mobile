@@ -3,7 +3,7 @@
  *
  * Shaped as nesting rather than as three peers, because that is what it is. "Send it
  * yourself" is not a third kind of relay — it is the absence of one, and a segmented
- * control offering `Direct | TAO.app | My account` would make the reader compare things that
+ * control offering `Direct | Tao Outsider | My account` would make the reader compare things that
  * are not comparable. Turning the relay off *is* direct.
  *
  * Lives in Settings, for both control levels: whose account signs for you is a wallet-level
@@ -173,10 +173,10 @@ export function SettingsMevRelaySection({
                               // same rule the swap itself follows at this control level.
                               preference.personalRelayWalletId !== null && isHydrated
                               ? removedRelayGoesTo === 'external'
-                                  ? 'The chosen account is gone — swaps use the TAOApp relay'
+                                  ? 'The chosen account is gone — swaps use the Tao Outsider relay'
                                   : 'The chosen account is gone — swaps go direct'
                               : hasRelayService
-                                ? 'TAOApp relay'
+                                ? 'Tao Outsider relay'
                                 : NO_RELAY_CHOOSE_ACCOUNT
                     }
                     trailing="chevron"

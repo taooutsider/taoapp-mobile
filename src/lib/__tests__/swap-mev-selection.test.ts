@@ -10,7 +10,7 @@ const accounts = [
 ];
 
 describe('resolveRelaySelection', () => {
-    it('names the TAOApp relay unless an account of the user’s own was chosen', () => {
+    it('names the Tao Outsider relay unless an account of the user’s own was chosen', () => {
         expect(
             resolveRelaySelection({ mode: 'external', personalRelayWalletId: null }, accounts)
         ).toEqual({ kind: 'taoapp' });
@@ -57,7 +57,7 @@ describe('describeMevSelection', () => {
             'Off'
         );
         expect(describeMevSelection({ ...on, mode: 'external' }, { kind: 'taoapp' })).toBe(
-            'On · TAOApp relay'
+            'On · Tao Outsider relay'
         );
         expect(describeMevSelection({ ...on, mode: 'direct' }, { kind: 'taoapp' })).toBe(
             'On · direct'
@@ -89,7 +89,7 @@ describe('describeMevSelection', () => {
 
 describe('describeRelaySelection', () => {
     it('labels the gear’s relay row', () => {
-        expect(describeRelaySelection({ kind: 'taoapp' })).toBe('TAOApp relay');
+        expect(describeRelaySelection({ kind: 'taoapp' })).toBe('Tao Outsider relay');
         expect(describeRelaySelection({ kind: 'account', label: 'Savings' })).toBe('Savings');
         expect(describeRelaySelection({ kind: 'removed' })).toBe('Account removed');
     });

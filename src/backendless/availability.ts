@@ -6,7 +6,6 @@
 import { isFinneyGenesis, type TaoNetworkProfile } from '@/src/config/tao-network';
 import { servesBackend } from '@/src/backendless/features';
 import { getActiveSubtensorClientBoundaryState } from '@/src/lib/subtensor-client-owner';
-import { TAO_APP_VALIDATOR } from '@/src/lib/swap/validators';
 
 export { servesBackend };
 
@@ -21,15 +20,13 @@ export function activeNetworkDataSource(): 'backend' | 'chain' | null {
 }
 
 /**
- * The validator a stake lands on unless the user names another: TAO.app, a validator of
- * Finney's chain — so wherever that chain is, through our endpoints or a node of one's
- * own, whether or not the TAO.app backend serves it. On any other chain there is no
- * recommendation and the user names the validator from the list.
+ * No validator is recommended. The trader names one; the last explicit choice may
+ * be restored from local preferences, never a hardcoded hotkey.
  */
 export function recommendedValidatorFor(
-    profile: Pick<TaoNetworkProfile, 'expectedGenesisHash'>
+    _profile: Pick<TaoNetworkProfile, 'expectedGenesisHash'>
 ): string | null {
-    return isFinneyGenesis(profile.expectedGenesisHash) ? TAO_APP_VALIDATOR : null;
+    return null;
 }
 
 export type DevAccountsVerdict = 'shown' | 'hidden' | 'pending';

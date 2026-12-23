@@ -11,7 +11,7 @@ import { parsePairingText } from '@/src/lib/walletconnect/dapp-protocol';
 import { pairWithSite } from '@/src/lib/walletconnect/dapp-wallet-service';
 
 /** What the scanner says of a code that is not a site's. */
-export const PAIRING_QR_REJECTED = 'This QR code is not a TAOApp or WalletConnect code';
+export const PAIRING_QR_REJECTED = 'This QR code is not a Tao Outsider or WalletConnect code';
 
 /**
  * `onPaired` runs once the site has been reached; a failure is said in a toast and leaves the

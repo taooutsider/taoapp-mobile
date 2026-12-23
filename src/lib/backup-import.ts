@@ -242,14 +242,16 @@ export function describeImportOutcome(outcomes: readonly ImportOutcome[]): {
     };
 }
 
-const NEEDS_NEWER_APP = 'This backup needs a newer TAOApp. Update the app and scan again.';
+const NEEDS_NEWER_APP = 'This backup needs a newer Tao Outsider. Update the app and scan again.';
 /** A version or cipher this build does not know: a newer extension's backup, not a broken one. */
 const NEWER_BACKUP = /^Unsupported (backup version|backup encryption|vault version)/;
 
 /** What to say when a complete, intact series is still not a backup this app can open. */
 export function transferReadError(cause: unknown): string {
     const message = cause instanceof WalletBackupError ? cause.message : '';
-    return NEWER_BACKUP.test(message) ? NEEDS_NEWER_APP : "These QR codes aren't from TAOApp.";
+    return NEWER_BACKUP.test(message)
+        ? NEEDS_NEWER_APP
+        : "These QR codes aren't from Tao Outsider.";
 }
 
 /**
@@ -260,8 +262,8 @@ export function transferUnlockError(cause: unknown, accountTransfer = false): st
     if (!(cause instanceof WalletBackupError)) return null;
     if (cause.isPasswordError && cause.message === 'Wrong backup password.') {
         return accountTransfer
-            ? 'Wrong code. Check it in the TAOApp extension and try again.'
-            : 'Wrong password. Enter the one you used in the TAOApp extension.';
+            ? 'Wrong code. Check it in the Tao Outsider extension and try again.'
+            : 'Wrong password. Enter the one you used in the Tao Outsider extension.';
     }
     return NEWER_BACKUP.test(cause.message) ? NEEDS_NEWER_APP : null;
 }

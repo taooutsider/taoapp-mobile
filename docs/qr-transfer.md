@@ -101,9 +101,9 @@ are pinned by SHA-256:
 
 ## Where it lives
 
-- **Extension, one account:** Manage accounts → an account's menu → Transfer to TAOApp Mobile —
+- **Extension, one account:** Manage accounts → an account's menu → Transfer to Tao Outsider Mobile —
   a sheet like Export seed: password or passkey, then the codes and the confirmation code.
-- **Extension, the whole wallet:** Settings → Backup & Restore → Transfer to TAOApp Mobile — its own
+- **Extension, the whole wallet:** Settings → Backup & Restore → Transfer to Tao Outsider Mobile — its own
   screen, beside the backup file. The same `export_backup` runs (wallet or custom password; no hint,
   as the phone asks right away); the envelope is shown instead of downloaded and is held only by
   that screen. The screen says which password the phone will ask for. `BackupQrDisplay` draws the

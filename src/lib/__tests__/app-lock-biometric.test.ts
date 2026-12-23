@@ -7,7 +7,7 @@ import {
 } from '../app-lock-biometric';
 import type { AppLockPreferenceStorage } from '../app-lock-preference';
 
-const PROMPT = { message: 'Unlock TAOApp' };
+const PROMPT = { message: 'Unlock Tao Outsider' };
 
 function createHarness() {
     const protectedMap = new Map<string, string>();

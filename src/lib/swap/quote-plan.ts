@@ -80,7 +80,7 @@ export function planLegPrices(
 /**
  * Whether every pool price this plan is measured against was read from the chain and is
  * still fresh. The limit price is built on those prices — the extension's correction
- * divides the simulated price by spot — so a spot from TAO.app or from an earlier read
+ * divides the simulated price by spot — so a spot from Tao Outsider or from an earlier read
  * does not merely shade the estimate: it moves the guard itself, and can let the trade
  * fill further from the pool's price than the slippage the user chose. The TAO side has
  * no pool, and Root's price is 1 by definition; both are always live.

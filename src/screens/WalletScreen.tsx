@@ -1463,7 +1463,7 @@ export function WalletScreen() {
                                                     ? 'Showing recent trades.'
                                                     : 'Showing recent transfers.'
                                             }
-                                            url={`https://tao.app/portfolio/${address}?active_tab=${activeTab}`}
+                                            url={`https://taooutsider.com/portfolio/${address}?active_tab=${activeTab}`}
                                         />
                                     )}
                                 </View>

@@ -339,13 +339,13 @@ const darkBase = {
         // products. The control step keeps #313233: the extension's brighter badge
         // gray drops the semantic status inks under 4.5:1, and those are the shared
         // canon. Chrome is the page itself - the hairline alone draws the bar's seam.
-        primary: '#1c1c1c',
-        secondary: '#2a2a2a',
-        tertiary: '#313233',
-        chrome: '#1c1c1c',
-        elevated: '#2a2a2a',
-        chosen: '#232323', // halfway page→elevated; the pills' #313233 still reads on it
-        sheetCard: '#313233', // one step above the sheet, which already sits at card colour
+        primary: '#050507',
+        secondary: '#1E1E23',
+        tertiary: '#2A2A31',
+        chrome: '#050507',
+        elevated: '#16161C',
+        chosen: '#121216',
+        sheetCard: '#1E1E23',
         scrim: 'rgba(0, 0, 0, 0.5)',
         sheetScrim: 'rgba(0, 0, 0, 0.5)',
     },
@@ -356,10 +356,10 @@ const darkBase = {
      * and subtle share the value, since it clears every bar both roles carry.
      */
     accent: {
-        primary: '#aabef7', // the ecosystem key fill — 9.3:1 on the page, ≥6:1 on every surface
-        secondary: '#8884d8', // soft lavender — matches frontend chart color
-        subtle: '#aabef7', // 4.87:1 read on a tint of the accent over the brightest surface
-        on: '#1a1a1a', // 9.5:1 on the accent fill
+        primary: '#E8E8EE',
+        secondary: '#C0C0C8',
+        subtle: '#E8E8EE',
+        on: '#050507',
     },
 
     // The ink ramp comes with the surface ladder: tertiary is read against the
@@ -367,13 +367,13 @@ const darkBase = {
     ledger: ledgerColors,
 
     text: {
-        primary: '#ffffff',
-        secondary: '#b0b8c4',
-        tertiary: '#939daa',
+        primary: '#F4F4F7',
+        secondary: '#C0C0C8',
+        tertiary: '#8F8F99',
     },
 
     brand: {
-        lettermark: '#ffffff',
+        lettermark: '#F4F4F7',
     },
 
     status: {
@@ -407,9 +407,9 @@ const darkBase = {
     // Neutral, like every dark surface: a tinted hairline on these grays reads as a
     // stray color, not a line.
     border: {
-        light: '#404142',
-        medium: '#555657',
-        chrome: '#3d3d3e',
+        light: '#3A3A42',
+        medium: '#5A5A64',
+        chrome: '#2E2E36',
     },
 } satisfies PaletteBase;
 
@@ -641,10 +641,11 @@ export function useTheme(): ThemeContextType {
  */
 const faces = {
     ui: {
-        light: 'Onest_300Light',
-        regular: 'Onest_400Regular',
-        medium: 'Onest_500Medium',
-        semiBold: 'Onest_600SemiBold',
+        // System face (SF Pro on iOS). Weight is applied beside the role, not by a font file.
+        light: undefined as unknown as string,
+        regular: undefined as unknown as string,
+        medium: undefined as unknown as string,
+        semiBold: undefined as unknown as string,
     },
     mono: {
         regular: 'JetBrainsMono_400Regular',
@@ -652,8 +653,16 @@ const faces = {
     },
 } as const;
 
+export const fontWeight = {
+    display: '300' as const,
+    body: '400' as const,
+    medium: '500' as const,
+    semiBold: '600' as const,
+    amount: '500' as const,
+};
+
 /** Every font file the app loads, so `App.tsx` cannot drift from what the theme names. */
-export const fontFaces = faces;
+export const fontFaces = { mono: faces.mono };
 
 export const typography = {
     fontFamily: {
@@ -1090,34 +1099,39 @@ export const shadows = {
 };
 
 // Helper function to create consistent text styles
-// Font weight is encoded in the fontFamily name — do NOT add fontWeight overrides.
+// The UI face is the system font; weight is set here with the role.
 export const textStyles = memoStyles((colors: ColorPalette) => ({
     h1: {
         fontFamily: typography.fontFamily.display,
+        fontWeight: fontWeight.display,
         fontSize: typography.fontSize.xxxl,
         color: colors.text.primary,
         lineHeight: typography.fontSize.xxxl * typography.lineHeight.tight,
     },
     h2: {
         fontFamily: typography.fontFamily.display,
+        fontWeight: fontWeight.display,
         fontSize: typography.fontSize.xxl,
         color: colors.text.primary,
         lineHeight: typography.fontSize.xxl * typography.lineHeight.tight,
     },
     h3: {
         fontFamily: typography.fontFamily.display,
+        fontWeight: fontWeight.display,
         fontSize: typography.fontSize.xl,
         color: colors.text.primary,
         lineHeight: typography.fontSize.xl * typography.lineHeight.tight,
     },
     body: {
         fontFamily: typography.fontFamily.body,
+        fontWeight: fontWeight.body,
         fontSize: typography.fontSize.base,
         color: colors.text.primary,
         lineHeight: typography.fontSize.base * typography.lineHeight.normal,
     },
     bodyLarge: {
         fontFamily: typography.fontFamily.body,
+        fontWeight: fontWeight.body,
         fontSize: typography.fontSize.md,
         color: colors.text.primary,
         lineHeight: typography.fontSize.md * typography.lineHeight.normal,
@@ -1129,17 +1143,20 @@ export const textStyles = memoStyles((colors: ColorPalette) => ({
      */
     rowTitle: {
         fontFamily: typography.fontFamily.medium,
+        fontWeight: fontWeight.medium,
         fontSize: typography.fontSize.base,
         color: colors.text.primary,
     },
     caption: {
         fontFamily: typography.fontFamily.medium,
+        fontWeight: fontWeight.medium,
         fontSize: typography.fontSize.sm,
         color: colors.text.secondary,
         lineHeight: typography.fontSize.sm * typography.lineHeight.normal,
     },
     label: {
         fontFamily: typography.fontFamily.medium,
+        fontWeight: fontWeight.medium,
         fontSize: typography.fontSize.xs,
         color: colors.text.tertiary,
         lineHeight: typography.fontSize.xs * typography.lineHeight.normal,
@@ -1151,6 +1168,7 @@ export const textStyles = memoStyles((colors: ColorPalette) => ({
      */
     overline: {
         fontFamily: typography.fontFamily.semiBold,
+        fontWeight: fontWeight.semiBold,
         fontSize: typography.fontSize.sm,
         color: colors.text.primary,
         textTransform: 'uppercase' as const,
@@ -1182,6 +1200,7 @@ export const commandDress = memoStyles((colors: ColorPalette) => ({
     label: {
         ...textStyles(colors).label,
         fontFamily: typography.fontFamily.semiBold,
+        fontWeight: fontWeight.semiBold,
         color: colors.text.primary,
     },
 }));
@@ -1195,6 +1214,7 @@ export const commandDress = memoStyles((colors: ColorPalette) => ({
 export function figureStyle(fontSize: number) {
     return {
         fontFamily: typography.fontFamily.semiBold,
+        fontWeight: fontWeight.semiBold,
         fontSize,
         fontVariant: ['tabular-nums'] as ['tabular-nums'],
         writingDirection: 'ltr' as const,
@@ -1208,6 +1228,7 @@ export function figureStyle(fontSize: number) {
  */
 export const amountFigures = {
     fontFamily: typography.fontFamily.amount,
+    fontWeight: fontWeight.amount,
     fontVariant: ['tabular-nums'] as ['tabular-nums'],
 };
 

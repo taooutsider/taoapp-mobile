@@ -145,7 +145,7 @@ function showActionError(result: AppLockActionResult) {
         case 'storage-error':
             Alert.alert(
                 'Setting not saved',
-                'TAOApp could not save the change. Your previous App Lock policy is still active.'
+                'Tao Outsider could not save the change. Your previous App Lock policy is still active.'
             );
             return;
         default:

@@ -101,7 +101,7 @@ export function LockedStakeScreen() {
         ];
     }, [snapshot]);
     const names = useValidatorIdentities(hotkeys).byHotkey;
-    // Named as the swap names validators: identity, else the short hotkey (TAO.app by its label).
+    // Named as the swap names validators: identity, else the short hotkey (Tao Outsider by its label).
     const nameFor = useCallback(
         (hotkey: string) => validatorNameOr(hotkey, names.get(hotkey)?.name),
         [names]

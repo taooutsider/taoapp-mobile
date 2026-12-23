@@ -8,7 +8,7 @@ const finney = {
     generation: 1,
     verifiedGenesisHash: 'genesis-finney',
     expectedGenesisHash: 'genesis-finney',
-    apiBaseUrl: 'https://api.tao.app',
+    apiBaseUrl: 'http://localhost:8000',
     customSessionId: null,
     persistence: 'persistent',
 };

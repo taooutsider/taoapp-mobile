@@ -210,7 +210,7 @@ export function MultisigImportScreen() {
                     />
                     <View style={s.hintRow}>
                         <Text style={[s.hint, s.flex]}>
-                            Scan the QR codes in the TAOApp extension.
+                            Scan the QR codes in the Tao Outsider extension.
                         </Text>
                         <HelpHint topic="multisig-scan" />
                     </View>

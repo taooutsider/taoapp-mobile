@@ -57,7 +57,7 @@ export const WELCOME_SLIDES: readonly WelcomeSlide[] = [
 ];
 
 /** The name beside the lettermark above every slide's title. */
-export const WELCOME_BRAND = 'TAOApp';
+export const WELCOME_BRAND = 'Tao Outsider';
 
 /** The words drawn inside the slides' illustrations. */
 export const WELCOME_ILLUSTRATION_COPY = {
@@ -85,7 +85,7 @@ export const WELCOME_ILLUSTRATION_COPY = {
  * so a translation can place them wherever its sentence needs them.
  */
 export const WELCOME_LEGAL_COPY = {
-    sentence: 'By using TAOApp, you agree to our {terms} and {privacy}.',
+    sentence: 'By using Tao Outsider, you agree to our {terms} and {privacy}.',
     // Non-breaking spaces: a link's name never splits across lines.
     terms: 'Terms\u00A0of\u00A0Service',
     privacy: 'Privacy\u00A0Policy',
@@ -129,7 +129,7 @@ export interface WelcomeSlideContext {
 
 /**
  * The slides this phone gets. Welcome is what a first launch opens on, and a first launch
- * is on Finney: the slides tell what TAO.app does, whatever network a developer has since
+ * is on Finney: the slides tell what Tao Outsider does, whatever network a developer has since
  * pointed this install at. Only the watch waits for a watch app on this platform.
  */
 export function visibleWelcomeSlides(context: WelcomeSlideContext): WelcomeSlide[] {

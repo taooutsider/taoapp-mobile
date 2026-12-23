@@ -1,5 +1,5 @@
 /**
- * Choosing who sends an encrypted swap: the TAOApp relay, or an account of the user's own.
+ * Choosing who sends an encrypted swap: the Tao Outsider relay, or an account of the user's own.
  *
  * One list, two hosts. Settings shows it in its own sheet; the swap's Advanced gear shows it
  * as an inner view of the open form, because the app shows one sheet at a time.
@@ -56,7 +56,7 @@ export function RelayAccountSheetTitle({
     );
 }
 
-/** The TAOApp relay's mark, sized to sit where an account wears its identicon. */
+/** The Tao Outsider relay's mark, sized to sit where an account wears its identicon. */
 export function TaoAppRelayAvatar() {
     return <AccountListMark image={require('../../assets/icon.png')} />;
 }
@@ -128,9 +128,9 @@ export function RelayAccountList({ onChosen }: { onChosen: () => void }) {
                 the user's own accounts, which pay from what they hold. One flat list made
                 the service read as just another account. */}
             <View style={s.section}>
-                <GroupTitle title="TAOApp service" />
+                <GroupTitle title="Tao Outsider service" />
                 <AccountListRow
-                    label="TAOApp relay"
+                    label="Tao Outsider relay"
                     // The brand mark where the accounts wear identicons: this row is ours, not an
                     // address. The caption states the deal — encrypted delivery at the price the
                     // relay itself reports (cached daily).

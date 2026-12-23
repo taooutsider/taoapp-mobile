@@ -153,7 +153,7 @@ export function takesTypedRelay(profile: {
 
 /**
  * The dev relay section: shown while a dev network is chosen or still in use. A node on
- * Finney's chain counts as Finney — proven, it uses TAO.app's relay; unproven, a typed relay
+ * Finney's chain counts as Finney — proven, it uses Tao Outsider's relay; unproven, a typed relay
  * never applies to Finney's genesis — so there is no relay to set for it.
  */
 export function showsCustomRelaySection(choice: TaoNetworkId, active: TaoNetworkProfile): boolean {

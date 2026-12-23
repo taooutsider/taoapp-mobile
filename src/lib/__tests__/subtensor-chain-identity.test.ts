@@ -70,15 +70,10 @@ describe('Subtensor verified chain identity', () => {
 
     it('keeps the exact live and historical endpoint order inside the selected profile', () => {
         expect(getTaoNetworkEndpointUrls(finney, 'live')).toEqual([
-            'wss://lite.sub.latent.to:443',
             'wss://entrypoint-finney.opentensor.ai:443',
-            'wss://archive-paritydb.sub.latent.to',
-            'wss://archive.sub.latent.to:443',
             'wss://archive.chain.opentensor.ai:443',
         ]);
         expect(getTaoNetworkEndpointUrls(finney, 'historical')).toEqual([
-            'wss://archive-paritydb.sub.latent.to',
-            'wss://archive.sub.latent.to:443',
             'wss://archive.chain.opentensor.ai:443',
         ]);
     });

@@ -39,7 +39,7 @@ export function StartOptionsScreen() {
             setIsEntering(false);
             Alert.alert(
                 'Welcome progress not saved',
-                'TAOApp could not save this choice. Try again before continuing.'
+                'Tao Outsider could not save this choice. Try again before continuing.'
             );
             return;
         }

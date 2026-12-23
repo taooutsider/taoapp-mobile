@@ -785,13 +785,13 @@ export function siteRouteWaitsSentence(route: Pick<ResolvedRoute, 'hops' | 'stag
     const wait = routeAnnounceWait(route);
     if (route.stages[0]?.kind === 'open-multisig') {
         return wait
-            ? `This route waits for approvals, then ${wait}: TAOApp can start it.`
-            : 'This route waits for approvals: TAOApp can start it.';
+            ? `This route waits for approvals, then ${wait}: Tao Outsider can start it.`
+            : 'This route waits for approvals: Tao Outsider can start it.';
     }
     if (route.stages[0]?.kind !== 'announce') {
-        return 'This route waits for approvals: TAOApp can start it.';
+        return 'This route waits for approvals: Tao Outsider can start it.';
     }
-    return `This route waits ${wait}: TAOApp can start it.`;
+    return `This route waits ${wait}: Tao Outsider can start it.`;
 }
 
 /**

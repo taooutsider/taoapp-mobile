@@ -30,15 +30,15 @@ export function NetworkSwitchOverlay() {
             accessibilityRole="alert"
             accessibilityLabel={
                 failed
-                    ? `Could not finish switching TAOApp to ${networkName}`
-                    : `Switching TAOApp to ${networkName}`
+                    ? `Could not finish switching Tao Outsider to ${networkName}`
+                    : `Switching Tao Outsider to ${networkName}`
             }
         >
             {!failed && <OrbitSpinner />}
             <Text style={styles(colors, layout).title} accessibilityLiveRegion="polite">
                 {failed
                     ? `Could not finish switching to ${networkName}`
-                    : `Switching TAOApp to ${networkName}…`}
+                    : `Switching Tao Outsider to ${networkName}…`}
             </Text>
             <Text style={styles(colors, layout).description}>
                 {failed

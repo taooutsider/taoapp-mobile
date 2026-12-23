@@ -17,7 +17,7 @@ import {
     validatorRowLabel,
     STALE_BEHIND_NEWEST_MS,
 } from '../validator-lists';
-import { TAO_APP_VALIDATOR } from '../swap/validators';
+const TAO_APP_VALIDATOR = '5CoZxgtfhcJKX2HmkwnsN18KbaT9aih9eF3b6qVPTgAUbifj';
 import { NO_FIGURE } from '../format-utils';
 import type { MetagraphItem, ValidatorApyObservation, ValidatorIdentity } from '@/src/types/api';
 
@@ -202,18 +202,20 @@ describe('buildSubnetValidatorChoices', () => {
         expect(choices.map(choice => choice.hotkey)).not.toContain('5stopped');
     });
 
-    it('pins TAO.app first even on a subnet that pays it nothing', () => {
+    it('does not pin a missing validator onto a subnet that pays it nothing', () => {
         const choices = buildSubnetValidatorChoices([apyRow('5a', newest)], [], TAO_APP_VALIDATOR);
-        expect(choices[0]).toMatchObject({ hotkey: TAO_APP_VALIDATOR, totalStake: null });
+        expect(choices.map(choice => choice.hotkey)).toEqual(['5a']);
     });
 
-    it('keeps the row TAO.app has of its own when the subnet pays it', () => {
+    it('keeps a listed validator with its own stake', () => {
         const choices = buildSubnetValidatorChoices(
             [apyRow(TAO_APP_VALIDATOR, newest, { nominated_stake: 42 }), apyRow('5a', newest)],
             [],
             TAO_APP_VALIDATOR
         );
-        expect(choices[0]).toMatchObject({ hotkey: TAO_APP_VALIDATOR, totalStake: 42 });
+        expect(choices.find(choice => choice.hotkey === TAO_APP_VALIDATOR)).toMatchObject({
+            totalStake: 42,
+        });
         expect(choices.filter(choice => choice.hotkey === TAO_APP_VALIDATOR)).toHaveLength(1);
     });
 });
@@ -221,7 +223,7 @@ describe('buildSubnetValidatorChoices', () => {
 describe('buildSubnetValidators', () => {
     const newest = '2026-09-27T09:00:00';
 
-    it('lists everyone the subnet pays, largest stake first, and never pins TAO.app', () => {
+    it('lists everyone the subnet pays, largest stake first, and never pins Tao Outsider', () => {
         const validators = buildSubnetValidators(
             [
                 apyRow('5small', newest, { nominated_stake: 10 }),
@@ -307,8 +309,8 @@ describe('validatorApyText', () => {
 });
 
 describe('validatorRowLabel', () => {
-    it('calls TAO.app by the name the app shows everywhere', () => {
-        expect(validatorRowLabel(TAO_APP_VALIDATOR, '')).toEqual({ label: 'TAOApp', named: true });
+    it('does not give an unnamed validator a product label', () => {
+        expect(validatorRowLabel(TAO_APP_VALIDATOR, '').named).toBe(false);
     });
 
     it('leads with the address when the validator has no name, and says so', () => {
@@ -351,9 +353,11 @@ describe('rootValidatorChoices', () => {
             [],
             []
         );
-        expect(
-            rootValidatorChoices(validators, TAO_APP_VALIDATOR).map(choice => choice.hotkey)
-        ).toEqual([TAO_APP_VALIDATOR, '5big', '5small']);
+        expect(rootValidatorChoices(validators, null).map(choice => choice.hotkey)).toEqual([
+            '5big',
+            '5small',
+            TAO_APP_VALIDATOR,
+        ]);
     });
 });
 
@@ -494,7 +498,7 @@ describe('findValidatorByName', () => {
         identity('5dup1', 'Twin'),
         identity('5dup2', 'twin'),
         identity('5empty', ''),
-        identity('5fake', 'TAOApp'),
+        identity('5fake', 'Tao Outsider'),
     ];
 
     it('finds a validator by the name the directory gives it, in any case', () => {
@@ -508,14 +512,11 @@ describe('findValidatorByName', () => {
         });
     });
 
-    it('finds TAOApp by our own label, never an entry that only calls itself that', () => {
-        expect(findValidatorByName(directory, 'taoapp', noRoot)).toEqual({
-            hotkey: TAO_APP_VALIDATOR,
-            name: 'TAOApp',
-        });
-        expect(findValidatorByName([identity('5fake', 'TAOApp')], 'TAOApp', noRoot)?.hotkey).toBe(
-            TAO_APP_VALIDATOR
-        );
+    it('finds a validator only by the name the directory gives it', () => {
+        expect(findValidatorByName(directory, 'taoapp', noRoot)).toBeNull();
+        expect(
+            findValidatorByName([identity('5fake', 'Tao Outsider')], 'Tao Outsider', noRoot)?.hotkey
+        ).toBe('5fake');
     });
 
     it('takes the hotkey registered on Root when a validator runs several under one name', () => {
@@ -543,7 +544,7 @@ describe('findValidatorByName', () => {
         expect(findValidatorByName(twins, 'rio', noRoot)).toBeNull();
         expect(findValidatorByName(twins, 'río', new Set(['5b']))?.hotkey).toBe('5b');
         // Our own label folds by the same rule, and an impostor still never takes it.
-        expect(findValidatorByName(directory, 'tãoapp', noRoot)?.hotkey).toBe(TAO_APP_VALIDATOR);
+        expect(findValidatorByName(directory, 'tãoapp', noRoot)).toBeNull();
     });
 
     it('finds nobody for a name two validators share, an empty name, or no match', () => {
@@ -566,10 +567,7 @@ describe('knownValidator', () => {
         });
         expect(knownValidator(directory, new Set(), '5blank')).toEqual({ hotkey: '5blank' });
         expect(knownValidator([], new Set(['5root']), '5root')).toEqual({ hotkey: '5root' });
-        expect(knownValidator([], new Set(), TAO_APP_VALIDATOR)).toEqual({
-            hotkey: TAO_APP_VALIDATOR,
-            name: 'TAOApp',
-        });
+        expect(knownValidator([], new Set(), TAO_APP_VALIDATOR)).toBeNull();
     });
 
     it('does not take any other address for a validator', () => {

@@ -47,7 +47,7 @@ export interface HelpContent extends HelpTopic {
  * own (on top of the amount, charged whatever the outcome, who pays through a route).
  */
 const NETWORK_FEE =
-    'What the chain charges to include the transaction in a block. It goes to the network, not to TAOApp.';
+    'What the chain charges to include the transaction in a block. It goes to the network, not to Tao Outsider.';
 
 /** Who pays a fee signed through a route: the key here, or the account that agreed to pay it. */
 const ROUTE_FEE_PAYER =
@@ -83,7 +83,7 @@ export const helpTopics = {
         body: [
             'It holds the accounts you tick, with their names and what they need on Finney and Testnet.',
             'Developer accounts and custom networks are not included.',
-            'Restoring this file in the TAOApp extension replaces the accounts there.',
+            'Restoring this file in the Tao Outsider extension replaces the accounts there.',
         ],
     },
     'kept-record': {
@@ -106,9 +106,9 @@ export const helpTopics = {
     },
     'transfer-from-extension': {
         tone: 'help',
-        title: 'Transfer from TAOApp extension',
+        title: 'Transfer from Tao Outsider extension',
         body: [
-            'In the TAOApp extension, choose Transfer to TAOApp Mobile:',
+            'In the Tao Outsider extension, choose Transfer to Tao Outsider Mobile:',
             {
                 list: [
                     'One account — in that account’s menu under Manage accounts. Then enter the confirmation code it shows.',
@@ -144,7 +144,7 @@ export const helpTopics = {
                     'Show seed phrase and Show secret key',
                 ],
             },
-            'Your PIN, wherever you type it, and the code from the TAOApp extension when you transfer accounts are always protected, whatever this switch says.',
+            'Your PIN, wherever you type it, and the code from the Tao Outsider extension when you transfer accounts are always protected, whatever this switch says.',
             'Turn it off only if you consciously want to capture your phrase. A screenshot, a photo or a note on your phone is the easiest thing in the world to steal.',
             'Turning it off first asks your device to confirm it is you. On a device without a passcode, you confirm it in a dialog instead.',
         ],
@@ -153,7 +153,7 @@ export const helpTopics = {
         tone: 'help',
         title: 'Clipboard auto-clear',
         body: [
-            'When you copy a seed phrase, iPhone can erase that copy by itself after the time you pick here — even if TAOApp is closed by then. The copy also stays on this device only, instead of syncing to your other Apple devices.',
+            'When you copy a seed phrase, iPhone can erase that copy by itself after the time you pick here — even if Tao Outsider is closed by then. The copy also stays on this device only, instead of syncing to your other Apple devices.',
             'Off means the copy stays until something replaces it. Whatever you pick, the safest place for the words is still paper.',
         ],
     },
@@ -169,7 +169,7 @@ export const helpTopics = {
         tone: 'warning',
         title: 'Deleting wallet data',
         body: [
-            'This permanently removes the account list, in-app recovery phrases and secret keys, WalletConnect sessions, settings and cached values stored by TAOApp on this device. Back up every recovery phrase or secret key before continuing.',
+            'This permanently removes the account list, in-app recovery phrases and secret keys, WalletConnect sessions, settings and cached values stored by Tao Outsider on this device. Back up every recovery phrase or secret key before continuing.',
             'Accounts, funds and submitted transactions remain on the blockchain. In-app accounts require their recovery phrase or secret key to restore; Ledger and view-only accounts can be connected or added again.',
         ],
     },
@@ -191,7 +191,7 @@ export const helpTopics = {
     },
     'apple-watch': {
         tone: 'help',
-        title: 'TAOApp on Apple Watch',
+        title: 'Tao Outsider on Apple Watch',
         body: [
             'With a paired watch, your portfolio appears on the watch face and in the Smart Stack: the total of every account shown in it, and — a swipe away — each of those accounts with its name, icon and balances. Accounts hidden from the portfolio stay off the watch.',
             'The watch shows whatever was last synced, and it keeps showing it while the phone app is locked — App Lock guards the phone, not the watch. Leave this off if the watch is not private to you.',
@@ -201,7 +201,7 @@ export const helpTopics = {
         tone: 'help',
         title: 'App Lock',
         body: [
-            'App Lock locks the app behind a PIN of 4 to 8 digits that only TAOApp knows — it is not your phone’s passcode. TAOApp asks for it when it opens and whenever you come back from another app; until then it shows nothing.',
+            'App Lock locks the app behind a PIN of 4 to 8 digits that only Tao Outsider knows — it is not your phone’s passcode. Tao Outsider asks for it when it opens and whenever you come back from another app; until then it shows nothing.',
             'Your phone’s biometrics — Face ID, Touch ID or a fingerprint — can answer for the PIN if you turn that on. The PIN always works, and it is the only way to turn App Lock off or change its settings.',
             'It guards this app only. A paired Apple Watch keeps showing what was last synced to it.',
         ],
@@ -252,7 +252,7 @@ export const helpTopics = {
                     'Trade: buy SN 14, sell SN 14',
                     'Swap a pair: swap TAO to SN 14, swap SN 14 for SN 64, swap SN 64 into root',
                     'Currency: set currency to EUR, change currency to euro, switch currency to EUR, switch to EUR',
-                    'A validator, by name or hotkey: find validator TAOApp, open validator TAOApp, show validator TAOApp',
+                    'A validator, by name or hotkey: find validator Tao Outsider, open validator Tao Outsider, show validator Tao Outsider',
                 ],
             },
             'A command never carries an amount; you type it on the screen it opens. A question mark makes it a question.',
@@ -263,7 +263,7 @@ export const helpTopics = {
         title: 'Transaction results',
         body: [
             'A swap can take a while to settle. With this on, the phone tells you how it ended even if you have already left the app, and a paired watch shows it while the phone is locked.',
-            'iOS asks for permission once. If it was refused, the switch cannot ask again — turn notifications on for TAOApp in the system settings instead.',
+            'iOS asks for permission once. If it was refused, the switch cannot ask again — turn notifications on for Tao Outsider in the system settings instead.',
         ],
     },
     'portfolio-known': {
@@ -278,7 +278,7 @@ export const helpTopics = {
         tone: 'help',
         title: 'Fiat currency',
         body: [
-            'TAOApp shows prices and balances in this currency. Your TAO and subnet tokens stay unchanged.',
+            'Tao Outsider shows prices and balances in this currency. Your TAO and subnet tokens stay unchanged.',
             'Exchange Rate API provides daily rates. Charts use the latest rate for past values too. When a rate is missing or outdated, some amounts appear in tokens or as a dash.',
         ],
     },
@@ -286,7 +286,7 @@ export const helpTopics = {
         tone: 'warning',
         title: 'Price not live',
         body: [
-            "The pool's current price could not be read from the network, so the figures here come from the last price known — the network's own from earlier, or TAO.app's.",
+            "The pool's current price could not be read from the network, so the figures here come from the last price known — the network's own from earlier, or Tao Outsider's.",
             'Swaps through a pool wait for a live price because it determines their protective limit price. Moving stake between validators on the same subnet does not require a pool price.',
         ],
     },
@@ -362,7 +362,7 @@ export const helpTopics = {
         title: 'MEV Shield',
         body: [
             'Pending swaps are public before they land, so others can trade ahead of yours. MEV Shield sends the swap encrypted — there is nothing to read until it is already in a block.',
-            'The TAOApp relay submits it for a small flat fee. Direct means you submit it yourself: two network fees, usually cheaper — but an external wallet must approve both signatures within about half a minute, or the swap is simply not sent and can be retried.',
+            'The Tao Outsider relay submits it for a small flat fee. Direct means you submit it yourself: two network fees, usually cheaper — but an external wallet must approve both signatures within about half a minute, or the swap is simply not sent and can be retried.',
             'Root has no pool to trade against, so the shield does not apply there.',
             'On Testnet or your own node, the relay is set in More → Developers.',
         ],
@@ -380,7 +380,7 @@ export const helpTopics = {
         title: 'Relay account',
         body: [
             'An encrypted swap is carried by an outer transaction, and someone has to sign that and pay its network fee.',
-            'The TAOApp relay does it for a small flat fee added to your swap. One of your own accounts can do it instead — it must be created or imported in this app and hold a little TAO. Picking the trading account itself means the swap goes direct.',
+            'The Tao Outsider relay does it for a small flat fee added to your swap. One of your own accounts can do it instead — it must be created or imported in this app and hold a little TAO. Picking the trading account itself means the swap goes direct.',
         ],
     },
     'swap-network-fee': {
@@ -425,9 +425,9 @@ export const helpTopics = {
     },
     'swap-relay-charge': {
         tone: 'help',
-        title: 'TAOApp relay fee',
+        title: 'Tao Outsider relay fee',
         body: [
-            'The TAOApp relay signs and submits the encrypted swap for you. This is its flat fee for doing that.',
+            'The Tao Outsider relay signs and submits the encrypted swap for you. This is its flat fee for doing that.',
         ],
     },
     'swap-fee-payer': {
@@ -435,7 +435,7 @@ export const helpTopics = {
         title: 'Which account paid',
         body: [
             'An encrypted swap is two transactions: the swap, and the outer one that carries it. Each pays its own network fee.',
-            "With the TAOApp relay or Direct, both fees leave the trading account. With your own relay account, the outer fee leaves that account instead — so it can pay a fee even when the swap didn't run, while the trading account shows no change.",
+            "With the Tao Outsider relay or Direct, both fees leave the trading account. With your own relay account, the outer fee leaves that account instead — so it can pay a fee even when the swap didn't run, while the trading account shows no change.",
             'The amount being swapped is untouched unless the swap actually ran.',
         ],
     },
@@ -453,7 +453,7 @@ export const helpTopics = {
         tone: 'help',
         title: 'Recommended validator',
         body: [
-            'Stake always sits with a validator. On, it goes to the TAOApp validator — nothing to choose.',
+            'Stake always sits with a validator. On, it goes to the Tao Outsider validator — nothing to choose.',
             'Off, you pick one yourself. The validator affects rewards; it never affects the swap itself or who controls the funds.',
         ],
     },
@@ -506,7 +506,7 @@ export const helpTopics = {
         body: [
             'Edit the on-chain name, links and description of a subnet owned by your active account.',
             'Only the coldkey that owns a subnet can change its identity; the chain itself enforces this when the update is signed.',
-            'The About-page content shown on tao.app travels in a separate payload and is edited on the web; saving here leaves it untouched.',
+            'The About-page content shown on taooutsider.com travels in a separate payload and is edited on the web; saving here leaves it untouched.',
         ],
     },
     'developer-mode': {
@@ -548,7 +548,7 @@ export const helpTopics = {
         tone: 'help',
         title: 'Dev MEV Shield Relay',
         body: [
-            'Where MEV Shield sends swaps on Testnet or your own node. Finney always uses the TAOApp relay.',
+            'Where MEV Shield sends swaps on Testnet or your own node. Finney always uses the Tao Outsider relay.',
             'Leave it empty to send shielded swaps yourself.',
         ],
     },
@@ -642,7 +642,7 @@ export const helpTopics = {
         tone: 'help',
         title: 'Metrics on this network',
         body: [
-            'Prices, charts, Fear & Greed and discussions come from TAO.app, which serves Finney only, so they are not shown on this network.',
+            'Prices, charts, Fear & Greed and discussions come from Tao Outsider, which serves Finney only, so they are not shown on this network.',
             'What the chain answers on its own is here: Root validators with their stake, and the halvings.',
         ],
     },
@@ -650,7 +650,7 @@ export const helpTopics = {
         tone: 'help',
         title: 'Not on this network',
         body: [
-            'Root APY and dividends are worked out by TAO.app from a day of chain history. This network has no TAO.app service, so they are not shown here.',
+            'Root APY and dividends are worked out by Tao Outsider from a day of chain history. This network has no Tao Outsider service, so they are not shown here.',
             'The validator, its stake, take and name are read from the chain itself and are shown as usual.',
         ],
     },
@@ -683,7 +683,7 @@ export const helpTopics = {
         tone: 'help',
         title: 'Who wrote this profile',
         body: [
-            'The subnet’s owner published this profile on chain, with the subnet’s identity, and it is shown as they wrote it. TAO.app does not verify their claims.',
+            'The subnet’s owner published this profile on chain, with the subnet’s identity, and it is shown as they wrote it. Tao Outsider does not verify their claims.',
             'It is information, not advice: do your own research before you buy or stake.',
         ],
     },
@@ -691,7 +691,7 @@ export const helpTopics = {
         tone: 'help',
         title: 'Who wrote this profile',
         body: [
-            'TAO.app keeps this profile from what the subnet has made public. Its owner has not published one on chain yet; when they do, theirs is shown instead.',
+            'Tao Outsider keeps this profile from what the subnet has made public. Its owner has not published one on chain yet; when they do, theirs is shown instead.',
             'It is information, not advice: do your own research before you buy or stake.',
         ],
     },
@@ -759,23 +759,23 @@ export const helpTopics = {
         title: 'Posts on X',
         body: [
             'The newest posts of the X account listed for this subnet, shown as written. Replies are left out.',
-            'TAO.app does not check that the account belongs to the team, and accounts can be fake. Never send funds or connect a wallet because of a post.',
+            'Tao Outsider does not check that the account belongs to the team, and accounts can be fake. Never send funds or connect a wallet because of a post.',
         ],
     },
     'dapp-connected-sites': {
         tone: 'help',
         title: 'Connected sites',
         body: [
-            'A connected site can see the addresses and names of the accounts you chose and ask TAOApp to sign. It cannot sign anything itself: every request opens in TAOApp, shows what it does, and needs your confirmation and your biometrics, PIN or passcode.',
+            'A connected site can see the addresses and names of the accounts you chose and ask Tao Outsider to sign. It cannot sign anything itself: every request opens in Tao Outsider, shows what it does, and needs your confirmation and your biometrics, PIN or passcode.',
         ],
     },
     'dapp-unverified-site': {
         tone: 'warning',
         title: 'Check the site',
         body: [
-            'A site names itself; anyone can copy a name, an icon and even an address. WalletConnect confirms where a request really comes from when it can. When it finds the site somewhere other than it claims, TAOApp shows where it really is; when it cannot check at all, the address shown is only what the site claims. Before you connect or sign, make sure it is the site you opened.',
+            'A site names itself; anyone can copy a name, an icon and even an address. WalletConnect confirms where a request really comes from when it can. When it finds the site somewhere other than it claims, Tao Outsider shows where it really is; when it cannot check at all, the address shown is only what the site claims. Before you connect or sign, make sure it is the site you opened.',
             'A sign-in from a site whose address is not confirmed is not signed: nothing ties it to the address it names, so it could be another site’s sign-in passed off as its own.',
-            'Sites that are not tao.app are made by others. TAOApp shows what they ask for, but cannot tell you whether to trust them.',
+            'Sites that are not taooutsider.com are made by others. Tao Outsider shows what they ask for, but cannot tell you whether to trust them.',
         ],
     },
     'dapp-danger-coldkey-swap': {
@@ -813,7 +813,7 @@ export const helpTopics = {
         tone: 'warning',
         title: 'Approving an unseen call',
         body: [
-            'This approves another call by its hash alone. The call itself is not in the request, so TAOApp cannot show you what it does — once it goes through, it can do anything this account can, including moving everything it holds.',
+            'This approves another call by its hash alone. The call itself is not in the request, so Tao Outsider cannot show you what it does — once it goes through, it can do anything this account can, including moving everything it holds.',
             'Sign it only if you made the call yourself, or checked its hash against the full call somewhere you trust.',
         ],
     },
@@ -821,7 +821,7 @@ export const helpTopics = {
         tone: 'warning',
         title: 'Running a smart contract',
         body: [
-            'This runs code in a contract on Subtensor’s EVM. TAOApp can show which contract is called, but not what the contract will do — it can move whatever the call gives it access to.',
+            'This runs code in a contract on Subtensor’s EVM. Tao Outsider can show which contract is called, but not what the contract will do — it can move whatever the call gives it access to.',
             'Sign it only for a contract and a site you trust.',
         ],
     },
@@ -831,7 +831,7 @@ export const helpTopics = {
         body: [
             'This removes one proxy of an account the call names. Whoever acted for it through that proxy loses the right.',
             'On a pure proxy, a full-control proxy may be the only way to control it: removing the last one leaves nobody who can ever sign for it, and what it holds is lost.',
-            'TAOApp removes proxies from the account’s page, where what remains is checked first. Sign it from a site only if you meant exactly this.',
+            'Tao Outsider removes proxies from the account’s page, where what remains is checked first. Sign it from a site only if you meant exactly this.',
         ],
     },
     'dapp-danger-remove-proxies': {
@@ -869,7 +869,7 @@ export const helpTopics = {
         title: 'Signing through another account',
         body: [
             'An account whose key is not on this phone signs for a site through a proxy or a multisig: the key here signs a transaction that carries the site’s.',
-            'Through a multisig or a proxy with a delay, the site’s transaction cannot be signed and returned while the site waits. TAOApp can start it instead: it opens the operation or announces the call, and tells the site it was started here. Follow it, approve it or run it in Pending. A trade started this way must keep its price limit and fill whole, as it may run later.',
+            'Through a multisig or a proxy with a delay, the site’s transaction cannot be signed and returned while the site waits. Tao Outsider can start it instead: it opens the operation or announces the call, and tells the site it was started here. Follow it, approve it or run it in Pending. A trade started this way must keep its price limit and fill whole, as it may run later.',
             'Such an account cannot sign a message or a sign-in, and MEV Shield cannot protect what it sends.',
         ],
     },
@@ -894,7 +894,7 @@ export const helpTopics = {
         title: 'Import Proxy',
         body: [
             'The real account is the one acted for; the delegate is one of your accounts that can sign — the proxy it made, or one that reaches it through up to four steps of proxies and multisigs.',
-            'Search on chain reads the real account’s proxies and shows each route from that delegate to it, with its proxy types and waits. Nothing is added when there is none. TAOApp reads the route again before every signature, so any of your accounts that reaches the real one can sign for it — chosen in Choose signer.',
+            'Search on chain reads the real account’s proxies and shows each route from that delegate to it, with its proxy types and waits. Nothing is added when there is none. Tao Outsider reads the route again before every signature, so any of your accounts that reaches the real one can sign for it — chosen in Choose signer.',
             'A multisig or a pure proxy already kept on this phone is not added here: it comes back as what it is.',
         ],
     },
@@ -916,7 +916,7 @@ export const helpTopics = {
         tone: 'help',
         title: 'Sign with',
         body: [
-            'Each route is a key on this phone and the proxies or multisigs it goes through. TAOApp starts with the fewest steps and the least access.',
+            'Each route is a key on this phone and the proxies or multisigs it goes through. Tao Outsider starts with the fewest steps and the least access.',
             'A route that cannot be used says why. A route you pick here is for this signature only, unless you make it the default.',
         ],
     },
@@ -924,7 +924,7 @@ export const helpTopics = {
         tone: 'help',
         title: 'Default signer',
         body: [
-            'The route you pick signs for this account on this network from now on. If the route later changes or disappears, TAOApp removes it and asks again.',
+            'The route you pick signs for this account on this network from now on. If the route later changes or disappears, Tao Outsider removes it and asks again.',
         ],
     },
     'default-signer-blocked': {
@@ -975,7 +975,7 @@ export const helpTopics = {
         tone: 'help',
         title: 'Too many steps',
         body: [
-            'TAOApp signs through at most 4 steps between the account and a key. Ways deeper than that are not looked for.',
+            'Tao Outsider signs through at most 4 steps between the account and a key. Ways deeper than that are not looked for.',
         ],
     },
     'site-route-nonce': {
@@ -983,7 +983,7 @@ export const helpTopics = {
         title: 'Routes and the site’s nonce',
         body: [
             'Signed with this account’s own key, the transaction uses exactly what the site built — its nonce, era and tip — so the site’s own series of transactions stays unbroken.',
-            'Signed through a route, TAOApp builds the transaction itself, with the signing key’s own nonce and a fresh era; a route that waits is started here and followed in Pending. A site sending several transactions in a row may expect its own series: choose a route only when that is what you want.',
+            'Signed through a route, Tao Outsider builds the transaction itself, with the signing key’s own nonce and a fresh era; a route that waits is started here and followed in Pending. A site sending several transactions in a row may expect its own series: choose a route only when that is what you want.',
         ],
     },
     'route-second-operation': {
@@ -1006,7 +1006,7 @@ export const helpTopics = {
         tone: 'help',
         title: 'MEV Shield on a route',
         body: [
-            'Through a proxy, the key that signs shields the swap: its own encrypted transaction carries the proxy call. The shield never goes inside the proxy, and the TAOApp relay does not carry it.',
+            'Through a proxy, the key that signs shields the swap: its own encrypted transaction carries the proxy call. The shield never goes inside the proxy, and the Tao Outsider relay does not carry it.',
             'A swap that waits for approvals or a delay is sent plain — it runs later, sent by someone else — and so is one signed by a Ledger. Its price limit, where it has one, still guards it.',
         ],
     },
@@ -1014,7 +1014,7 @@ export const helpTopics = {
         tone: 'help',
         title: 'Proxy type',
         body: [
-            'A proxy type limits what the proxy can do for this account. The chain decides it: TAOApp reads each type’s allowed calls from the network in use.',
+            'A proxy type limits what the proxy can do for this account. The chain decides it: Tao Outsider reads each type’s allowed calls from the network in use.',
             'Pick the narrowest type that covers what the proxy needs. Any lets it do everything this account can.',
             'A type the network has retired allows nothing any more. A proxy of that type is shown as retired and can only be removed.',
         ],
@@ -1172,7 +1172,7 @@ export const helpTopics = {
         title: 'Pending',
         body: [
             'Things your accounts need to act on: multisig approvals, and calls a proxy has announced. A call is a transaction waiting to run.',
-            'TAOApp checks only while Pending or the account list is open.',
+            'Tao Outsider checks only while Pending or the account list is open.',
         ],
     },
     'pending-unexpected': {
@@ -1221,7 +1221,7 @@ export const helpTopics = {
         title: 'Announced against this account',
         body: [
             'A proxy has announced a call for this account. It can run when the wait ends. Reject it before then if you do not want it.',
-            'TAOApp does not check in the background, so open Pending often.',
+            'Tao Outsider does not check in the background, so open Pending often.',
         ],
     },
     'pending-announce-call': {
@@ -1276,7 +1276,7 @@ export const helpTopics = {
         tone: 'help',
         title: 'Multisig setup by QR codes',
         body: [
-            'In the TAOApp extension, open the multisig’s menu and choose Share multisig setup. Make the setup with a passphrase, then choose Share via QR code.',
+            'In the Tao Outsider extension, open the multisig’s menu and choose Share multisig setup. Make the setup with a passphrase, then choose Share via QR code.',
             'Scan the codes here until every part is in, then type the passphrase the co-signer gave you apart from the codes.',
         ],
     },
@@ -1292,14 +1292,14 @@ export const helpTopics = {
         tone: 'help',
         title: 'Keep the creation point',
         body: [
-            'Removing a pure proxy later needs the block and the transaction it was created in. TAOApp keeps them on this phone and in your backup.',
+            'Removing a pure proxy later needs the block and the transaction it was created in. Tao Outsider keeps them on this phone and in your backup.',
         ],
     },
     'pure-stop-following': {
         tone: 'warning',
         title: 'Stop following this pure proxy',
         body: [
-            'TAOApp stops looking for this creation, and this account can create another pure proxy. Nothing changes on the chain.',
+            'Tao Outsider stops looking for this creation, and this account can create another pure proxy. Nothing changes on the chain.',
             'If the creation still goes through, the pure proxy exists and its deposit stays reserved. One with full control can be added with Add existing pure proxy.',
         ],
     },
@@ -1308,8 +1308,8 @@ export const helpTopics = {
         title: 'Add an existing pure proxy',
         body: [
             'A pure proxy made elsewhere can be used from this phone when one of your accounts or multisigs is its full-control proxy.',
-            'It is kept with its creation point: the account that created it, its index, and the block and transaction it was created in. TAOApp derives the address from them, so a wrong field is caught before anything is kept.',
-            'Paste the creation point another wallet exported, or enter the creation block and TAOApp reads the rest from the chain. An explorer’s extrinsic id (block-index) narrows it to one transaction.',
+            'It is kept with its creation point: the account that created it, its index, and the block and transaction it was created in. Tao Outsider derives the address from them, so a wrong field is caught before anything is kept.',
+            'Paste the creation point another wallet exported, or enter the creation block and Tao Outsider reads the rest from the chain. An explorer’s extrinsic id (block-index) narrows it to one transaction.',
         ],
     },
     'pure-hand-over': {
@@ -1341,7 +1341,7 @@ export const helpTopics = {
         tone: 'warning',
         title: 'Remove a pure proxy',
         body: [
-            'Removing a pure proxy ends it for good: nobody can sign for it again. TAOApp offers it only once the account holds nothing.',
+            'Removing a pure proxy ends it for good: nobody can sign for it again. Tao Outsider offers it only once the account holds nothing.',
         ],
     },
     'kill-no-any-route': {

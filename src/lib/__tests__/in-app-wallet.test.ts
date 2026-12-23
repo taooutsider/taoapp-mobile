@@ -253,10 +253,11 @@ describe('persistRandomWallet (preview + import)', () => {
         expect(mockAsyncStorageData[`@taoapp:wallet_${W1}_address`]).toBe(address);
     });
 
-    it('stores mnemonic in storage (AsyncStorage fallback on simulator)', async () => {
+    it('stores mnemonic in SecureStore and never in AsyncStorage', async () => {
         await persistRandomWallet(W1);
-        expect(mockAsyncStorageData[`@taoapp:wallet_${W1}_seed`]).toBeDefined();
-        const words = mockAsyncStorageData[`@taoapp:wallet_${W1}_seed`].split(/\s+/);
+        expect(mockSecureStoreData[`taoapp_wallet_seed_${W1}`]).toBeDefined();
+        expect(mockAsyncStorageData[`@taoapp:wallet_${W1}_seed`]).toBeUndefined();
+        const words = mockSecureStoreData[`taoapp_wallet_seed_${W1}`].split(/\s+/);
         expect(words).toHaveLength(12);
     });
 
@@ -304,7 +305,8 @@ describe('importWallet', () => {
     it('stores imported wallet in keyed storage', async () => {
         const { address } = await importWallet(W1, TEST_MNEMONIC);
         expect(mockAsyncStorageData[`@taoapp:wallet_${W1}_address`]).toBe(address);
-        expect(mockAsyncStorageData[`@taoapp:wallet_${W1}_seed`]).toBeDefined();
+        expect(mockSecureStoreData[`taoapp_wallet_seed_${W1}`]).toBeDefined();
+        expect(mockAsyncStorageData[`@taoapp:wallet_${W1}_seed`]).toBeUndefined();
     });
 
     it('derives the ed25519 address selected for import', async () => {
@@ -399,10 +401,10 @@ describe('getAddress', () => {
 describe('deleteWallet', () => {
     it('removes seed from storage', async () => {
         await persistRandomWallet(W1);
-        expect(mockAsyncStorageData[`@taoapp:wallet_${W1}_seed`]).toBeDefined();
+        expect(mockSecureStoreData[`taoapp_wallet_seed_${W1}`]).toBeDefined();
 
         await deleteWallet(W1);
-        expect(mockAsyncStorageData[`@taoapp:wallet_${W1}_seed`]).toBeUndefined();
+        expect(mockSecureStoreData[`taoapp_wallet_seed_${W1}`]).toBeUndefined();
     });
 
     it('removes address from AsyncStorage', async () => {
@@ -419,22 +421,22 @@ describe('deleteWallet', () => {
 });
 
 describe('tracked secret reset', () => {
-    const seedIndexKey = '@taoapp:wallet_seed_index_v1';
+    const seedIndexKey = 'taoapp_wallet_seed_index_v1';
 
     it('registers a wallet ID in the index before storing its seed', async () => {
-        const AsyncStorage = jest.requireMock<
-            typeof import('@react-native-async-storage/async-storage')
-        >('@react-native-async-storage/async-storage').default;
+        const SecureStore =
+            jest.requireMock<typeof import('expo-secure-store')>('expo-secure-store');
 
         await importWallet(W1, TEST_MNEMONIC);
 
-        expect(JSON.parse(mockAsyncStorageData[seedIndexKey])).toEqual([W1]);
-        expect(mockAsyncStorageData[`@taoapp:wallet_${W1}_seed`]).toBeDefined();
+        expect(JSON.parse(mockSecureStoreData[seedIndexKey])).toEqual([W1]);
+        expect(mockSecureStoreData[`taoapp_wallet_seed_${W1}`]).toBeDefined();
+        expect(mockAsyncStorageData[`@taoapp:wallet_${W1}_seed`]).toBeUndefined();
 
-        const setItem = AsyncStorage.setItem as jest.Mock;
+        const setItem = SecureStore.setItemAsync as jest.Mock;
         const indexWriteAt = setItem.mock.calls.findIndex(([key]) => key === seedIndexKey);
         const seedWriteAt = setItem.mock.calls.findIndex(
-            ([key]) => key === `@taoapp:wallet_${W1}_seed`
+            ([key]) => key === `taoapp_wallet_seed_${W1}`
         );
         expect(indexWriteAt).toBeGreaterThanOrEqual(0);
         expect(seedWriteAt).toBeGreaterThanOrEqual(0);
@@ -442,51 +444,67 @@ describe('tracked secret reset', () => {
     });
 
     it('never stores a seed when the durable index cannot be written', async () => {
-        mockAsyncStorageSetFailureKey = seedIndexKey;
+        const SecureStore =
+            jest.requireMock<typeof import('expo-secure-store')>('expo-secure-store');
+        (SecureStore.setItemAsync as jest.Mock).mockImplementationOnce(async () => {
+            throw new Error('index write failed');
+        });
 
         await expect(importWallet(W1, TEST_MNEMONIC)).rejects.toThrow(
             'Failed to store wallet securely. Please try again.'
         );
 
+        expect(mockSecureStoreData[`taoapp_wallet_seed_${W1}`]).toBeUndefined();
         expect(mockAsyncStorageData[`@taoapp:wallet_${W1}_seed`]).toBeUndefined();
     });
 
     it('removes the indexed ID again when the seed write itself fails', async () => {
-        mockAsyncStorageSetFailureKey = `@taoapp:wallet_${W1}_seed`;
+        const SecureStore =
+            jest.requireMock<typeof import('expo-secure-store')>('expo-secure-store');
+        (SecureStore.setItemAsync as jest.Mock)
+            .mockImplementationOnce(async (key: string, value: string) => {
+                mockSecureStoreData[key] = value;
+            })
+            .mockImplementationOnce(async () => {
+                throw new Error('seed write failed');
+            });
 
         await expect(importWallet(W1, TEST_MNEMONIC)).rejects.toThrow(
             'Failed to store wallet securely. Please try again.'
         );
 
-        expect(mockAsyncStorageData[`@taoapp:wallet_${W1}_seed`]).toBeUndefined();
-        expect(JSON.parse(mockAsyncStorageData[seedIndexKey])).toEqual([]);
+        expect(mockSecureStoreData[`taoapp_wallet_seed_${W1}`]).toBeUndefined();
+        expect(JSON.parse(mockSecureStoreData[seedIndexKey] ?? '[]')).toEqual([]);
     });
 
     it('deletes both indexed orphan secrets and legacy registry secrets', async () => {
-        mockAsyncStorageData[seedIndexKey] = JSON.stringify(['orphan']);
-        mockAsyncStorageData['@taoapp:wallet_orphan_seed'] = TEST_MNEMONIC;
-        mockAsyncStorageData[`@taoapp:wallet_${W1}_seed`] = TEST_MNEMONIC;
+        mockSecureStoreData[seedIndexKey] = JSON.stringify(['orphan']);
+        mockSecureStoreData['taoapp_wallet_seed_orphan'] = TEST_MNEMONIC;
+        mockSecureStoreData[`taoapp_wallet_seed_${W1}`] = TEST_MNEMONIC;
         mockAsyncStorageData['@taoapp:wallet_legacy-orphan_address'] = '5Legacy';
         mockAsyncStorageData['@taoapp:wallet_legacy-orphan_seed'] = TEST_MNEMONIC;
 
         await deleteTrackedWalletSecretsForReset([W1]);
 
-        expect(mockAsyncStorageData['@taoapp:wallet_orphan_seed']).toBeUndefined();
-        expect(mockAsyncStorageData[`@taoapp:wallet_${W1}_seed`]).toBeUndefined();
+        expect(mockSecureStoreData['taoapp_wallet_seed_orphan']).toBeUndefined();
+        expect(mockSecureStoreData[`taoapp_wallet_seed_${W1}`]).toBeUndefined();
         expect(mockAsyncStorageData['@taoapp:wallet_legacy-orphan_seed']).toBeUndefined();
-        expect(mockAsyncStorageData[seedIndexKey]).toBeUndefined();
+        expect(mockSecureStoreData[seedIndexKey]).toBeUndefined();
     });
 
     it('retains the index when any tracked secure deletion fails', async () => {
-        const orphanSeedKey = '@taoapp:wallet_orphan_seed';
-        mockAsyncStorageData[seedIndexKey] = JSON.stringify(['orphan']);
-        mockAsyncStorageRemoveFailureKey = orphanSeedKey;
+        mockSecureStoreData[seedIndexKey] = JSON.stringify(['orphan']);
+        const SecureStore =
+            jest.requireMock<typeof import('expo-secure-store')>('expo-secure-store');
+        (SecureStore.deleteItemAsync as jest.Mock).mockImplementationOnce(async () => {
+            throw new Error('delete failed');
+        });
 
         await expect(deleteTrackedWalletSecretsForReset([])).rejects.toThrow(
             'Could not delete every tracked wallet secret'
         );
 
-        expect(mockAsyncStorageData[seedIndexKey]).toBe(JSON.stringify(['orphan']));
+        expect(mockSecureStoreData[seedIndexKey]).toBe(JSON.stringify(['orphan']));
     });
 });
 
@@ -960,7 +978,7 @@ describe('signWrappedBytes', () => {
     });
 
     it('signs inside the <Bytes> wrap, as sites and SIWS verify', async () => {
-        const message = stringToU8a('tao.app wants you to sign in');
+        const message = stringToU8a('taooutsider.com wants you to sign in');
         const signature = await signWrappedBytes(W1, address, message);
         expect(hexToU8a(signature)).toHaveLength(64);
         expect(sr25519Verify(u8aWrapBytes(message), signature, decodeAddress(address))).toBe(true);

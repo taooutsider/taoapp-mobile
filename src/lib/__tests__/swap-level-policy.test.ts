@@ -12,9 +12,10 @@ import {
     type SwapChoices,
 } from '../swap/level-policy';
 import { FREE_TAO_SIDE, netuidSide } from '../swap/sides';
-import { TAO_APP_VALIDATOR, type RecommendedValidator } from '../swap/validators';
+import { type RecommendedValidator } from '../swap/validators';
 import type { SwapOperation } from '../swap/types';
 import { createInitialSwapState } from '../swap/reducer';
+const TAO_APP_VALIDATOR = '5CoZxgtfhcJKX2HmkwnsN18KbaT9aih9eF3b6qVPTgAUbifj';
 
 const advancedPicks: SwapChoices = {
     useAllPositions: false,
@@ -23,10 +24,10 @@ const advancedPicks: SwapChoices = {
 };
 
 describe('resolveSwapChoices', () => {
-    it('lets Simple decide: every position, TAOApp, no partial fill', () => {
+    it('lets Simple decide: every position, Tao Outsider, no partial fill', () => {
         expect(SIMPLE_SWAP_CHOICES).toEqual({
             useAllPositions: true,
-            useRecommendedValidator: true,
+            useRecommendedValidator: false,
             allowPartial: false,
         });
         expect(resolveSwapChoices('lite', advancedPicks)).toEqual(SIMPLE_SWAP_CHOICES);
@@ -51,7 +52,7 @@ describe('resolveSwapChoices', () => {
                 useRecommendedValidator: state.useRecommendedValidator,
                 allowPartial: state.allowPartial,
             })
-        ).toEqual({ useAllPositions: true, useRecommendedValidator: true, allowPartial: false });
+        ).toEqual({ useAllPositions: true, useRecommendedValidator: false, allowPartial: false });
     });
 });
 
@@ -59,7 +60,7 @@ const OTHER = '5Other';
 const held = (netuid: number, hotkey: string, alphaRao: bigint) => ({ netuid, hotkey, alphaRao });
 
 describe('Simple and a move within one subnet', () => {
-    it('hides the subnet when its stake sits only on TAOApp', () => {
+    it('hides the subnet when its stake sits only on Tao Outsider', () => {
         expect(
             simpleSameSubnetPairOffered([held(5, TAO_APP_VALIDATOR, 10n)], 5, TAO_APP_VALIDATOR)
         ).toBe(false);
@@ -133,7 +134,7 @@ describe('Simple and a move within one subnet', () => {
         ).toBe(true);
     });
 
-    it('never draws a Simple same-subnet move from TAOApp, where it lands', () => {
+    it('never draws a Simple same-subnet move from Tao Outsider, where it lands', () => {
         expect(sameSubnetSourceExclusion('lite', true, TAO_APP_VALIDATOR)).toBe(TAO_APP_VALIDATOR);
         expect(sameSubnetSourceExclusion('lite', false, TAO_APP_VALIDATOR)).toBeUndefined();
         expect(sameSubnetSourceExclusion('pro', true, TAO_APP_VALIDATOR)).toBeUndefined();
@@ -177,7 +178,7 @@ describe('the gear', () => {
 });
 
 describe('Simple off Finney: no validator to move onto', () => {
-    it('offers a move within a subnet wherever stake sits, TAO.app included', () => {
+    it('offers a move within a subnet wherever stake sits, Tao Outsider included', () => {
         expect(simpleSameSubnetPairOffered([held(5, TAO_APP_VALIDATOR, 10n)], 5, null)).toBe(true);
         expect(simpleSameSubnetPairOffered([held(5, OTHER, 0n)], 5, null)).toBe(false);
     });
@@ -206,8 +207,8 @@ describe('destinationValidatorOffered', () => {
             sameSubnetMove,
         });
 
-    it('keeps Finney as it was: the row only where the choice is the user’s or TAOApp is left', () => {
-        expect(ask('lite', resolved, 'stake')).toBe(false);
+    it('keeps Finney as it was: the row only where the choice is the user’s or Tao Outsider is left', () => {
+        expect(ask('lite', resolved, 'stake')).toBe(true);
         expect(ask('lite', offTaoApp, 'swap', true)).toBe(true);
         expect(ask('pro', resolved, 'swap', false, false)).toBe(true);
         expect(ask('pro', resolved, 'unstake', false, false)).toBe(false);
@@ -216,8 +217,7 @@ describe('destinationValidatorOffered', () => {
     it('asks Simple off Finney only where the trade cannot go without a validator', () => {
         expect(ask('lite', none, 'stake')).toBe(true);
         expect(ask('lite', none, 'swap', true)).toBe(true);
-        // Across subnets each position keeps its own validator: nothing to name.
-        expect(ask('lite', none, 'swap', false)).toBe(false);
+        expect(ask('lite', none, 'swap', false)).toBe(true);
         expect(ask('lite', none, 'unstake')).toBe(false);
     });
 

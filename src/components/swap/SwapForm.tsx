@@ -581,7 +581,7 @@ export function SwapForm({
 
     // A personal relay pays for the wrapper out of its own balance, which is checked for
     // this trade before anything is signed. Short, Simple sends the trade through the
-    // TAOApp relay instead; Advanced stops and says so. Unreadable, both stop until re-read.
+    // Tao Outsider relay instead; Advanced stops and says so. Unreadable, both stop until re-read.
     const relayFunding = useRelayFunding({
         traderProfile: signingProfile,
         relayAddress:
@@ -1824,7 +1824,7 @@ export function SwapForm({
         }
         // The destination it signed, always: where the recommendation names one for these
         // sides, a hand-picked one is not read (`resolveSwapHotkeys`); where it names none —
-        // on another chain, or a move off TAOApp — this is the only record of it.
+        // on another chain, or a move off Tao Outsider — this is the only record of it.
         if (flightSnapshot.destHotkey) {
             dispatch({ type: 'setDestHotkey', hotkey: flightSnapshot.destHotkey });
         }

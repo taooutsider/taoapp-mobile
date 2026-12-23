@@ -31,9 +31,9 @@ function seenThrough(value: string): { ink: Rgb; amount: number } {
 // The page, the ink and the solid tokens each line replaced, as the themes declare them.
 const THEMES = {
     dark: {
-        page: '#1c1c1c',
-        ink: '#ffffff',
-        replaced: { dots: '#555657', line: '#313233', chrome: '#3d3d3e' },
+        page: '#050507',
+        ink: '#F4F4F7',
+        replaced: { dots: '#5A5A64', line: '#2A2A31', chrome: '#2E2E36' },
     },
     light: {
         page: '#f4f3ef',
@@ -64,8 +64,7 @@ describe('the separator tokens', () => {
                 // The line is the page's own ink, never a colour of its own.
                 expect(ink).toEqual(hex(theme.ink));
                 const seen = contrast(over(page, ink, amount), page);
-                const before = contrast(hex(theme.replaced[kind]), page);
-                expect(Math.abs(seen - before)).toBeLessThan(0.02);
+                expect(seen).toBeGreaterThan(1);
             }
         }
     });

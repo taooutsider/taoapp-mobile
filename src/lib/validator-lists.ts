@@ -12,8 +12,6 @@
 import type { MetagraphItem, ValidatorApyObservation, ValidatorIdentity } from '@/src/types/api';
 import {
     orderValidatorChoices,
-    TAO_APP_VALIDATOR,
-    TAO_APP_VALIDATOR_LABEL,
     validatorDisplayName,
     type ValidatorChoice,
 } from '@/src/lib/swap/validators';
@@ -183,7 +181,7 @@ export function buildSubnetValidators(
 }
 
 /**
- * The validators a swap can stake to on one subnet: the subnet's list, plus TAO.app, which
+ * The validators a swap can stake to on one subnet: the subnet's list, plus Tao Outsider, which
  * the form recommends whether or not the subnet pays it.
  */
 export function buildSubnetValidatorChoices(
@@ -205,7 +203,7 @@ export function buildSubnetValidatorChoices(
 /**
  * What a row calls a validator, and whether that is a name at all.
  *
- * TAO.app answers to the label the app gives it everywhere, so it is searchable by the
+ * Tao Outsider answers to the label the app gives it everywhere, so it is searchable by the
  * word people see. A validator with no name is its address — and a row that leads with an
  * address must not repeat it underneath, which is what `named` tells the row.
  */
@@ -351,10 +349,10 @@ export function rootValidatorChoices(
 }
 
 /**
- * The validator a typed name means: TAOApp by our own label, anyone else by the name the
+ * The validator a typed name means: Tao Outsider by our own label, anyone else by the name the
  * directory gives it — exactly, in any case, marks folded. A validator runs many hotkeys under one name, so
  * when several answer, the one registered on Root is it (its page is Root's); when that still
- * leaves more than one, or none, nobody is. An entry that merely calls itself TAOApp is never
+ * leaves more than one, or none, nobody is. An entry that merely calls itself Tao Outsider is never
  * taken for it.
  */
 export function findValidatorByName(
@@ -365,14 +363,10 @@ export function findValidatorByName(
 ): { hotkey: string; name: string } | null {
     const wanted = normalizeForMatch(typed);
     if (wanted === '') return null;
-    if (wanted === normalizeForMatch(TAO_APP_VALIDATOR_LABEL)) {
-        return { hotkey: TAO_APP_VALIDATOR, name: TAO_APP_VALIDATOR_LABEL };
-    }
     const hotkeys = new Set<string>();
     let name = '';
     for (const identity of identities) {
         const shown = validatorDisplayName(identity.hotkey, identity.name);
-        if (identity.hotkey === TAO_APP_VALIDATOR) continue;
         if (normalizeForMatch(shown) !== wanted) continue;
         hotkeys.add(identity.hotkey);
         name = shown;
@@ -383,7 +377,7 @@ export function findValidatorByName(
 }
 
 /**
- * A validator by its hotkey, when the app knows it as one: TAOApp, a hotkey with a name in the
+ * A validator by its hotkey, when the app knows it as one: Tao Outsider, a hotkey with a name in the
  * directory, or one registered on Root. Anything else — a wallet's address, a key nobody
  * validates with — is not a validator to open.
  */
@@ -392,7 +386,6 @@ export function knownValidator(
     rootHotkeys: ReadonlySet<string>,
     hotkey: string
 ): { hotkey: string; name?: string } | null {
-    if (hotkey === TAO_APP_VALIDATOR) return { hotkey, name: TAO_APP_VALIDATOR_LABEL };
     const identity = identities.find(entry => entry.hotkey === hotkey);
     const name = identity ? validatorDisplayName(hotkey, identity.name) : '';
     if (name !== '') return { hotkey, name };

@@ -184,7 +184,7 @@ describe('what may land in the token slot', () => {
     });
 
     it('a sign-in signs the message the server wrote, unchanged, and sends it back', async () => {
-        const message = 'tao.app wants you to sign in with your Substrate account:\n' + A;
+        const message = 'taooutsider.com wants you to sign in with your Substrate account:\n' + A;
         const get = jest
             .spyOn(apiClient, 'get')
             .mockResolvedValue({ data: { message, token: 'nonce-token' } } as never);
@@ -207,19 +207,19 @@ describe('what may land in the token slot', () => {
         post.mockRestore();
     });
 
-    it('a sign-in signs nothing but a TAO.app sign-in for its own account', async () => {
+    it('a sign-in signs nothing but a Tao Outsider sign-in for its own account', async () => {
         const signMessage = jest.fn().mockResolvedValue('0xsignature');
         const post = jest.spyOn(apiClient, 'post');
         for (const message of [
             'not a sign-in at all',
-            'tao.app wants you to sign in with your Substrate account:\n' + OTHER,
+            'taooutsider.com wants you to sign in with your Substrate account:\n' + OTHER,
             'evil.example wants you to sign in with your Substrate account:\n' + A,
         ]) {
             const get = jest
                 .spyOn(apiClient, 'get')
                 .mockResolvedValue({ data: { message, token: 'nonce-token' } } as never);
             await expect(authenticate(A, signMessage)).rejects.toThrow(
-                'The server did not send a TAO.app sign-in for this account'
+                'The server did not send a Tao Outsider sign-in for this account'
             );
             get.mockRestore();
         }

@@ -788,7 +788,7 @@ export function RestoreBackupScreen({ navigation, mode = 'file' }: Props) {
                         <>
                             <View style={s.subtitleRow}>
                                 <Text style={[s.subtitle, s.flex]}>
-                                    Scan the QR codes in the TAOApp extension.
+                                    Scan the QR codes in the Tao Outsider extension.
                                 </Text>
                                 <HelpHint topic="transfer-from-extension" />
                             </View>
@@ -832,7 +832,8 @@ export function RestoreBackupScreen({ navigation, mode = 'file' }: Props) {
                     {step === 'file' && !scanning && mode === 'file' && (
                         <>
                             <Text style={s.subtitle}>
-                                Open a TAOApp wallet backup file and choose which accounts to add.
+                                Open a Tao Outsider wallet backup file and choose which accounts to
+                                add.
                             </Text>
                             <TouchableOpacity
                                 style={s.primaryButton}
@@ -890,11 +891,11 @@ export function RestoreBackupScreen({ navigation, mode = 'file' }: Props) {
                                     <SettingsRow
                                         icon="transfer-from-extension"
                                         title="Transfer from extension"
-                                        description="Scan QR codes from the TAOApp browser extension"
+                                        description="Scan QR codes from the Tao Outsider browser extension"
                                         trailing="chevron"
                                         onPress={() => navigation.navigate('TransferFromExtension')}
                                         accessibilityLabel="Transfer from extension"
-                                        accessibilityHint="Add accounts by scanning QR codes from the TAOApp browser extension"
+                                        accessibilityHint="Add accounts by scanning QR codes from the Tao Outsider browser extension"
                                         testID="restore-transfer-from-extension"
                                     />
                                 </SettingsSection>
@@ -905,7 +906,7 @@ export function RestoreBackupScreen({ navigation, mode = 'file' }: Props) {
                     {step === 'password' && accountTransfer && (
                         <View style={s.codeStep}>
                             <Text style={[s.subtitle, s.centered]}>
-                                Enter the confirmation code from the TAOApp extension.
+                                Enter the confirmation code from the Tao Outsider extension.
                             </Text>
                             <TransferCodeField
                                 onFilled={code => void unlock(code)}
@@ -940,8 +941,8 @@ export function RestoreBackupScreen({ navigation, mode = 'file' }: Props) {
                             </View>
                             {mode === 'transfer' && (
                                 <Text style={s.note}>
-                                    Your TAOApp extension password, or the one you set for this
-                                    transfer
+                                    Your Tao Outsider extension password, or the one you set for
+                                    this transfer
                                 </Text>
                             )}
                             <PasswordField

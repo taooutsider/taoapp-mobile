@@ -1,4 +1,4 @@
-# TAOApp Mobile
+# Tao Outsider Mobile
 
 An open-source React Native and Expo client for Bittensor. The app includes subnet and
 market views, wallet accounts, transfers and staking, Ledger connectivity, multisig and
@@ -61,7 +61,7 @@ The main settings are:
 | `SENTRY_DSN`                   | Optional error reporting destination                  |
 | `EXPO_OWNER`, `EAS_PROJECT_ID` | Your Expo account and project for EAS features        |
 
-No hosted TAOApp service credentials are provided. A client build alone does not provide
+No hosted Tao Outsider service credentials are provided. A client build alone does not provide
 market history, AI responses, push delivery, or other server functionality. Testnet and
 custom-node behavior is defined in `src/backendless`; features that require Finney backend
 data are unavailable there.
@@ -95,7 +95,7 @@ The repository does not contain release signing credentials or a configured stor
 EAS updates are disabled by default; `EAS_UPDATE_ENABLED=true` opts into updates from your
 own `EAS_PROJECT_ID`.
 
-The source still contains TAOApp branding and native identifiers. Before distributing a
+The source still contains Tao Outsider branding and native identifiers. Before distributing a
 fork, configure your own application identity, signing, app groups, Watch companion,
 notification credentials, and verified links together. See [building a fork](docs/development.md#building-a-fork).
 

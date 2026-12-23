@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bezelC" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1024" y2="1024">
+      <stop offset="0%" stop-color="#F4F4F7"/>
+      <stop offset="30%" stop-color="#CCCCD4"/>
+      <stop offset="68%" stop-color="#8F8F99"/>
+      <stop offset="100%" stop-color="#64646E"/>
+    </linearGradient>
+    <linearGradient id="faceC" gradientUnits="userSpaceOnUse" x1="80" y1="40" x2="944" y2="984">
+      <stop offset="0%" stop-color="#1E1E23"/>
+      <stop offset="50%" stop-color="#0E0E11"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </linearGradient>
+    <radialGradient id="sheenC" gradientUnits="userSpaceOnUse" cx="320" cy="220" r="760">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.015"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rimC" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="984" y2="984">
+      <stop offset="0%" stop-color="#666670"/>
+      <stop offset="50%" stop-color="#28282E"/>
+      <stop offset="100%" stop-color="#84848E"/>
+    </linearGradient>
+    <linearGradient id="markC" gradientUnits="userSpaceOnUse" x1="280" y1="230" x2="740" y2="795">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#ECECF0"/>
+      <stop offset="100%" stop-color="#C0C0C8"/>
+    </linearGradient>
+    <filter id="shadowC" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.68"/>
+    </filter>
+    <filter id="plateShadowC" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#000000" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bezelC)"/>
+  <rect x="40" y="40" width="944" height="944" rx="189" ry="189" fill="url(#faceC)" stroke="url(#rimC)" stroke-width="4" filter="url(#plateShadowC)"/>
+  <rect x="42" y="42" width="940" height="940" rx="187" ry="187" fill="url(#sheenC)"/>
+  <g filter="url(#shadowC)">
+    <path d="M 0 174 C 18 68, 92 0, 212 0 L 810 0 C 792 106, 718 174, 598 174 L 322 174 C 444 190, 515 260, 515 372 L 515 804 C 515 894, 568 948, 648 958 C 604 988, 556 1000, 502 1000 C 384 1000, 305 924, 305 804 L 305 174 Z" transform="translate(281, 232) scale(0.56)" fill="url(#markC)"/>
+  </g>
+</svg>

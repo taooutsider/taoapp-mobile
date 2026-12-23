@@ -101,6 +101,9 @@ jest.mock('@/src/lib/wallet/position-sort-preference', () => ({
 jest.mock('@/src/more/view-preference', () => ({
     moreViewStore: { load: async () => mockPreferenceLoads('more-view') },
 }));
+jest.mock('@/src/lib/last-validator-preference', () => ({
+    lastValidatorStore: { load: async () => mockPreferenceLoads('last-validator') },
+}));
 jest.mock('@/src/lib/preference-store', () => ({ usePreferenceLoaded: () => true }));
 jest.mock('@/src/navigation/RootNavigator', () => ({ RootNavigator: 'RootNavigator' }));
 jest.mock('@/src/components/dapp/DappRequestHost', () => ({ DappRequestHost: 'DappHost' }));

@@ -3,8 +3,8 @@
  * address; any other by a globe, its address — whole, never cut — and, quiet, the name it gives
  * itself. The address is the one WalletConnect's Verify confirmed, or the one it caught the site
  * at when the claim was false; a site it could not check names its own. Each of those carries a
- * notice, as does any site that is not tao.app. On the right, how far the site is vouched for: a
- * green "TAOApp verified" for a confirmed site of ours, a quiet "Domain verified" for a confirmed
+ * notice, as does any site that is not taooutsider.com. On the right, how far the site is vouched for: a
+ * green "Tao Outsider verified" for a confirmed site of ours, a quiet "Domain verified" for a confirmed
  * other — real, not vouched for, so its notice stays.
  */
 import React from 'react';
@@ -76,7 +76,7 @@ export function DappSiteHeader({
         notice = (
             <InlineNotice
                 tone="warning"
-                text="Not tao.app — check the address"
+                text="Not taooutsider.com — check the address"
                 helpTopic="dapp-unverified-site"
                 testID="dapp-site-third-party"
             />
@@ -120,7 +120,7 @@ export function DappSiteHeader({
                 {trust !== 'none' && (
                     <View style={s.badge}>
                         {trust === 'ours' ? (
-                            <BadgePill label="TAOApp verified" tone="live" icon="done" />
+                            <BadgePill label="Tao Outsider verified" tone="live" icon="done" />
                         ) : (
                             <BadgePill label="Domain verified" icon="done" />
                         )}

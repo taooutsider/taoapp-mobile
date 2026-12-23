@@ -1,6 +1,6 @@
 /**
  * The round mark a list row wears in an identicon's place when it is not one account: the
- * Portfolio entry, a group of accounts or positions, the TAO.app relay. Same footprint as the
+ * Portfolio entry, a group of accounts or positions, the Tao Outsider relay. Same footprint as the
  * identicon (`accountListMarkSize`), so the text columns stay aligned. Decorative: the row it
  * sits in carries the name and the role.
  */

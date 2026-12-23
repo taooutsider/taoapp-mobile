@@ -59,7 +59,7 @@ export const balanceHistoryUnavailable = (networkId: TaoNetworkId): string =>
 export const historyUnavailable = (networkId: TaoNetworkId): string =>
     `History unavailable on ${getNetworkDisplayName(networkId)}`;
 
-/** Where the network runs no TAO.app relay. */
+/** Where the network runs no Tao Outsider relay. */
 export const RELAY_NOT_HERE = 'Not on this network';
 export const NO_RELAY_CHOOSE_ACCOUNT = 'No relay on this network — choose an account';
 

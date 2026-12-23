@@ -9,7 +9,7 @@ through `API_BASE_URL`. No hosted credentials are included in this repository.
 1. `getNonce(address)` requests `/api/auth/nonce/{address}` and receives a sign-in message
    and challenge token.
 2. `authenticate(address, signMessage)` parses that message and verifies that it names the
-   requested account and an allowed TAOApp domain before asking the wallet to sign it.
+   requested account and an allowed Tao Outsider domain before asking the wallet to sign it.
 3. `verifySignature()` posts the exact message, signature, address, and challenge token to
    `/api/auth/verify`.
 4. A token is stored only if the response and decoded token name the requested address and

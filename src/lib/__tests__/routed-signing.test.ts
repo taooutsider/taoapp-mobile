@@ -3129,7 +3129,7 @@ describe('signRoutedForSite: a site’s transaction, signed through a route for 
         summary: {
             operation: 'site',
             sourceLabel: 'target',
-            destLabel: 'Add stake from app.tao.app',
+            destLabel: 'Add stake from app.taooutsider.com',
             amountRao: null,
             outputRao: null,
         },

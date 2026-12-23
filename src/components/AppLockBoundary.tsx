@@ -1,5 +1,5 @@
 /**
- * The lock surface: everything a locked TAOApp may show.
+ * The lock surface: everything a locked Tao Outsider may show.
  *
  * It mounts OUTSIDE the NavigationContainer and above Toast/Help providers, so
  * every word here is a self-contained string literal and every flow switches
@@ -187,7 +187,7 @@ function PinSurface({
                 <Icon name="locked" role="mark" color={colors.accent.primary} />
             </View>
             <Text accessibilityRole="header" style={s.title}>
-                TAOApp is locked
+                Tao Outsider is locked
             </Text>
             {shownStatusLine ? (
                 <Text accessibilityLiveRegion="polite" style={s.waitLine}>
@@ -425,13 +425,13 @@ function ForgotSurface({
                 {phase === 'restart-required' ? (
                     <>
                         <Text accessibilityRole="alert" style={s.error}>
-                            Wallet data is deleted. Close and reopen TAOApp to finish the reset, or
-                            restart it now.
+                            Wallet data is deleted. Close and reopen Tao Outsider to finish the
+                            reset, or restart it now.
                         </Text>
                         <AppButton
                             variant="neutral"
                             label="Restart now"
-                            accessibilityLabel="Restart TAOApp"
+                            accessibilityLabel="Restart Tao Outsider"
                             testID="app-lock-forgot-restart"
                             onPress={retryStagedResetReload}
                         />
@@ -501,7 +501,7 @@ function AppLockSurface({
         return (
             <View
                 style={baseStyles.hydratingSurface}
-                accessibilityLabel="TAOApp is loading"
+                accessibilityLabel="Tao Outsider is loading"
                 accessibilityViewIsModal
                 importantForAccessibility="yes"
             />
@@ -528,7 +528,8 @@ function AppLockSurface({
                         App Lock unavailable
                     </Text>
                     <Text style={s.description}>
-                        TAOApp could not read your App Lock data. Retry before accessing the wallet.
+                        Tao Outsider could not read your App Lock data. Retry before accessing the
+                        wallet.
                     </Text>
                     <AppButton
                         variant="accent"
@@ -543,7 +544,7 @@ function AppLockSurface({
                         }}
                     />
                     <Text style={s.recoveryText}>
-                        TAOApp will not disable App Lock or delete wallet data by itself. If
+                        Tao Outsider will not disable App Lock or delete wallet data by itself. If
                         retrying never helps, the way back in is Forgot PIN below.
                     </Text>
                     <TouchableOpacity
@@ -568,7 +569,7 @@ function AppLockSurface({
                         <Icon name="locked" role="mark" color={colors.accent.primary} />
                     </View>
                     <Text accessibilityRole="header" style={s.title}>
-                        TAOApp
+                        Tao Outsider
                     </Text>
                 </View>
             );

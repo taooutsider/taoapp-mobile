@@ -260,10 +260,10 @@ describe('chainSubnetValidatorChoices', () => {
             { hotkey: HOT_B, name: 'Bee', totalStake: 50 },
             { hotkey: HOT_A, name: '', totalStake: 5 },
         ]);
-        // On Finney's chain the recommendation leads, as in the backend's list.
+        // Stake orders the list; no validator is pinned first.
         expect(chainSubnetValidatorChoices(listed, names, HOT_A).map(c => c.hotkey)).toEqual([
-            HOT_A,
             HOT_B,
+            HOT_A,
         ]);
     });
 });

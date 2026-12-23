@@ -15,7 +15,7 @@ import type { HelpTopicId } from '../help-topics';
 
 const COST_LABELS: Record<SwapFeeComponent['kind'], string> = {
     network: 'Network fee',
-    relay_charge: 'TAOApp relay fee',
+    relay_charge: 'Tao Outsider relay fee',
     wrapper: 'Encryption fee',
 };
 

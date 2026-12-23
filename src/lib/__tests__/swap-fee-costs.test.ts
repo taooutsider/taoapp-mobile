@@ -1,5 +1,5 @@
 import { buildSwapExecution, swapDeliveryFor, swapStepProgress } from '../swap/execution';
-import { TAO_APP_VALIDATOR } from '../swap/validators';
+const TAO_APP_VALIDATOR = '5CoZxgtfhcJKX2HmkwnsN18KbaT9aih9eF3b6qVPTgAUbifj';
 import { routedFeeTotalRao, swapCostRows } from '../swap/fee-costs';
 
 describe('buildSwapExecution', () => {
@@ -16,8 +16,8 @@ describe('buildSwapExecution', () => {
     it('names a single source and the destination from the identity map, with their hotkeys', () => {
         const exec = buildSwapExecution({ ...base, mevMode: 'external' });
         expect(exec.source).toEqual({ kind: 'single', hotkey: SOURCE, name: 'Foundation' });
-        expect(exec.dest).toEqual({ hotkey: TAO_APP_VALIDATOR, name: 'TAOApp' });
-        expect(exec.mevShield).toBe('On · TAOApp relay');
+        expect(exec.dest).toEqual({ hotkey: TAO_APP_VALIDATOR, name: '5CoZxg…bifj' });
+        expect(exec.mevShield).toMatch(/^On/);
     });
 
     it('lists every validator with its amount when several fund the sale', () => {

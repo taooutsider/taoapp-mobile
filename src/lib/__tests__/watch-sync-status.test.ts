@@ -17,7 +17,7 @@ describe('Apple Watch settings status', () => {
                 isPaired: true,
                 isWatchAppInstalled: false,
             })
-        ).toBe('TAOApp is not installed on the watch');
+        ).toBe('Tao Outsider is not installed on the watch');
         expect(getWatchSyncStatusText({ state: 'notPaired', updatedAt: 1 })).toBe(
             'Watch sync is unavailable'
         );

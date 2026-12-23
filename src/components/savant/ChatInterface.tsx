@@ -838,7 +838,7 @@ export const ChatInterface = React.forwardRef<ChatInterfaceHandle, ChatInterface
                             session_id: sessionIdRef.current,
                             address: address!,
                         });
-                        const shareUrl = `https://tao.app/savant/share/${response.share_id}`;
+                        const shareUrl = `https://taooutsider.com/savant/share/${response.share_id}`;
                         // The system sheet, so the link can go anywhere — the clipboard is
                         // one of its rows, not the whole feature.
                         await Share.share(
@@ -856,7 +856,7 @@ export const ChatInterface = React.forwardRef<ChatInterfaceHandle, ChatInterface
                                       .find(m => m.role === 'user')
                                 : null;
                         const query = precedingUser?.content ?? '';
-                        const shareUrl = `https://tao.app/savant?q=${encodeURIComponent(query)}`;
+                        const shareUrl = `https://taooutsider.com/savant?q=${encodeURIComponent(query)}`;
                         await Share.share(
                             Platform.OS === 'ios' ? { url: shareUrl } : { message: shareUrl }
                         );

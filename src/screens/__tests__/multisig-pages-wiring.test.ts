@@ -903,7 +903,7 @@ describe('the Add Multisig pages (§7.6, §7.7, 2026-10-24)', () => {
             expect(byType('ScreenHeader')[0].props.title).toBe('Scan multisig setup');
             expect(byType('QrTransferScanner')[0].props.subject).toBe('multisig-setup');
             expect(byType('Text').map(textOf)).toContain(
-                'Scan the QR codes in the TAOApp extension.'
+                'Scan the QR codes in the Tao Outsider extension.'
             );
             expect(byType('HelpHint')[0].props.topic).toBe('multisig-scan');
             const close = byType('HeaderIconButton')[0].props;

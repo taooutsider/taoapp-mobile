@@ -11,7 +11,7 @@ import { SN_WORD, SUBNET_WORD } from './subnet-reference';
  * Fenced code (```) and inline code (`...`) are left unchanged so literals stay literal.
  */
 
-export const SAVANT_SUBNET_LINK_PREFIX = 'taoapp://subnet/';
+export const SAVANT_SUBNET_LINK_PREFIX = 'tao-outsider://subnet/';
 
 /** Avoid rewriting fenced code blocks (``` ... ```). */
 function mapOutsideTripleBacktickBlocks(text: string, fn: (chunk: string) => string): string {

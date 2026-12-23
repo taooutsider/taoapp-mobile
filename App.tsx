@@ -52,12 +52,6 @@ import { TwoPaneProvider } from './src/hooks/useWindowLayout';
 import * as SplashScreen from 'expo-splash-screen';
 import { useFonts } from 'expo-font';
 import {
-    Onest_300Light,
-    Onest_400Regular,
-    Onest_500Medium,
-    Onest_600SemiBold,
-} from '@expo-google-fonts/onest';
-import {
     JetBrainsMono_400Regular,
     JetBrainsMono_500Medium,
 } from '@expo-google-fonts/jetbrains-mono';
@@ -71,6 +65,7 @@ import { usdModeStore } from './src/lib/currency-preference';
 import { fiatCurrencyStore } from './src/lib/fiat-preference';
 import { walletPositionSortStore } from './src/lib/wallet/position-sort-preference';
 import { moreViewStore } from './src/more/view-preference';
+import { lastValidatorStore } from './src/lib/last-validator-preference';
 import { usePreferenceLoaded } from './src/lib/preference-store';
 import { RootNavigator } from './src/navigation/RootNavigator';
 import { DappRequestHost } from './src/components/dapp/DappRequestHost';
@@ -155,7 +150,7 @@ function ResetRecoverySurface({ retrying, onRetry }: { retrying: boolean; onRetr
                 <Text style={recoveryStyles.body}>
                     {retrying
                         ? 'Retrying the wallet reset…'
-                        : 'TAOApp could not finish resetting wallet data. Your reset stays ' +
+                        : 'Tao Outsider could not finish resetting wallet data. Your reset stays ' +
                           'pending and completes on the next successful attempt.'}
                 </Text>
             </View>
@@ -298,10 +293,6 @@ function App() {
     // The keys are the names `theme/index.tsx` resolves its roles to; nothing else may load a
     // font, and nothing else may name one.
     const [fontsLoaded, fontError] = useFonts({
-        Onest_300Light,
-        Onest_400Regular,
-        Onest_500Medium,
-        Onest_600SemiBold,
         JetBrainsMono_400Regular,
         JetBrainsMono_500Medium,
     });
@@ -328,6 +319,7 @@ function App() {
                     void fiatCurrencyStore.load();
                     void walletPositionSortStore.load();
                     void moreViewStore.load();
+                    void lastValidatorStore.load();
                     // After cleanup: writing an ID earlier would mask a fresh install.
                     // Diagnostic storage must never prevent the wallet from opening.
                     void initializeSupportIdentity().catch(() => {

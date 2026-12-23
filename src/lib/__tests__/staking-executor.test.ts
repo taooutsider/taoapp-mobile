@@ -1464,7 +1464,7 @@ describe('executePreparedStakingTransaction — a routed trade in its leaf’s s
         expect(deps.signTransactionAs).toHaveBeenCalledWith('relay-wallet', wrapperPayload);
     });
 
-    it('is never sent through the TAOApp relay, nor by a Ledger', async () => {
+    it('is never sent through the Tao Outsider relay, nor by a Ledger', async () => {
         const { deps } = routedDependencies();
         await expect(
             executePreparedStakingTransaction(

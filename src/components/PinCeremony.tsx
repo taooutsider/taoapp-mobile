@@ -35,7 +35,10 @@ type Step = 'current' | 'enter' | 'confirm' | 'biometric-offer';
 const STEP_COPY: Record<Exclude<Step, 'biometric-offer'>, { title: string; hint: string }> = {
     // Named after the device's biometrics, so composed at render.
     current: { title: 'Enter your current PIN', hint: '' },
-    enter: { title: 'Choose a PIN', hint: '4 to 8 digits. TAOApp asks for it before it opens.' },
+    enter: {
+        title: 'Choose a PIN',
+        hint: '4 to 8 digits. Tao Outsider asks for it before it opens.',
+    },
     confirm: { title: 'Re-enter your PIN', hint: 'The same digits, once more.' },
 };
 

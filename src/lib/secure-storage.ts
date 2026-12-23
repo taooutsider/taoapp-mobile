@@ -1,42 +1,51 @@
 /**
  * Secure Storage Utility
  *
- * Shared abstraction over expo-secure-store with automatic fallback to
- * AsyncStorage on simulators/emulators where SecureStore is unavailable.
+ * Wallet seeds, private keys, auth tokens and other secrets live only in
+ * expo-secure-store (iOS Keychain / Android Keystore). There is no AsyncStorage
+ * fallback: if the Keychain is unavailable the write fails closed.
  *
- * Real Devices (Production):
- * - iOS: Keychain Services (hardware-backed encryption)
- * - Android: Android Keystore + EncryptedSharedPreferences
- *
- * Simulators/Emulators (Development):
- * - Falls back to AsyncStorage (SecureStore doesn't work on simulators)
- *
- * Each caller provides a `secureKey` (for SecureStore on real devices) and a
- * `fallbackKey` (for AsyncStorage on simulators). The two keys differ because
- * SecureStore keys cannot start with `@`, while AsyncStorage keys conventionally do.
+ * Callers still pass a legacy `fallbackKey` so leftover plaintext copies from
+ * older builds can be deleted. Reads never consult AsyncStorage for a secret.
  */
 
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { isPhysicalDevice } from '@/src/lib/environment';
+export class SecureStorageUnavailableError extends Error {
+    constructor(cause?: unknown) {
+        super(
+            'Secure storage is unavailable. Wallet secrets cannot be stored on this device. Nothing was saved.'
+        );
+        this.name = 'SecureStorageUnavailableError';
+        if (cause !== undefined) {
+            (this as Error & { cause?: unknown }).cause = cause;
+        }
+    }
+}
 
-// ─── Runtime Detection ───────────────────────────────────────
+function loadSecureStore(): typeof import('expo-secure-store') {
+    try {
+        return require('expo-secure-store') as typeof import('expo-secure-store');
+    } catch (error) {
+        throw new SecureStorageUnavailableError(error);
+    }
+}
+
+async function purgeLegacyPlaintext(fallbackKey: string): Promise<void> {
+    try {
+        const AsyncStorage = (
+            require('@react-native-async-storage/async-storage') as typeof import('@react-native-async-storage/async-storage')
+        ).default;
+        await AsyncStorage.removeItem(fallbackKey);
+    } catch {
+        // Best-effort cleanup of a leftover plaintext copy. The Keychain write
+        // already succeeded or failed on its own.
+    }
+}
 
 /**
- * Determines whether to use SecureStore or AsyncStorage based on runtime environment.
- * SecureStore works on real devices only — not on simulators/emulators or Expo Go.
- */
-export const useSecureStore: boolean = isPhysicalDevice;
-
-// ─── Public API ──────────────────────────────────────────────
-
-/**
- * Store a value in secure storage.
+ * Store a secret in the Keychain / Keystore.
  *
- * Uses SecureStore with WHEN_UNLOCKED_THIS_DEVICE_ONLY on real devices,
- * falls back to AsyncStorage on simulators.
- *
- * @param secureKey   - Key for SecureStore (real devices)
- * @param fallbackKey - Key for AsyncStorage (simulators)
+ * @param secureKey   - Key for SecureStore
+ * @param fallbackKey - Legacy AsyncStorage key, deleted after a successful write
  * @param value       - String value to store
  */
 export async function secureSetItem(
@@ -44,73 +53,48 @@ export async function secureSetItem(
     fallbackKey: string,
     value: string
 ): Promise<void> {
-    if (useSecureStore) {
-        const SecureStore = require('expo-secure-store') as typeof import('expo-secure-store');
+    const SecureStore = loadSecureStore();
+    try {
         await SecureStore.setItemAsync(secureKey, value, {
             keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
         });
-    } else {
-        await AsyncStorage.setItem(fallbackKey, value);
+    } catch (error) {
+        throw new SecureStorageUnavailableError(error);
     }
+    await purgeLegacyPlaintext(fallbackKey);
 }
 
 /**
- * Retrieve a value from secure storage.
+ * Read a secret from the Keychain / Keystore. Never falls back to AsyncStorage.
  *
- * Tries the primary backend first (SecureStore on real devices, AsyncStorage
- * on simulators/Expo Go). If the primary returns null, falls back to the
- * other backend so that data written in a different build environment
- * (e.g. dev build → Expo Go or vice-versa) is still accessible.
- *
- * @param secureKey   - Key for SecureStore (real devices)
- * @param fallbackKey - Key for AsyncStorage (simulators)
+ * @param secureKey   - Key for SecureStore
+ * @param fallbackKey - Unused for reads; kept so call sites stay stable
  * @returns The stored string, or null if not found
  */
 export async function secureGetItem(
     secureKey: string,
-    fallbackKey: string
+    _fallbackKey: string
 ): Promise<string | null> {
-    if (useSecureStore) {
-        const SecureStore = require('expo-secure-store') as typeof import('expo-secure-store');
-        const value = await SecureStore.getItemAsync(secureKey);
-        if (value !== null) return value;
-        return await AsyncStorage.getItem(fallbackKey);
-    } else {
-        const value = await AsyncStorage.getItem(fallbackKey);
-        if (value !== null) return value;
-        return null;
+    const SecureStore = loadSecureStore();
+    try {
+        return await SecureStore.getItemAsync(secureKey);
+    } catch (error) {
+        throw new SecureStorageUnavailableError(error);
     }
 }
 
 /**
- * Delete a value from secure storage.
+ * Delete a secret from the Keychain / Keystore and any leftover plaintext copy.
  *
- * Removes from BOTH backends to match secureGetItem's cross-environment
- * fallback behavior. This ensures deleted data (mnemonics, auth tokens)
- * cannot resurface when switching between dev builds and Expo Go.
- *
- * @param secureKey   - Key for SecureStore (real devices)
- * @param fallbackKey - Key for AsyncStorage (simulators)
+ * @param secureKey   - Key for SecureStore
+ * @param fallbackKey - Legacy AsyncStorage key
  */
 export async function secureRemoveItem(secureKey: string, fallbackKey: string): Promise<void> {
-    await AsyncStorage.removeItem(fallbackKey);
-
-    // On a physical device the Keychain/Keystore copy is authoritative. A failed
-    // deletion must reach the caller; otherwise a destructive reset could report
-    // success while the secret remains recoverable after reinstalling the app.
-    if (useSecureStore) {
-        const SecureStore = require('expo-secure-store') as typeof import('expo-secure-store');
-        await SecureStore.deleteItemAsync(secureKey);
-        return;
-    }
-
-    // Development builds can leave a SecureStore copy behind when switching from
-    // a physical runtime. Try to remove it, but simulators and Expo Go may not
-    // provide the native module at all.
+    await purgeLegacyPlaintext(fallbackKey);
+    const SecureStore = loadSecureStore();
     try {
-        const SecureStore = require('expo-secure-store') as typeof import('expo-secure-store');
         await SecureStore.deleteItemAsync(secureKey);
-    } catch {
-        // SecureStore unavailable — ignore
+    } catch (error) {
+        throw new SecureStorageUnavailableError(error);
     }
 }

@@ -63,23 +63,23 @@ export async function getSignClient(): Promise<SignClient> {
         pending = SignClient.init({
             projectId: PROJECT_ID,
             metadata: {
-                name: 'TAOApp',
+                name: 'Tao Outsider',
                 description: 'Analyze. Stake. Incentivize. Accelerate.',
-                url: 'https://tao.app',
-                icons: ['https://www.tao.app/favicon.ico'],
+                url: 'https://taooutsider.com',
+                icons: ['https://taooutsider.com/favicon.ico'],
                 /**
                  * How the other side sends the user back here.
                  *
                  * Only the scheme, deliberately. Wallets prefer a universal link when they are
                  * given one, but this app has no associated-domains entitlement, so iOS would
-                 * route `https://tao.app` to the website rather than to us. Add `universal`
-                 * here once `applinks:tao.app` is published and entitled.
+                 * route `https://taooutsider.com` to the website rather than to us. Add `universal`
+                 * here once `applinks:taooutsider.com` is published and entitled.
                  *
                  * Do not turn on `linkMode` without a guard in `siteIdentity` first: over Link
                  * Mode, Verify's VALID is derived from the site's own metadata URL, so a site
                  * would confirm the address it merely claims.
                  */
-                redirect: { native: 'taoapp://' },
+                redirect: { native: 'tao-outsider://' },
             },
         }).then(
             created => {

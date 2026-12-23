@@ -1,5 +1,5 @@
 /**
- * Deleting everything TAOApp keeps on this device: the row that offers it, the sheet that
+ * Deleting everything Tao Outsider keeps on this device: the row that offers it, the sheet that
  * confirms it, and the one path that carries it out. It stands in Settings' danger zone,
  * last, apart from every setting that can be changed back.
  *
@@ -106,7 +106,7 @@ export function SettingsWalletReset(_props: { divided?: boolean }) {
                 testID="wallet-reset-row"
                 icon="delete"
                 title="Delete wallet data"
-                description="Reset TAOApp on this device"
+                description="Reset Tao Outsider on this device"
                 trailing="chevron"
                 tone="destructive"
                 onPress={() => {
@@ -114,7 +114,7 @@ export function SettingsWalletReset(_props: { divided?: boolean }) {
                     setResetVisible(true);
                 }}
                 accessibilityLabel="Delete all wallet data"
-                accessibilityHint="Permanently reset TAOApp on this device"
+                accessibilityHint="Permanently reset Tao Outsider on this device"
             />
             <WalletResetSheet
                 visible={resetVisible}

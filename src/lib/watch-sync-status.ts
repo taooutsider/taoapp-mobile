@@ -17,7 +17,7 @@ export function getWatchSyncStatusText(status: WatchConnectivityStatus | null): 
                 : 'Watch sync is unavailable';
         case 'notInstalled':
             return status.isPaired === true && status.isWatchAppInstalled === false
-                ? 'TAOApp is not installed on the watch'
+                ? 'Tao Outsider is not installed on the watch'
                 : 'Watch sync is unavailable';
         case 'activating':
         case 'queued':

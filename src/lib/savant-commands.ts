@@ -1,6 +1,6 @@
 /**
  * What the Ask Savant bar can do on the device instead of asking: "open wallet", "show SN 14",
- * "buy SN 14", "set currency to EUR", "find validator TAOApp", "swap TAO to SN 14". A command is
+ * "buy SN 14", "set currency to EUR", "find validator Tao Outsider", "swap TAO to SN 14". A command is
  * an imperative and nothing else — a verb, a place the app already
  * has, and at most a trailing "please" or full stop. Anything more, any amount, any question
  * is Savant's to answer, and goes to it untouched.

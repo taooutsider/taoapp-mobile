@@ -10,7 +10,11 @@ const FINNEY_GENESIS = TAO_NETWORK_PROFILES.finney.expectedGenesisHash;
 const FINNEY = {
     id: 'finney',
     expectedGenesisHash: FINNEY_GENESIS,
-    relay: { url: 'https://tao.app/api/relay/submit', feeRao: 210_000n, feeAddress: '5CGF' },
+    relay: {
+        url: 'https://taooutsider.com/api/relay/submit',
+        feeRao: 210_000n,
+        feeAddress: '5CGF',
+    },
 };
 const TESTNET = {
     id: 'testnet',

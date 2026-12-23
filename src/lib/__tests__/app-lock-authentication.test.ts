@@ -74,7 +74,7 @@ describe('App Lock authentication mapping', () => {
 
         await expect(client.authenticate()).resolves.toEqual({ ok: true });
         expect(adapter.authenticateAsync).toHaveBeenCalledWith({
-            promptMessage: 'Unlock TAOApp',
+            promptMessage: 'Unlock Tao Outsider',
             promptSubtitle: 'Confirm it is you',
             cancelLabel: 'Cancel',
             disableDeviceFallback: false,

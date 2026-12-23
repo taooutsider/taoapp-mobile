@@ -71,7 +71,7 @@ export function isAuthenticatedForAddress(
 }
 
 /**
- * Start a sign-in: the server writes the message to sign (for tao.app) with a one-time nonce
+ * Start a sign-in: the server writes the message to sign (for taooutsider.com) with a one-time nonce
  *
  * @param address - Wallet address
  * @returns The sign-in message and its token
@@ -188,14 +188,14 @@ export async function authenticate(
 
         const nonceResponse = await getNonce(address);
 
-        // Sign only a sign-in to TAO.app for this account: never whatever text came back.
+        // Sign only a sign-in to Tao Outsider for this account: never whatever text came back.
         const signIn = parseSiwsMessage(nonceResponse.message);
         if (
             !signIn ||
             !isTaoAppHost(signIn.domain.toLowerCase()) ||
             !isSameAccount(signIn.address, address)
         ) {
-            throw new Error('The server did not send a TAO.app sign-in for this account');
+            throw new Error('The server did not send a Tao Outsider sign-in for this account');
         }
 
         const signature = await signMessage(nonceResponse.message);

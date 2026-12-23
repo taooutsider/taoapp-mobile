@@ -48,7 +48,7 @@ export function resolveRelaySelection(
 export function describeRelaySelection(selection: RelaySelection): string {
     switch (selection.kind) {
         case 'taoapp':
-            return 'TAOApp relay';
+            return 'Tao Outsider relay';
         case 'account':
             return selection.label;
         case 'removed':
@@ -78,7 +78,7 @@ export function describeMevSelection(
 /**
  * The relay switch, for every place that shows it (Settings and the swap's gear). Off is
  * a direct send — the trading account signs both extrinsics, no third party. On goes back
- * to the relay last chosen: the user's account if one is named, else the TAOApp relay.
+ * to the relay last chosen: the user's account if one is named, else the Tao Outsider relay.
  */
 export function withRelayEnabled<
     T extends Pick<SwapMevPreference, 'mode' | 'personalRelayWalletId'>,

@@ -38,7 +38,7 @@ export function SettingsWatchSection() {
         }
         Alert.alert(
             'Show portfolio on Watch?',
-            'Your portfolio and each account shown in it — its name, icon and balances — may remain visible on your watch while TAOApp is locked on iPhone.',
+            'Your portfolio and each account shown in it — its name, icon and balances — may remain visible on your watch while Tao Outsider is locked on iPhone.',
             [
                 { text: 'Cancel', style: 'cancel' },
                 {
